@@ -27,6 +27,10 @@ Quando verrà collegato il dominio definitivo aggiornare:
 - `Sitemap` in `public/robots.txt`;
 - `hosts` in `src/data/siteContacts.js`.
 
+Finché il sito vive su `progetto-dentale-voltese.vercel.app`, `vercel.json` invia l'header `X-Robots-Tag: noindex`
+solo per quell'host, così la versione provvisoria non viene indicizzata. Sul dominio definitivo l'header non viene
+inviato: non serve rimuoverlo per andare online.
+
 ## Dove si modificano i contenuti
 
 | Cosa | File |

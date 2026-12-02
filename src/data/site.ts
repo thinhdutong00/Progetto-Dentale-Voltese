@@ -87,7 +87,7 @@ export const site = {
     }
   ],
   "footerNote": "Direttore sanitario: Dott. Roberto Citarella · Tutte le immagini presenti sul sito sono sotto il copyright di Progetto Dentale Voltese",
-  "generatedAt": "2026-12-02T11:04:40.191Z",
+  "generatedAt": "2026-12-02T13:18:24.963Z",
   "assetCount": 0,
   "navigationPages": [
     {
@@ -131,7 +131,7 @@ export const site = {
         {
           "type": "list",
           "ordered": false,
-          "html": "<ul><li><a href=\"/igiene-orale-prevenzione/\">Igiene orale e Prevenzione</a></li><li><a href=\"/sbiancamento/\">Sbiancamento</a></li><li><a href=\"/conservativa-otturazioni/\">Conservativa (otturazioni)</a></li><li><a href=\"/endodonzia-devitalizzazioni/\">Endodonzia (devitalizzazioni)</a></li><li><a href=\"/pedodonzia-odontoiatria-infantile/\">Pedodonzia (odontoiatria infantile)</a></li><li><a href=\"/ortodonzia-allineatori-invisibili/\">Ortodonzia e Allineatori invisibili (adulti e bimbi)</a></li><li><a href=\"/estetica-diretta-faccette-composito/\">Estetica diretta (faccette in composito)</a></li><li><a href=\"/parodontologia-cure-gengivali/\">Parodontologia (cure gengivali)</a></li><li><a href=\"/protesi-fissa-mobile/\">Protesi fissa e mobile</a></li><li><a href=\"/chirurgia-stomatologica/\">Chirurgia Stomatologica</a></li><li><a href=\"/implantologia-tradizionale-computer-guidata/\">Implantologia tradizionale e computer guidata</a></li><li><a href=\"/gnatologia-articolazione-temporo-mandibolare/\">Gnatologia (disturbi articolazione temporo-mandibolare)</a></li><li><a href=\"/dispositivi-russamento-apnee-notturne/\">Dispositivi contro il russamento e le apnee notturne</a></li></ul>"
+          "html": "<ul><li><a href=\"/igiene-orale-prevenzione/\">Igiene orale e Prevenzione</a></li><li><a href=\"/sbiancamento/\">Sbiancamento</a></li><li><a href=\"/conservativa-otturazioni/\">Conservativa (otturazioni)</a></li><li><a href=\"/endodonzia-devitalizzazioni/\">Endodonzia (devitalizzazioni)</a></li><li><a href=\"/pedodonzia-odontoiatria-infantile/\">Pedodonzia (odontoiatria infantile)</a></li><li><a href=\"/ortodonzia-allineatori-invisibili/\">Ortodonzia e Allineatori invisibili (adulti e bimbi)</a></li><li><a href=\"/estetica-diretta-faccette-composito/\">Estetica diretta (faccette in composito)</a></li><li><a href=\"/parodontologia-cure-gengivali/\">Parodontologia (cure gengivali)</a></li><li><a href=\"/protesi-fissa-mobile/\">Protesi fissa e mobile</a></li><li><a href=\"/chirurgia-stomatologica/\">Chirurgia Stomatologica</a></li><li><a href=\"/implantologia-tradizionale-computer-guidata/\">Implantologia tradizionale e computer guidata</a></li><li><a href=\"/gnatologia-articolazione-temporo-mandibolare/\">Gnatologia (disturbi articolazione temporo-mandibolare)</a></li></ul>"
         }
       ]
     },
@@ -368,10 +368,6 @@ export const site = {
         {
           "label": "Gnatologia (disturbi articolazione temporo-mandibolare)",
           "href": "/gnatologia-articolazione-temporo-mandibolare/"
-        },
-        {
-          "label": "Dispositivi contro il russamento e le apnee notturne",
-          "href": "/dispositivi-russamento-apnee-notturne/"
         }
       ]
     },
@@ -634,26 +630,6 @@ export const site = {
           "type": "heading",
           "level": 1,
           "text": "Gnatologia (disturbi articolazione temporo-mandibolare)"
-        },
-        {
-          "type": "paragraph",
-          "html": "<p>Pagina trattamento in preparazione.</p>"
-        }
-      ]
-    },
-    {
-      "path": "/dispositivi-russamento-apnee-notturne/",
-      "slug": "dispositivi-russamento-apnee-notturne",
-      "kind": "treatment",
-      "title": "Dispositivi contro il russamento e le apnee notturne - Progetto Dentale Voltese",
-      "navTitle": "Dispositivi contro il russamento e le apnee notturne",
-      "description": "Pagina trattamento in preparazione.",
-      "hasContactForm": false,
-      "blocks": [
-        {
-          "type": "heading",
-          "level": 1,
-          "text": "Dispositivi contro il russamento e le apnee notturne"
         },
         {
           "type": "paragraph",

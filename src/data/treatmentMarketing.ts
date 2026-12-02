@@ -70,7 +70,6 @@ export const treatmentMarketingPaths = [
   '/chirurgia-stomatologica/',
   '/implantologia-tradizionale-computer-guidata/',
   '/gnatologia-articolazione-temporo-mandibolare/',
-  '/dispositivi-russamento-apnee-notturne/',
 ] as const;
 
 export type TreatmentMarketingPath = (typeof treatmentMarketingPaths)[number];
@@ -986,97 +985,6 @@ export const treatmentMarketingPages = {
     ],
     finalKicker: 'Dolore, rigidità o affaticamento?',
     finalTitle: 'Valutiamo dolore e funzione della tua mandibola.',
-    ogImage: '/assets/voltese/riunito.jpg',
-  },
-  '/dispositivi-russamento-apnee-notturne/': {
-    seoTitle: 'Dispositivi per russamento e apnee notturne',
-    description:
-      'Dispositivi intraorali personalizzati per russamento e alcuni casi di apnea ostruttiva, inseriti in un percorso coordinato con il medico del sonno.',
-    requestLabel: 'Dispositivi contro il russamento e le apnee notturne',
-    heroTitle: 'Russamento e apnee notturne',
-    kicker: 'Odontoiatria del sonno',
-    lead:
-      'Dispositivi intraorali su misura che possono contribuire alla gestione del russamento e, su indicazione medica, di alcuni casi di apnea ostruttiva.',
-    trustItems: [
-      'Diagnosi del sonno prima del dispositivo',
-      'Dispositivo personalizzato e regolabile',
-      'Controllo odontoiatrico e verifica specialistica',
-    ],
-    formOptions: ['Russamento già valutato dal medico', 'Apnea ostruttiva diagnosticata', 'Controllo di un dispositivo esistente'],
-    sections: [
-      {
-        title: 'A cosa serve',
-        paragraphs: [
-          'I dispositivi di avanzamento mandibolare mantengono la mandibola in una posizione controllata durante il sonno e possono favorire il passaggio dell’aria nelle vie aeree superiori. Sono utilizzati per il russamento primario e, quando prescritti nel percorso medico, per alcuni adulti con apnea ostruttiva.',
-          'Se efficace e correttamente regolato, il dispositivo può contribuire a gestire il problema respiratorio durante l’uso, ma non equivale a una guarigione e non è indicato per ogni disturbo del sonno. Non tratta le apnee centrali e non sostituisce la valutazione del medico del sonno o la CPAP quando questa resta la terapia indicata.',
-        ],
-      },
-      {
-        title: 'Per chi è indicato',
-        paragraphs: [
-          'Può essere valutato negli adulti con russamento primario confermato dal medico del sonno e, in alcuni casi di apnea ostruttiva, quando lo specialista lo ritiene appropriato, per esempio se la CPAP non è tollerata o viene concordata un’alternativa.',
-          'Russare non permette di distinguere autonomamente un semplice rumore da un’apnea. Prima della realizzazione è necessario un inquadramento medico supportato dagli esami del sonno ritenuti appropriati; denti, gengive e articolazioni devono inoltre consentire l’uso del dispositivo.',
-        ],
-      },
-      {
-        title: 'Come si svolge e come prepararsi',
-        paragraphs: [
-          'Il percorso parte dalla diagnosi del medico del sonno e dalla condivisione del relativo referto. La visita odontoiatrica controlla salute orale, stabilità dei denti, movimenti mandibolari e articolazioni, quindi impronte o scansioni consentono di realizzare un dispositivo su misura.',
-          'L’avanzamento viene regolato progressivamente per ricercare un equilibrio tra tollerabilità ed efficacia. Il miglioramento del rumore riferito non basta a dimostrare il controllo dell’apnea: la risposta deve essere verificata dal percorso specialistico, spesso con un nuovo esame del sonno.',
-        ],
-      },
-      {
-        title: 'Dopo il trattamento',
-        paragraphs: [
-          'All’inizio possono comparire maggiore salivazione, secchezza, tensione muscolare, fastidio ai denti o alle articolazioni e una temporanea diversa percezione del morso. I controlli permettono di adattare il dispositivo e intercettare eventuali cambiamenti dentali o occlusali.',
-          'Pulizia quotidiana, uso secondo prescrizione e verifiche odontoiatriche e mediche sono indispensabili. Sonnolenza persistente, peggioramento dei sintomi o difficoltà nell’uso vanno riferiti al team curante senza sospendere o sostituire autonomamente altre terapie.',
-        ],
-      },
-    ],
-    faqs: [
-      {
-        question: 'Se russo significa che ho un’apnea notturna?',
-        answer:
-          'Non necessariamente, ma il russamento è uno dei possibili segnali dell’apnea ostruttiva. La distinzione richiede una valutazione medica e, quando indicato, uno studio del sonno.',
-      },
-      {
-        question: 'Il dispositivo può sostituire la CPAP?',
-        answer:
-          'Solo se il medico del sonno considera appropriata questa alternativa. La CPAP rimane più efficace in molti pazienti e non deve essere sospesa senza una decisione condivisa con lo specialista.',
-      },
-      {
-        question: 'Un dispositivo acquistato online è equivalente?',
-        answer:
-          'I dispositivi su misura e regolabili consentono di considerare denti, articolazioni e avanzamento mandibolare e di controllare gli effetti nel tempo. Le soluzioni non personalizzate non offrono lo stesso percorso di valutazione e monitoraggio.',
-      },
-      {
-        question: 'Come si verifica che il dispositivo funzioni?',
-        answer:
-          'Russamento percepito e sensazione soggettiva non sono sufficienti per valutare un’apnea. L’efficacia viene confermata dal medico del sonno attraverso follow-up ed esame ritenuto adeguato.',
-      },
-    ],
-    pathwayTitle: 'Un percorso coordinato',
-    pathwayLead:
-      'Diagnosi medica, valutazione odontoiatrica e verifica dell’efficacia hanno ruoli distinti e complementari.',
-    pathwayCards: [
-      {
-        icon: 'sleep',
-        title: 'Partiamo dalla diagnosi',
-        text: 'Il referto del sonno chiarisce natura del problema e ruolo possibile del dispositivo intraorale.',
-      },
-      {
-        icon: 'device',
-        title: 'Personalizziamo il dispositivo',
-        text: 'Valutazione odontoiatrica, scansioni e regolazione progressiva adattano il trattamento alla bocca.',
-      },
-      {
-        icon: 'monitoring',
-        title: 'Verifichiamo la risposta',
-        text: 'Controlli dentali e rivalutazione specialistica verificano tollerabilità, effetti ed efficacia respiratoria.',
-      },
-    ],
-    finalKicker: 'Hai già una diagnosi del sonno?',
-    finalTitle: 'Affrontiamo russamento e apnee con un percorso coordinato.',
     ogImage: '/assets/voltese/riunito.jpg',
   },
 } satisfies Record<TreatmentMarketingPath, TreatmentMarketingConfig>;

@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import LocationsSection from '../components/LocationsSection.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title={`Orari e sede | ${site.name}`}
+  description="Indirizzo, recapiti e orari di Progetto Dentale Voltese, studio dentistico a Volta Mantovana."
+  canonicalPath="/orari-e-sedi/"
+>
+  <LocationsSection />
+</BaseLayout>

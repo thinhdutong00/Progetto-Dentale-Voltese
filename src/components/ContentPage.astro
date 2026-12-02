@@ -1,0 +1,3339 @@
+---
+import ContactForm from './ContactForm.astro';
+import ClinicalCasesCarousel from './ClinicalCasesCarousel.astro';
+import ClinicalCasesOriginalGrid from './ClinicalCasesOriginalGrid.astro';
+import MobileHomeCta from './MobileHomeCta.astro';
+import ScrapedHome from './ScrapedHome.astro';
+import SectionBand from './SectionBand.astro';
+import TreatmentPrefooterCta from './TreatmentPrefooterCta.astro';
+import { site, type SitePage } from '../data/site';
+import { getOriginalImageAlt } from '../data/originalImageAlt';
+
+interface Props {
+  page: SitePage;
+}
+
+const { page } = Astro.props;
+const titleBlock = page.blocks.find((block) => block.type === 'heading');
+const pageTitle = titleBlock?.text || page.navTitle;
+const bodyBlocks = page.path === '/' ? page.blocks : page.blocks.filter((block) => block !== titleBlock);
+
+const cleanHeading = (text = '') =>
+  text
+    .replace(/Dottoressa(?=[A-ZÀ-Ý])/g, 'Dottoressa ')
+    .replace(/Dottor(?=[A-ZÀ-Ý])/g, 'Dottor ')
+    .replace('Casi CliniciEsempi di lavori eseguiti dallo studio odontoiatrico', 'Casi Clinici')
+    .trim();
+
+const hasImmersiveLegalHero = page.path === '/privacy-policy/' || page.path === '/cookie-privacy/';
+const legalHeroKicker = page.path === '/cookie-privacy/' ? 'Cookie' : 'Privacy';
+const faqItems = [
+  {
+    question: 'Come posso prenotare una visita?',
+    answer: 'Puoi usare il modulo di prenotazione online oppure contattare direttamente lo studio. Dopo la richiesta verrai ricontattato per definire disponibilità e motivo della visita.',
+  },
+  {
+    question: 'Cosa devo portare alla prima visita?',
+    answer: 'Porta eventuali radiografie, referti, bite o documentazione clinica recente. Se non hai esami disponibili, lo studio valuterà durante la visita quali approfondimenti siano necessari.',
+  },
+  {
+    question: 'Lo studio segue anche bambini e ragazzi?',
+    answer: 'Sì, sono disponibili percorsi dedicati ai bambini e agli adolescenti, con attenzione alla prevenzione, alla serenità durante la visita e alla valutazione ortodontica quando indicata.',
+  },
+  {
+    question: 'Posso richiedere una visita urgente?',
+    answer: 'Sì. In caso di dolore, trauma o gonfiore puoi inviare una richiesta o chiamare lo studio: il team ti aiuterà a capire la priorità e la prima disponibilità utile.',
+  },
+  {
+    question: 'Quali trattamenti vengono eseguiti nello studio?',
+    answer: 'Lo studio si occupa di prevenzione, igiene, conservativa, endodonzia, ortodonzia, parodontologia, implantologia, protesi, estetica dentale e altri trattamenti odontoiatrici su piano personalizzato.',
+  },
+  {
+    question: 'Sono disponibili allineatori trasparenti?',
+    answer: 'Sì, gli allineatori trasparenti possono essere valutati per adulti e ragazzi. L’indicazione dipende dalla diagnosi ortodontica e dagli obiettivi clinici del singolo caso.',
+  },
+  {
+    question: 'Lo studio lavora con tecnologie digitali?',
+    answer: 'Sì. Lo studio dispone di radiografia panoramica digitale in sede: quando la visita lo richiede, l’esame viene eseguito direttamente a Volta Mantovana e le immagini aiutano a spiegare diagnosi e piano di cura.',
+  },
+  {
+    question: 'Dove si trova lo studio?',
+    answer: 'Progetto Dentale Voltese riceve a Volta Mantovana, in Via Risorgimento 57. Ingresso, parcheggio e servizi sono accessibili anche in sedia a rotelle.',
+  },
+  {
+    question: 'Accettate convenzioni o fondi sanitari?',
+    answer: 'Puoi segnalare eventuali fondi, assicurazioni o casse sanitarie: ti indicheremo quale documentazione può essere rilasciata per la richiesta di rimborso. In studio puoi pagare anche con carte e chiedere informazioni sui piani di pagamento.',
+  },
+];
+
+const emergencyCopyBlocks = [
+  {
+    lead: 'Un dolore improvviso, un trauma o un gonfiore non vanno rimandati.',
+    support: 'Nelle urgenze dentali Progetto Dentale Voltese ti aiuta a capire rapidamente la priorita del problema e il percorso piu adatto per intervenire.',
+  },
+  {
+    lead: 'Puoi inviare una richiesta dedicata indicando sintomi, intensita del dolore e disponibilità.',
+    support: 'La segreteria raccogliera le informazioni essenziali e ti ricontattera per organizzare la visita urgente nel modo piu rapido possibile.',
+  },
+];
+type ClinicalFaqItem = {
+  question: string;
+  answer: string;
+};
+
+type SiteBlock = SitePage['blocks'][number];
+type SiteParagraphBlock = Extract<SiteBlock, { type: 'paragraph' }>;
+
+type ClinicalShowcasePage = {
+  title: string;
+  heroImage: string;
+  heroAlt: string;
+  heroImagePosition?: string;
+  heroLines: string[];
+  intro: {
+    lead: string;
+    support: string;
+    feature: string;
+    final: string;
+  };
+  faqTitle: string;
+  faq: ClinicalFaqItem[];
+};
+
+const clinicalShowcasePages: Record<string, ClinicalShowcasePage> = {
+  '/estetica/': {
+    title: 'Estetica dentale',
+    heroImage: '/assets/voltese/sala-operativa-dettaglio.jpg',
+    heroAlt: 'Dettaglio di una sala operativa dello studio',
+    heroImagePosition: 'center 48%',
+    heroLines: [
+      'L’odontoiatria estetica non serve solo a migliorare il sorriso.',
+      'Serve a rispettare forma, funzione, colore e naturalezza.',
+      'Prima si valuta cosa cambiare e cosa proteggere.',
+    ],
+    intro: {
+      lead: 'Un sorriso più armonico nasce da una diagnosi, non da un modello uguale per tutti.',
+      support: 'Valutiamo denti, gengive, colore, proporzioni, masticazione e aspettative.',
+      feature: 'Prima si decide cosa serve davvero',
+      final: 'Sbiancamento, composito, ceramica o un percorso combinato: ogni scelta ha indicazioni, limiti e tempi da chiarire prima di iniziare.',
+    },
+    faqTitle: 'Dubbi prima di scegliere le faccette',
+    faq: [
+      {
+        question: 'Le faccette rovinano i denti?',
+        answer:
+          'Non necessariamente. Prima si valuta quanto smalto è presente, se ci sono vecchie ricostruzioni, come chiudono i denti e se ci sono abitudini come il bruxismo. Quando sono indicate, si lavora in modo conservativo; se il dente non è adatto, si propone un’altra soluzione.',
+      },
+      {
+        question: 'Il risultato rischia di sembrare finto?',
+        answer:
+          'Il progetto parte dal volto, dal sorriso, dal colore dei denti, dalle proporzioni e dalla masticazione. L’obiettivo non è avere denti tutti uguali o troppo bianchi, ma un sorriso naturale e coerente con la persona.',
+      },
+      {
+        question: 'Se ho denti storti o consumati posso fare subito le faccette?',
+        answer:
+          'A volte sì, ma spesso prima bisogna capire se conviene correggere allineamento, usura, gengive o chiusura dei denti. Saltare questa valutazione può rendere il risultato meno stabile nel tempo.',
+      },
+      {
+        question: 'Meglio sbiancamento, composito o ceramica?',
+        answer:
+          'Dipende da cosa vuoi cambiare: colore, forma, lunghezza, spazi tra i denti o vecchie otturazioni visibili. In alcuni casi basta uno sbiancamento o un restauro in composito; in altri la ceramica è più indicata.',
+      },
+      {
+        question: 'Faranno male o i denti diventeranno sensibili?',
+        answer:
+          'La visita serve anche a valutare sensibilità, gengive e quantità di tessuto dentale disponibile. Se prevediamo fastidi, limiti o attenzioni particolari, li spieghiamo prima di iniziare.',
+      },
+      {
+        question: 'Quanto durano e cosa può farle durare meno?',
+        answer:
+          'La durata dipende da materiale, igiene, controlli, masticazione, bruxismo e abitudini quotidiane. Bite, controlli periodici e una buona manutenzione aiutano a proteggere il lavoro nel tempo.',
+      },
+      {
+        question: 'Dopo aver migliorato il sorriso, cosa dovrò considerare?',
+        answer:
+          'Quando il primo problema estetico è risolto possono emergere dettagli come gengive, colore dei denti vicini, vecchie otturazioni, usura o stabilità del morso. Per questo il piano iniziale deve guardare al sorriso completo, non solo al singolo dente.',
+      },
+    ],
+  },
+  '/protesi/': {
+    title: 'Protesi',
+    heroImage: '/assets/menu/casi-clinici-protesi.png',
+    heroAlt: 'Progettazione digitale di una protesi dentale al computer',
+    heroImagePosition: '54% 50%',
+    heroLines: [
+      'Riabilitazioni progettate per recuperare stabilità, comfort e naturalezza del sorriso. Dalla singola corona ai casi più complessi, scegliamo la soluzione dopo una diagnosi chiara.',
+    ],
+    intro: {
+      lead: 'Non è solo sostituire un dente.',
+      support:
+        'È il modo in cui ricostruiamo equilibrio, masticazione ed estetica quando uno o più denti sono compromessi o mancanti. Ogni riabilitazione parte da una diagnosi completa: valutiamo denti residui, gengive, occlusione, spazio disponibile e aspettative, così la soluzione non sia solo bella da vedere ma stabile e sostenibile nel tempo.',
+      feature: 'Prima la diagnosi, poi la soluzione.',
+      final:
+        'Non esiste un’unica risposta valida per tutti. In alcuni casi basta un ponte adesivo o una faccetta, in altri servono corona, provvisorio, impianto o una riabilitazione più ampia. La scelta viene costruita passo dopo passo, spiegando cosa possiamo conservare, cosa va sostituito e quali tempi servono per arrivare a un risultato naturale.',
+    },
+    faqTitle: 'Dubbi prima di una riabilitazione protesica',
+    faq: [
+      {
+        question: 'Meglio corona, ponte o impianto?',
+        answer:
+          'Dipende dal dente residuo, dall’osso, dai denti vicini, dalla gengiva e dalla funzione. La visita serve a confrontare le opzioni senza partire dalla soluzione già pronta.',
+      },
+      {
+        question: 'Il dente va sempre limato molto?',
+        answer:
+          'No. Alcune soluzioni richiedono preparazioni minime, altre più importanti. Il punto è conservare ciò che è sano e creare spazio solo quando serve davvero.',
+      },
+      {
+        question: 'Una corona o un ponte si vedono?',
+        answer:
+          'L’obiettivo è integrare colore, forma e proporzioni con i denti vicini. La naturalezza dipende dalla diagnosi, dal materiale e dal progetto protesico.',
+      },
+      {
+        question: 'Quanto dura una protesi?',
+        answer:
+          'Dipende da igiene, controlli, masticazione, bruxismo, materiali e qualità dei denti di supporto. La manutenzione è parte del trattamento.',
+      },
+      {
+        question: 'Posso avere prima un provvisorio?',
+        answer:
+          'Spesso sì. Il provvisorio aiuta a proteggere, masticare e valutare forma, comfort ed estetica prima della soluzione definitiva.',
+      },
+      {
+        question: 'Se ho poco osso o gengiva, cosa succede?',
+        answer:
+          'Prima si valuta il supporto. A volte serve rigenerare o modificare il piano; altre volte una soluzione protesica diversa è più indicata.',
+      },
+    ],
+  },
+  '/parodontologia/': {
+    title: 'Parodontologia',
+    heroImage: '/assets/menu/casi-clinici-parodontologia.png',
+    heroAlt: 'Controllo parodontale su gengive e denti',
+    heroImagePosition: '54% 48%',
+    heroLines: [
+      'Gengive che sanguinano, denti mobili o recessioni non sono dettagli.',
+      'La parodontologia stabilizza i tessuti che sostengono i denti.',
+      'Prima si capisce cosa si può conservare.',
+    ],
+    intro: {
+      lead: 'Prima di parlare di estetica, protesi o impianti, bisogna capire se denti e gengive sono stabili.',
+      support: 'Misuriamo tasche, mobilità, sanguinamento, recessioni e qualità dell’igiene quotidiana.',
+      feature: 'L’obiettivo è conservare ciò che può essere conservato',
+      final: 'Quando la situazione è sotto controllo, si può ragionare su estetica, chirurgia mucogengivale, protesi o riabilitazioni più complete.',
+    },
+    faqTitle: 'Domande frequenti su gengive e parodontite',
+    faq: [
+      {
+        question: 'Se le gengive sanguinano devo preoccuparmi?',
+        answer:
+          'Il sanguinamento non va ignorato. Può dipendere da infiammazione gengivale o da problemi più profondi: la visita serve a capire la causa e la priorità.',
+      },
+      {
+        question: 'Parodontite significa perdere i denti?',
+        answer:
+          'Non sempre. Se diagnosticata e controllata, molti denti possono essere mantenuti. Il punto è stabilizzare la malattia prima che avanzi.',
+      },
+      {
+        question: 'Le gengive ritirate tornano come prima?',
+        answer:
+          'Dipende dal tipo di recessione, dallo spessore dei tessuti e dalla causa. In alcuni casi si può migliorare sensibilità, estetica e protezione della radice.',
+      },
+      {
+        question: 'Posso mettere impianti se ho la parodontite?',
+        answer:
+          'Prima va controllata la malattia parodontale. Inserire impianti in una bocca instabile aumenta il rischio di problemi nel tempo.',
+      },
+      {
+        question: 'Quando serve la chirurgia gengivale?',
+        answer:
+          'Serve quando la terapia non chirurgica non basta o quando bisogna correggere recessioni, difetti gengivali o tessuti poco stabili.',
+      },
+      {
+        question: 'Dopo la cura devo fare controlli frequenti?',
+        answer:
+          'Sì. La parodontite richiede mantenimento: sedute periodiche, igiene domiciliare corretta e controlli personalizzati.',
+      },
+    ],
+  },
+  '/implantologia/': {
+    title: 'Implantologia',
+    heroImage: '/assets/menu/casi-clinici-implantologia.png',
+    heroAlt: 'Impianto dentale con corona e gengiva',
+    heroImagePosition: '50% 52%',
+    heroLines: [
+      'Quando uno o più denti mancano, gli impianti possono restituire denti fissi e masticazione.',
+      'Prima si studiano osso, gengiva, occlusione e protesi finale.',
+      'La chirurgia viene dopo il progetto.',
+    ],
+    intro: {
+      lead: 'L’implantologia funziona quando è pianificata con precisione.',
+      support: 'Non si valuta solo l’impianto, ma lo spazio disponibile, i tessuti, la masticazione e il risultato protesico.',
+      feature: 'Il progetto viene prima della chirurgia',
+      final: 'In alcuni casi si può lavorare con chirurgia guidata, rigenerazione o carico immediato; in altri è più prudente procedere per fasi.',
+    },
+    faqTitle: 'Dubbi prima degli impianti dentali',
+    faq: [
+      {
+        question: 'L’intervento di implantologia fa male?',
+        answer:
+          'La chirurgia viene programmata per essere controllata e gestibile. Durante la visita si valutano tecnica, tempi, anestesia e decorso atteso.',
+      },
+      {
+        question: 'I denti fissi in giornata sono sempre possibili?',
+        answer:
+          'No. Dipende da osso, stabilità degli impianti, tipo di riabilitazione e condizioni generali. Quando non è indicato, forzare i tempi non aiuta.',
+      },
+      {
+        question: 'Se mi hanno detto che ho poco osso?',
+        answer:
+          'Serve una valutazione radiologica e clinica. A volte si può rigenerare, a volte si cambia progetto, a volte esistono alternative più semplici.',
+      },
+      {
+        question: 'Quanto dura un impianto?',
+        answer:
+          'La durata dipende da igiene, controlli, fumo, carichi masticatori, salute gengivale e qualità della protesi. Gli impianti vanno mantenuti come i denti.',
+      },
+      {
+        question: 'Meglio salvare un dente o mettere un impianto?',
+        answer:
+          'Quando un dente è recuperabile in modo prevedibile, conservarlo può essere la scelta migliore. L’impianto è una soluzione, non una scorciatoia.',
+      },
+      {
+        question: 'Posso sostituire una vecchia protesi mobile?',
+        answer:
+          'Spesso sì, ma prima si valutano osso, gengive, spazio, estetica e aspettative. Il piano può essere fisso, rimovibile o combinato.',
+      },
+    ],
+  },
+  '/ortodonzia/': {
+    title: 'Ortodonzia',
+    heroImage: '/assets/menu/casi-clinici-ortodonzia.png',
+    heroAlt: 'Allineatore trasparente applicato sul sorriso',
+    heroImagePosition: '52% 50%',
+    heroLines: [
+      'Denti storti, spazi, affollamento o morso scorretto non sono solo estetica.',
+      'Allineare significa migliorare sorriso, funzione e stabilità.',
+      'Mascherine o apparecchio si scelgono dopo la diagnosi.',
+    ],
+    intro: {
+      lead: 'L’ortodonzia parte da una diagnosi completa.',
+      support: 'Valutiamo denti, arcate, profilo, masticazione, igiene e crescita nei pazienti più giovani.',
+      feature: 'Il dispositivo non è il punto di partenza',
+      final: 'Gli allineatori sono una possibilità, ma non sempre la più indicata: contano i movimenti necessari, la collaborazione e la stabilità finale.',
+    },
+    faqTitle: 'Domande frequenti su ortodonzia e allineatori',
+    faq: [
+      {
+        question: 'Gli allineatori trasparenti vanno bene per tutti?',
+        answer:
+          'No. Sono molto utili in molti casi, ma non sostituiscono la diagnosi. Prima si valuta che tipo di movimento serve e quanto è prevedibile.',
+      },
+      {
+        question: 'Sono troppo adulto per l’ortodonzia?',
+        answer:
+          'L’età da sola non è un limite. Conta la salute di denti e gengive, la motivazione e il tipo di correzione necessaria.',
+      },
+      {
+        question: 'Quanto dura un trattamento ortodontico?',
+        answer:
+          'Dipende da affollamento, morso, obiettivi e collaborazione. Dopo la visita si può stimare un percorso realistico.',
+      },
+      {
+        question: 'Fa male spostare i denti?',
+        answer:
+          'Si può avvertire pressione o fastidio nei primi giorni dopo l’attivazione o il cambio mascherina. Di solito è temporaneo.',
+      },
+      {
+        question: 'Cosa succede dopo aver finito?',
+        answer:
+          'Serve una contenzione. I denti tendono a muoversi nel tempo: mantenere il risultato è parte del trattamento.',
+      },
+      {
+        question: 'Quando portare un bambino a controllo?',
+        answer:
+          'Una valutazione precoce aiuta a intercettare crescita, morso, respirazione e abitudini. Non sempre si interviene subito, ma si decide quando ha senso farlo.',
+      },
+    ],
+  },
+  '/conservativa/': {
+    title: 'Conservativa',
+    heroImage: '/assets/menu/casi-clinici-conservativa.png',
+    heroAlt: 'Restauro conservativo su molare',
+    heroImagePosition: '52% 48%',
+    heroLines: [
+      'Carie, fratture e vecchie otturazioni si trattano prima che diventino problemi più grandi.',
+      'Conservare significa salvare tessuto sano.',
+      'Forma, funzione ed estetica devono tornare insieme.',
+    ],
+    intro: {
+      lead: 'La conservativa è la cura del dente naturale.',
+      support: 'Si lavora su carie, fratture, usura e restauri infiltrati, mantenendo più struttura sana possibile.',
+      feature: 'Il dettaglio cambia la durata',
+      final: 'Isolamento, adesione, scelta del materiale e controllo dell’occlusione fanno la differenza tra una semplice otturazione e un restauro stabile.',
+    },
+    faqTitle: 'Dubbi su carie, fratture e ricostruzioni',
+    faq: [
+      {
+        question: 'Una vecchia otturazione va sempre cambiata?',
+        answer:
+          'No. Si cambia se è infiltrata, fratturata, non sigilla più o crea problemi estetici o funzionali. La visita serve a distinguere controllo da intervento.',
+      },
+      {
+        question: 'Il composito dura nel tempo?',
+        answer:
+          'Sì, se indicato e mantenuto. Durata e stabilità dipendono da isolamento, adesione, carichi masticatori, igiene e controlli.',
+      },
+      {
+        question: 'Un dente fratturato si può salvare?',
+        answer:
+          'Spesso sì, ma dipende da profondità della frattura, quantità di dente residuo e coinvolgimento della polpa. Prima si valuta la prognosi.',
+      },
+      {
+        question: 'Perché usate la diga di gomma?',
+        answer:
+          'Per isolare il dente da saliva e umidità. Migliora controllo, adesione e precisione del restauro.',
+      },
+      {
+        question: 'Se la carie non fa male devo curarla?',
+        answer:
+          'Sì, se è attiva. Molte carie iniziali non fanno male: aspettare può significare arrivare a devitalizzazione o ricostruzioni più complesse.',
+      },
+      {
+        question: 'Dopo un restauro può esserci sensibilità?',
+        answer:
+          'Può succedere per un periodo limitato. Se persiste, va controllata occlusione, profondità della lesione e risposta del dente.',
+      },
+    ],
+  },
+  '/endodonzia/': {
+    title: 'Endodonzia',
+    heroImage: '/assets/menu/casi-clinici-endodonzia.png',
+    heroAlt: 'Trattamento endodontico su sezione di dente',
+    heroImagePosition: '50% 48%',
+    heroLines: [
+      'Quando la polpa del dente è infiammata o infetta, la cura canalare può evitare l’estrazione.',
+      'Il dolore va capito, non solo spento.',
+      'Dopo la cura, il dente va protetto.',
+    ],
+    intro: {
+      lead: 'L’endodonzia serve a salvare denti compromessi in profondità.',
+      support: 'Si valutano dolore, radiografie, lesioni, vecchie cure e quantità di dente residuo.',
+      feature: 'Il canale si cura, il dente si ricostruisce',
+      final: 'Dopo la terapia canalare va pianificata una chiusura stabile: restauro, intarsio o corona dipendono da quanto dente rimane.',
+    },
+    faqTitle: 'Domande frequenti sulla devitalizzazione',
+    faq: [
+      {
+        question: 'La devitalizzazione fa male?',
+        answer:
+          'L’obiettivo è togliere il dolore, non crearne altro. Con anestesia e diagnosi corretta la seduta è generalmente gestibile.',
+      },
+      {
+        question: 'Un dente devitalizzato dura?',
+        answer:
+          'Può durare a lungo se la cura canalare è corretta e se il dente viene ricostruito e protetto nel modo giusto.',
+      },
+      {
+        question: 'Perché un dente già curato può fare ancora male?',
+        answer:
+          'Può esserci una lesione residua, una frattura, un canale non trattato o una ricostruzione non più sigillante. Va rivalutato con esami mirati.',
+      },
+      {
+        question: 'Quando serve rifare una cura canalare?',
+        answer:
+          'Quando una vecchia terapia non sigilla più o quando la lesione non guarisce. Il ritrattamento si valuta caso per caso.',
+      },
+      {
+        question: 'Meglio devitalizzare o togliere il dente?',
+        answer:
+          'Se il dente è recuperabile in modo prevedibile, salvarlo può essere la scelta più conservativa. L’estrazione si valuta quando la prognosi è sfavorevole.',
+      },
+      {
+        question: 'Dopo la devitalizzazione serve una corona?',
+        answer:
+          'Non sempre, ma spesso sì quando manca molta struttura. Il rischio maggiore non è il canale, ma la frattura del dente non protetto.',
+      },
+    ],
+  },
+};
+
+const clinicalShowcase = clinicalShowcasePages[page.path];
+const clinicalShowcaseTitle = clinicalShowcase?.title ?? cleanHeading(pageTitle);
+const usesRefinedMobileClinicalStyle = new Set([
+  '/estetica/',
+  '/protesi/',
+  '/parodontologia/',
+  '/implantologia/',
+  '/ortodonzia/',
+  '/conservativa/',
+  '/endodonzia/',
+]).has(page.path);
+const clinicalShowcaseKeepsParagraphs = new Set([
+  '/protesi/',
+  '/parodontologia/',
+  '/implantologia/',
+  '/ortodonzia/',
+  '/conservativa/',
+  '/endodonzia/',
+]).has(page.path);
+const clinicalShowcaseBodyBlocks = bodyBlocks.filter((block) => {
+  if (!clinicalShowcase) return true;
+  if (block.type === 'heading' && cleanHeading(block.text) === 'Casi Clinici') return false;
+  if (block.type === 'paragraph' && !clinicalShowcaseKeepsParagraphs) return false;
+
+  const isClinicalLinkList =
+    block.type === 'list' &&
+    block.html.includes('/protesi/') &&
+    block.html.includes('/implantologia/') &&
+    block.html.includes('/video/');
+
+  return !isClinicalLinkList;
+});
+
+const isClinicalTimeHeading = (text = '') => /^ore\s+\d{1,2}(?:[,.]\d{2})?$/i.test(cleanHeading(text));
+const isClinicalCaseHeading = (text = '') => /^Caso\s+\d+/i.test(cleanHeading(text));
+const shouldShowClinicalCaption = (alt = '', title = '') => {
+  const normalizedAlt = cleanHeading(alt).toLocaleLowerCase('it-IT');
+  const normalizedTitle = cleanHeading(title).toLocaleLowerCase('it-IT');
+  return Boolean(normalizedAlt && normalizedAlt !== normalizedTitle);
+};
+
+type ClinicalMediaGroup = {
+  label: string;
+  notes: SiteParagraphBlock[];
+  images: Extract<SiteBlock, { type: 'image' }>[];
+};
+
+type ClinicalRenderItem =
+  | { type: 'block'; block: SiteBlock }
+  | { type: 'mediaGrid'; groups: ClinicalMediaGroup[] };
+
+// Reviewed full-smile photographs, paired within the same case and treatment phase.
+const clinicalOverviewImages = new Set<string>([]);
+
+const clinicalImagePriority = (image: ClinicalMediaGroup['images'][number]) =>
+  clinicalOverviewImages.has(image.src) ? 0 : 1;
+
+const buildClinicalRenderItems = (blocks: SiteBlock[]): ClinicalRenderItem[] => {
+  const items: ClinicalRenderItem[] = [];
+  let index = 0;
+
+  while (index < blocks.length) {
+    const block = blocks[index];
+
+    if (block.type === 'heading' && block.level >= 4) {
+      const groups: ClinicalMediaGroup[] = [];
+
+      const flushGroups = () => {
+        if (groups.length === 0) return;
+        // Stable ordering keeps Prima/Dopo paired and retains every detail image.
+        const overviewFirstGroups = groups
+          .map((group) => ({
+            ...group,
+            images: [...group.images].sort((a, b) => clinicalImagePriority(a) - clinicalImagePriority(b)),
+          }))
+          .sort((a, b) =>
+            Number(b.images.some((image) => clinicalOverviewImages.has(image.src))) -
+            Number(a.images.some((image) => clinicalOverviewImages.has(image.src)))
+          );
+        items.push({ type: 'mediaGrid', groups: overviewFirstGroups });
+        groups.length = 0;
+      };
+
+      while (index < blocks.length) {
+        const labelBlock = blocks[index];
+        if (labelBlock.type !== 'heading' || labelBlock.level < 4) break;
+
+        const label = cleanHeading(labelBlock.text);
+
+        if (isClinicalCaseHeading(label)) {
+          flushGroups();
+          items.push({ type: 'block', block: labelBlock });
+          index += 1;
+          continue;
+        }
+
+        const notes: SiteParagraphBlock[] = [];
+        const images: Extract<SiteBlock, { type: 'image' }>[] = [];
+        index += 1;
+
+        while (index < blocks.length && blocks[index].type !== 'heading') {
+          if (blocks[index].type === 'paragraph') {
+            notes.push(blocks[index] as SiteParagraphBlock);
+          }
+          if (blocks[index].type === 'image') {
+            images.push(blocks[index] as Extract<SiteBlock, { type: 'image' }>);
+          }
+          index += 1;
+        }
+
+        if (isClinicalTimeHeading(label)) {
+          const previousGroup = groups[groups.length - 1];
+          if (previousGroup) {
+            previousGroup.notes.push(...notes);
+            previousGroup.images.push(...images);
+          } else if (notes.length > 0 || images.length > 0) {
+            groups.push({ label: '', notes, images });
+          }
+          continue;
+        }
+
+        if (notes.length > 0 || images.length > 0) {
+          groups.push({ label, notes, images });
+        } else {
+          flushGroups();
+          items.push({ type: 'block', block: labelBlock });
+        }
+      }
+
+      flushGroups();
+      continue;
+    }
+
+    items.push({ type: 'block', block });
+    index += 1;
+  }
+
+  return items;
+};
+
+const clinicalShowcaseRenderItems = buildClinicalRenderItems(clinicalShowcaseBodyBlocks);
+
+const conventionsHeroImage = '/assets/voltese/sala-operativa.jpg';
+const conventionsSteps = [
+  {
+    icon: '<rect x="7" y="10" width="34" height="28" rx="4"/><circle cx="17" cy="21" r="4"/><path d="M11.5 31c1.4-3.3 3.2-5 5.5-5s4.1 1.7 5.5 5M27 18h8M27 24h8M27 30h5"/>',
+    title: 'Segnala il tuo fondo',
+    text: 'Quando prenoti la visita puoi indicarci il nome della tua assicurazione, cassa sanitaria o fondo di riferimento.',
+  },
+  {
+    icon: '<path d="M12 6h16l8 8v28H12V6Z"/><path d="M28 6v8h8M18 22h12M18 28h7M18 35l3 3 7-7"/>',
+    title: 'Verifica la documentazione',
+    text: 'La segreteria ti aiuta a capire quali documenti amministrativi possono essere utili in base alle regole previste dal tuo piano.',
+  },
+  {
+    icon: '<circle cx="21" cy="25" r="11"/><path d="M23.5 19.5a6 6 0 1 0 0 11M16.5 23h7M16.5 27h6.5M32 9h9v9M41 9 32 18"/>',
+    title: 'Richiedi il rimborso',
+    text: 'Dopo la prestazione potrai presentare la documentazione al tuo ente secondo le modalità stabilite dalla tua copertura sanitaria.',
+  },
+];
+
+const officePageConfigs = {
+  '/volta-mantovana/': {
+    city: 'Volta Mantovana',
+    heroTitle: 'Volta Mantovana',
+    heroDescription:
+      'Lo studio di Progetto Dentale Voltese per visite, prevenzione e percorsi odontoiatrici coordinati.',
+    heroImage: '/assets/voltese/esterno-studio.jpg',
+    heroAlt: 'Ingresso di Progetto Dentale Voltese a Volta Mantovana',
+    heroImagePosition: '50% 50%',
+    lead: 'A Volta Mantovana trovi uno studio organizzato per trasformare ogni esigenza in un piano di cura chiaro.',
+    copy: [
+      'Lo studio segue adulti e bambini in tutte le principali aree dell’odontoiatria: prevenzione, igiene, conservativa, endodonzia, ortodonzia, parodontologia, implantologia, protesi ed estetica dentale.',
+      'La prima visita serve a capire priorità, diagnosi e tempi del percorso. Dalla radiografia in sede ai controlli periodici, l’obiettivo è costruire cure misurabili, comprensibili e sostenibili nel tempo.',
+    ],
+    details: [
+      {
+        label: 'Indirizzo',
+        title: 'Via Risorgimento, 57',
+        text: '46049 Volta Mantovana (MN)',
+        href: 'https://www.google.com/maps/search/?api=1&query=Via%20Risorgimento%2057%2046049%20Volta%20Mantovana',
+      },
+      {
+        label: 'Telefono',
+        title: '+39 0376 838075',
+        text: 'Chiama lo studio di Volta Mantovana',
+        href: 'tel:+390376838075',
+      },
+      {
+        label: 'Email',
+        title: site.offices[0].email,
+        text: 'Scrivi alla segreteria',
+        href: site.offices[0].emailHref,
+      },
+      {
+        label: 'Orari',
+        title: 'Mar, Mer e Ven',
+        text: 'Martedì 09:00–12:00 e 15:00–18:30. Mercoledì 09:00–12:00. Venerdì 10:00–18:30.',
+        href: undefined,
+      },
+    ],
+  },
+} as const;
+
+const officePage = officePageConfigs[page.path as keyof typeof officePageConfigs];
+---
+
+{page.path === '/' ? (
+  <ScrapedHome />
+) : page.path === '/casi-clinici/' ? (
+  <ClinicalCasesOriginalGrid />
+) : page.path === '/faq/' ? (
+  <>
+    <section class="faq-accordion-section" aria-labelledby="faq-accordion-title">
+      <div class="container faq-accordion-wrap">
+        <header class="faq-accordion-head">
+          <p class="eyebrow">Domande frequenti</p>
+          <h2 id="faq-accordion-title">Risposte rapide prima della visita</h2>
+        </header>
+
+        <div class="faq-accordion-list">
+          {faqItems.map((item) => (
+            <details class="faq-accordion-item">
+              <summary>
+                <span>{item.question}</span>
+                <i aria-hidden="true"></i>
+              </summary>
+              <div class="faq-accordion-answer">
+                <p>{item.answer}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <MobileHomeCta id="faq-mobile-cta-title" />
+  </>
+) : page.path === '/urgenze/' ? (
+  <>
+    <section class="emergency-hero" aria-labelledby="emergency-title" data-transparent-header-region>
+      <div class="emergency-hero-inner">
+        <h1 id="emergency-title">Urgenze dentali</h1>
+        <p>Dolore, trauma o gonfiore: raccontaci cosa sta succedendo e ti ricontatteremo per la prima disponibilita utile.</p>
+      </div>
+    </section>
+
+    <section class="emergency-copy-section" aria-label="Informazioni sulle urgenze dentali">
+      <div class="emergency-copy-wrap">
+        <div class="emergency-copy-body">
+          {emergencyCopyBlocks.map((block) => (
+            <div class="emergency-copy-block">
+              <p class="emergency-copy-lead">{block.lead}</p>
+              <p class="emergency-copy-support">{block.support}</p>
+            </div>
+          ))}
+        </div>
+        <div class="emergency-cta">
+          <a href="/prenota-urgenza/">Prenota urgenza <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </>
+) : page.path === '/convenzioni/' ? (
+  <div class="conventions-page">
+    <section class="conventions-hero" aria-labelledby="conventions-title" data-transparent-header-region>
+      <div class="conventions-hero-inner">
+        <h1 id="conventions-title">Convenzioni</h1>
+      </div>
+    </section>
+
+    <figure class="conventions-media">
+      <img src={conventionsHeroImage} alt="Sala operativa di Progetto Dentale Voltese" loading="eager" />
+    </figure>
+
+    <section class="conventions-intro" aria-labelledby="conventions-intro-title">
+      <div class="conventions-intro-wrap">
+        <p class="eyebrow">{site.name}</p>
+        <h2 class="conventions-lead" id="conventions-intro-title">
+          Informazioni chiare per usare fondi sanitari, casse e assicurazioni nel tuo percorso odontoiatrico.
+        </h2>
+        <p class="conventions-subtitle">
+          Se hai una copertura sanitaria, un fondo o una cassa assistenziale, lo studio può fornirti la documentazione amministrativa necessaria per presentare la richiesta al tuo ente.
+        </p>
+        <div class="conventions-copy-grid">
+          <p>
+            Ogni piano sanitario ha regole, tempi e modalità proprie. Per questo, durante la prenotazione, ti consigliamo di comunicarci il nome del fondo o dell'assicurazione: potremo orientarti sui documenti che lo studio può rilasciare.
+          </p>
+          <p>
+            Il nostro obiettivo è rendere il passaggio semplice e ordinato: visita, preventivo quando necessario, ricevute e indicazioni amministrative vengono gestiti con attenzione, così hai tutto il necessario per procedere con serenità.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="conventions-process" aria-labelledby="conventions-process-title">
+      <div class="conventions-process-wrap">
+        <div class="conventions-process-head">
+          <p class="eyebrow">Come funziona</p>
+          <h2 id="conventions-process-title">Un percorso semplice, dalla prenotazione alla richiesta</h2>
+        </div>
+        <div class="conventions-step-grid">
+          {conventionsSteps.map((item) => (
+            <article class="conventions-step">
+              <span class="conventions-step-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" role="presentation" focusable="false" set:html={item.icon} />
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="conventions-mobile-cta" aria-labelledby="conventions-mobile-cta-title">
+      <div class="conventions-mobile-cta-card">
+        <p class="conventions-mobile-cta-eyebrow">Inizia da qui</p>
+        <h2 id="conventions-mobile-cta-title">Cosa vorresti migliorare del tuo sorriso?</h2>
+        <p class="conventions-mobile-cta-copy">
+          Raccontaci la tua esigenza. Ti ricontatteremo per indicarti il percorso più adatto e organizzare la tua visita.
+        </p>
+        <a class="conventions-mobile-cta-button" href="/richiesta/">
+          Raccontaci la tua esigenza <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <TreatmentPrefooterCta
+      eyebrow="Trattamenti"
+      title="Scopri i trattamenti dello studio"
+      lead="Esplora le soluzioni dedicate alla prevenzione, alla cura e all’estetica del sorriso e approfondisci il percorso più adatto alle tue esigenze."
+      href="/trattamenti/"
+      ctaLabel="Scopri i trattamenti"
+      note="Percorsi per adulti e bambini"
+      arrow="→"
+    />
+  </div>
+) : officePage ? (
+  <>
+    <section class="office-hero" aria-labelledby="office-title" data-transparent-header-region>
+      <div class="office-hero-inner">
+        <h1 id="office-title">{officePage.heroTitle}</h1>
+        <p>{officePage.heroDescription}</p>
+      </div>
+    </section>
+
+    <figure class="office-media">
+      <img
+        src={officePage.heroImage}
+        alt={officePage.heroAlt}
+        loading="eager"
+        style={`object-position: ${officePage.heroImagePosition};`}
+      />
+    </figure>
+
+    <section class="office-intro" aria-label={`Studio dentistico di ${officePage.city}`}>
+      <div class="office-intro-wrap">
+        <p class="eyebrow">{site.name}</p>
+        <p class="office-lead">{officePage.lead}</p>
+        <div class="office-copy-grid">
+          {officePage.copy.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="office-details-section" aria-labelledby="office-details-title">
+      <div class="office-details-wrap">
+        <div class="office-details-head">
+          <p class="eyebrow">Informazioni pratiche</p>
+          <h2 id="office-details-title">Come raggiungere lo studio di {officePage.city}</h2>
+        </div>
+        <div class="office-detail-grid">
+          {officePage.details.map((detail, index) => (
+            <article class:list={['office-detail-card', { 'office-detail-card-email': detail.href?.startsWith('mailto:') }]}>
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <p>{detail.label}</p>
+              <h3>
+                {detail.href ? (
+                  <a href={detail.href} target={detail.href.startsWith('http') ? '_blank' : undefined} rel={detail.href.startsWith('http') ? 'noreferrer' : undefined}>
+                    {detail.href.startsWith('mailto:') ? <>{detail.title.split('@')[0]}@<wbr />{detail.title.split('@')[1]}</> : detail.title}
+                  </a>
+                ) : detail.title}
+              </h3>
+              <small>{detail.text}</small>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="office-contact-section" aria-labelledby="office-contact-title">
+      <div class="office-contact-wrap">
+        <div class="office-contact-copy">
+          <p class="eyebrow">Prenotazione</p>
+          <h2 id="office-contact-title">Prenota una visita nello studio di {officePage.city}</h2>
+          <p>
+            Raccontaci il motivo della richiesta: la segreteria ti ricontatterà per fissare l’appuntamento e darti le prime indicazioni utili.
+          </p>
+        </div>
+        {page.hasContactForm && <ContactForm />}
+      </div>
+    </section>
+  </>
+) : clinicalShowcase ? (
+  <>
+    <section class:list={['aesthetic-hero', usesRefinedMobileClinicalStyle && 'aesthetic-mobile-refined']} aria-labelledby="aesthetic-title" data-clinical-page={page.path} data-transparent-header-region>
+      <div class="aesthetic-hero-inner">
+        <h1 id="aesthetic-title">{clinicalShowcaseTitle}</h1>
+        <p class="aesthetic-hero-description">
+          {clinicalShowcase.heroLines.join(' ')}
+        </p>
+      </div>
+    </section>
+
+    <figure class:list={['aesthetic-hero-media', usesRefinedMobileClinicalStyle && 'aesthetic-mobile-refined']}>
+      <img
+        src={clinicalShowcase.heroImage}
+        alt={clinicalShowcase.heroAlt}
+        loading="eager"
+        style={`object-position: ${clinicalShowcase.heroImagePosition ?? 'center 48%'}`}
+      />
+    </figure>
+
+    <section class:list={['aesthetic-content-section', usesRefinedMobileClinicalStyle && 'aesthetic-mobile-refined']} aria-label={`Contenuto della pagina ${clinicalShowcaseTitle}`} data-clinical-page={page.path}>
+      <div class="aesthetic-content-wrap">
+        <div class="aesthetic-content-body">
+          <div class="aesthetic-intro-text">
+            <article class="aesthetic-intro-block">
+              <h2>{clinicalShowcase.intro.lead}</h2>
+              <p>{clinicalShowcase.intro.support}</p>
+            </article>
+            <article class="aesthetic-intro-block">
+              <h2>{clinicalShowcase.intro.feature}</h2>
+              <p>{clinicalShowcase.intro.final}</p>
+            </article>
+          </div>
+
+          {clinicalShowcaseRenderItems.length === 0 && (
+            <div class="clinical-case-copy">
+              <p>
+                Stiamo raccogliendo la documentazione clinica dei casi seguiti in studio: la pubblicheremo in questa
+                pagina. Nel frattempo, qui sotto trovi le risposte alle domande più frequenti.
+              </p>
+            </div>
+          )}
+
+          {clinicalShowcaseRenderItems.map((item) => {
+            if (item.type === 'mediaGrid') {
+              return (
+                <div class="clinical-media-grid">
+                  {item.groups.map((group) => (
+                    <article class="clinical-media-column">
+                      {group.label && <h4>{group.label}</h4>}
+                      {group.notes.length > 0 && (
+                        <div class="clinical-media-notes">
+                          {group.notes.map((note) => (
+                            <div class="clinical-media-note" set:html={note.html} />
+                          ))}
+                        </div>
+                      )}
+                      <div class="clinical-media-column-images">
+                        {group.images.length > 1 ? (
+                          <div class="clinical-image-carousel" data-clinical-carousel>
+                            <div class="clinical-image-track" data-clinical-carousel-track>
+                              {group.images.map((image, imageIndex) => (
+                                <figure
+                                  class="aesthetic-case-figure clinical-carousel-slide"
+                                  data-clinical-carousel-slide
+                                  aria-hidden={imageIndex === 0 ? 'false' : 'true'}
+                                >
+                                  <img src={image.src} alt={getOriginalImageAlt(image)} loading="lazy" />
+                                  {shouldShowClinicalCaption(image.alt, clinicalShowcaseTitle) && <figcaption>{image.alt}</figcaption>}
+                                </figure>
+                              ))}
+                            </div>
+                            <button class="clinical-carousel-button clinical-carousel-button-prev" type="button" aria-label={`${group.label}: immagine precedente`} data-clinical-carousel-prev>
+                              <span aria-hidden="true">&lsaquo;</span>
+                            </button>
+                            <button class="clinical-carousel-button clinical-carousel-button-next" type="button" aria-label={`${group.label}: immagine successiva`} data-clinical-carousel-next>
+                              <span aria-hidden="true">&rsaquo;</span>
+                            </button>
+                          </div>
+                        ) : (
+                          group.images.map((image) => (
+                            <figure class="aesthetic-case-figure">
+                              <img src={image.src} alt={getOriginalImageAlt(image)} loading="lazy" />
+                              {shouldShowClinicalCaption(image.alt, clinicalShowcaseTitle) && <figcaption>{image.alt}</figcaption>}
+                            </figure>
+                          ))
+                        )}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              );
+            }
+
+            const { block } = item;
+
+            if (block.type === 'heading') {
+              const headingText = cleanHeading(block.text);
+              const headingLevel = isClinicalCaseHeading(headingText) ? 3 : Math.min(Math.max(block.level, 1), 6);
+              const Tag = `h${headingLevel}`;
+              return <Tag id={block.id}>{headingText}</Tag>;
+            }
+            if (block.type === 'paragraph') {
+              return <div class="clinical-case-copy" set:html={block.html} />;
+            }
+            if (block.type === 'list') return <Fragment set:html={block.html} />;
+            if (block.type === 'html') return <div set:html={block.html} />;
+            if (block.type === 'image') {
+              return (
+                <figure class="aesthetic-case-figure">
+                  <img src={block.src} alt={getOriginalImageAlt(block)} loading="lazy" />
+                  {block.alt && <figcaption>{block.alt}</figcaption>}
+                </figure>
+              );
+            }
+            if (block.type === 'embed') {
+              return (
+                <div class="content-embed">
+                  <p>Contenuto esterno</p>
+                  <a class="button" href={block.url} target="_blank" rel="noopener noreferrer">{block.label} <span aria-hidden="true">↗</span></a>
+                </div>
+              );
+            }
+          })}
+        </div>
+
+        <section class="aesthetic-faq" aria-labelledby="aesthetic-faq-title">
+          <p class="eyebrow">Domande frequenti</p>
+          <h2 id="aesthetic-faq-title">{clinicalShowcase.faqTitle}</h2>
+
+          <div class="aesthetic-faq-list">
+            {clinicalShowcase.faq.map((item) => (
+              <details class="aesthetic-faq-item">
+                <summary>
+                  <span>{item.question}</span>
+                  <i aria-hidden="true"></i>
+                </summary>
+                <div class="aesthetic-faq-answer">
+                  <p>{item.answer}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
+      </div>
+    </section>
+
+  </>
+) : (
+  <>
+    {hasImmersiveLegalHero ? (
+      <section class="video-hero" aria-labelledby="legal-hero-title" data-transparent-header-region>
+        <div class="video-hero-inner">
+          <p class="video-hero-kicker">{legalHeroKicker}</p>
+          <h1 id="legal-hero-title">{cleanHeading(pageTitle)}</h1>
+          {page.description && <p class="video-hero-lead">{page.description}</p>}
+        </div>
+      </section>
+    ) : (
+      <section class="page-hero" data-treatment-sticky-hero={page.kind === 'treatment' ? '' : undefined}>
+        <div class="container">
+          <p class="eyebrow">{page.kind === 'article' ? 'Approfondimenti' : site.name}</p>
+          <h1>{cleanHeading(pageTitle)}</h1>
+          {page.description && <p>{page.description}</p>}
+        </div>
+      </section>
+    )}
+
+    <section class="section">
+      <div class="container content-shell">
+        <div class="content-body">
+          {bodyBlocks.map((block) => {
+            if (block.type === 'heading') {
+              const Tag = `h${Math.min(Math.max(block.level, 1), 6)}`;
+              return <Tag id={block.id}>{cleanHeading(block.text)}</Tag>;
+            }
+            if (block.type === 'paragraph') return <Fragment set:html={block.html} />;
+            if (block.type === 'list') return <Fragment set:html={block.html} />;
+            if (block.type === 'html') return <div set:html={block.html} />;
+            if (block.type === 'image') {
+              return (
+                <figure class="content-figure">
+                  <img src={block.src} alt={getOriginalImageAlt(block)} loading="lazy" />
+                  {block.alt && <figcaption>{block.alt}</figcaption>}
+                </figure>
+              );
+            }
+            if (block.type === 'embed') {
+              return (
+                <div class="content-embed">
+                  <p>Contenuto esterno</p>
+                  <a class="button" href={block.url} target="_blank" rel="noopener noreferrer">{block.label} <span aria-hidden="true">↗</span></a>
+                </div>
+              );
+            }
+          })}
+
+          {page.kind === 'clinical' && (
+            <div class="link-grid" aria-label="Altre categorie cliniche">
+              {site.clinicalLinks.filter((item) => item.href !== page.path).map((item) => <a class="link-card" href={item.href}>{item.label}<span aria-hidden="true">→</span></a>)}
+            </div>
+          )}
+
+          {page.hasContactForm && <ContactForm />}
+        </div>
+      </div>
+    </section>
+
+  </>
+)}
+
+<script>
+  const initClinicalCarousels = () => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    document.querySelectorAll('[data-clinical-carousel]').forEach((carousel) => {
+      if (!(carousel instanceof HTMLElement) || carousel.dataset.carouselReady === 'true') return;
+
+      const track = carousel.querySelector('[data-clinical-carousel-track]');
+      const slides = Array.from(carousel.querySelectorAll('[data-clinical-carousel-slide]'));
+      const prevButton = carousel.querySelector('[data-clinical-carousel-prev]');
+      const nextButton = carousel.querySelector('[data-clinical-carousel-next]');
+
+      if (!(track instanceof HTMLElement) || slides.length < 2) return;
+
+      carousel.dataset.carouselReady = 'true';
+      let currentIndex = 0;
+      let timer = 0;
+
+      const update = () => {
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        slides.forEach((slide, index) => {
+          if (slide instanceof HTMLElement) {
+            slide.setAttribute('aria-hidden', String(index !== currentIndex));
+          }
+        });
+      };
+
+      const goTo = (nextIndex) => {
+        currentIndex = (nextIndex + slides.length) % slides.length;
+        update();
+      };
+
+      const stop = () => {
+        if (timer) window.clearInterval(timer);
+        timer = 0;
+      };
+
+      const start = () => {
+        if (reduceMotion) return;
+        stop();
+        timer = window.setInterval(() => goTo(currentIndex + 1), 4200);
+      };
+
+      if (prevButton instanceof HTMLButtonElement) {
+        prevButton.addEventListener('click', () => {
+          stop();
+          goTo(currentIndex - 1);
+          start();
+        });
+      }
+
+      if (nextButton instanceof HTMLButtonElement) {
+        nextButton.addEventListener('click', () => {
+          stop();
+          goTo(currentIndex + 1);
+          start();
+        });
+      }
+
+      carousel.addEventListener('mouseenter', stop);
+      carousel.addEventListener('mouseleave', start);
+      carousel.addEventListener('focusin', stop);
+      carousel.addEventListener('focusout', start);
+
+      update();
+      start();
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initClinicalCarousels, { once: true });
+  } else {
+    initClinicalCarousels();
+  }
+</script>
+
+<style>
+  .video-hero {
+    min-height: clamp(620px, 58vw, 760px);
+    display: grid;
+    place-items: center;
+    padding: clamp(154px, 14vw, 190px) 0 clamp(92px, 9vw, 126px);
+    background: var(--brand-primary-dark);
+    color: var(--surface-white);
+    font-family: "Inter", sans-serif;
+    letter-spacing: -0.2px;
+    text-align: center;
+    word-spacing: 0;
+  }
+
+  .video-hero-inner {
+    width: min(1500px, calc(100% - 64px));
+    margin: 0 auto;
+  }
+
+  .video-hero-kicker {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+    margin: 0 0 30px;
+    color: var(--brand-blue);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 18px;
+    text-transform: uppercase;
+  }
+
+  .video-hero-kicker::before,
+  .video-hero-kicker::after {
+    content: "";
+    width: 52px;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .video-hero h1 {
+    max-width: 1450px;
+    margin: 0 auto;
+    color: var(--surface-white);
+    font-family: "Inter", sans-serif;
+    font-size: clamp(58px, 7.3vw, 112px);
+    font-weight: 400;
+    letter-spacing: -0.2px;
+    line-height: 0.92;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .video-hero-lead {
+    max-width: 1000px;
+    margin: 36px auto 0;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: clamp(1.12rem, 1.35vw, 1.4rem);
+    font-weight: 500;
+    line-height: 1.28;
+    text-wrap: balance;
+  }
+
+  .video-channel-section {
+    padding: clamp(64px, 7vw, 96px) 0;
+    background: linear-gradient(180deg, var(--surface-white) 0%, var(--background) 100%);
+  }
+
+  .video-channel-inner {
+    width: min(1500px, calc(100% - 64px));
+    margin: 0 auto;
+  }
+
+  .video-channel-section .youtube-channel-card {
+    margin-top: 0;
+  }
+
+  @media (min-width: 721px) {
+    .video-page-hero {
+      min-height: clamp(480px, 58vh, 660px);
+      padding: clamp(80px, 7vw, 118px) 0 clamp(44px, 4vw, 68px);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .video-hero {
+      min-height: 590px;
+      padding: 132px 0 82px;
+      letter-spacing: -0.16px;
+    }
+
+    .video-hero-inner,
+    .video-channel-inner {
+      width: min(100% - 30px, 1500px);
+    }
+
+    .video-hero-kicker {
+      gap: 12px;
+      margin-bottom: 24px;
+      font-size: 15px;
+    }
+
+    .video-hero-kicker::before,
+    .video-hero-kicker::after {
+      width: 34px;
+    }
+
+    .video-hero h1 {
+      font-size: clamp(3.25rem, 15vw, 5rem);
+      letter-spacing: -0.16px;
+      line-height: 0.94;
+    }
+
+    .video-hero-lead {
+      margin-top: 28px;
+      font-size: 1.05rem;
+    }
+
+    .video-channel-section {
+      padding: 52px 0 64px;
+    }
+
+    .video-page-hero,
+    .video-page-channel,
+    :global(#video-page-gallery) {
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: -0.16px;
+      word-spacing: 0;
+    }
+
+    .video-page-hero {
+      min-height: 260px;
+      place-items: stretch;
+      padding: 0;
+    }
+
+    .video-page-hero .video-hero-inner {
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-sizing: border-box;
+      padding: 104px 0 8px;
+    }
+
+    .video-page-hero .video-hero-kicker {
+      margin-bottom: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: normal;
+      line-height: 18px;
+    }
+
+    .video-page-hero h1 {
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: -0.16px;
+      line-height: 44px;
+    }
+
+    .video-page-hero .video-hero-lead {
+      display: none;
+    }
+
+    .video-page-channel .eyebrow,
+    :global(#video-page-gallery .section-heading .eyebrow) {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: normal;
+      line-height: 18px;
+    }
+
+    .video-page-channel .youtube-channel-card h2,
+    :global(#video-page-gallery .section-heading h2) {
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: -0.16px;
+      line-height: 41px;
+    }
+
+    .video-page-channel .rich-text :global(p),
+    .video-grid .video-card-body p {
+      font-size: 17px;
+      font-weight: 400;
+      letter-spacing: -0.16px;
+      line-height: 25px;
+    }
+
+    .video-grid .video-card-body h3 {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.16px;
+      line-height: 23px;
+    }
+
+    .video-page-channel .button,
+    .video-grid .video-card-body a {
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: normal;
+      line-height: 16px;
+      text-transform: uppercase;
+    }
+
+    .video-page-channel .button span {
+      width: 24px;
+      height: 24px;
+      display: inline-grid;
+      flex: 0 0 24px;
+      place-items: center;
+      font-size: 0 !important;
+      line-height: 1;
+    }
+
+    .video-page-channel .button span::before {
+      content: "→";
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif !important;
+      font-size: 23.2px;
+      font-weight: 400;
+      line-height: 23.2px;
+    }
+  }
+
+  .aesthetic-hero {
+    min-height: clamp(560px, 68vh, 810px);
+    display: grid;
+    place-items: center;
+    padding: 118px 0 100px;
+    background: var(--blue-dark);
+    color: var(--surface-white);
+    text-align: center;
+  }
+
+  .aesthetic-hero-inner {
+    width: min(1700px, calc(100% - 56px));
+    margin: 0 auto;
+  }
+
+  .aesthetic-hero h1 {
+    max-width: 1260px;
+    margin: 0 auto;
+    color: var(--surface-white);
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 7rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 0.88;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .aesthetic-hero p {
+    max-width: 980px;
+    margin: 38px auto 0;
+    color: var(--aqua);
+    font-size: clamp(1.25rem, 1.45vw, 1.62rem);
+    font-weight: 700;
+    line-height: 1.18;
+    text-wrap: balance;
+  }
+
+  .aesthetic-hero-media {
+    height: clamp(420px, 52vw, 780px);
+    margin: 0;
+    overflow: hidden;
+    background: var(--soft-blue-bg);
+  }
+
+  .aesthetic-hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 48%;
+  }
+
+  .aesthetic-content-section {
+    padding: 100px 0 122px;
+    background: var(--surface-white);
+  }
+
+  .aesthetic-content-wrap {
+    width: min(1400px, calc(100% - 220px));
+    margin: 0 auto;
+  }
+
+  .aesthetic-content-body {
+    color: var(--text-dark);
+    font-size: 1.12rem;
+    line-height: 1.62;
+  }
+
+  .aesthetic-intro-text {
+    max-width: none;
+    margin: 0 auto 88px;
+    display: grid;
+    gap: 142px;
+  }
+
+  .aesthetic-content-body .aesthetic-intro-block h2 {
+    margin: 0 0 60px;
+    padding: 0;
+    color: var(--blue-dark);
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 3.65rem;
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: 0;
+  }
+
+  .aesthetic-content-body .aesthetic-intro-block h2::before,
+  .aesthetic-content-body .aesthetic-intro-block h2::after {
+    content: none;
+  }
+
+  .aesthetic-content-body .aesthetic-intro-block p {
+    max-width: 1360px;
+    margin: 0;
+    color: var(--text-dark);
+    font-family: inherit;
+    font-size: 2.15rem;
+    font-weight: 400;
+    line-height: 1.34;
+    letter-spacing: 0;
+  }
+
+  :global(.aesthetic-content-body p) {
+    margin: 0 0 22px;
+  }
+
+  .aesthetic-content-body h2,
+  .aesthetic-content-body h3 {
+    margin: 78px 0 24px;
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 2.25rem;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: 0;
+    word-spacing: 0;
+  }
+
+  .aesthetic-content-body h2 {
+    position: relative;
+    padding-left: clamp(18px, 1.8vw, 26px);
+    color: var(--brand-cta);
+  }
+
+  .aesthetic-content-body h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.1em;
+    width: 6px;
+    height: 0.92em;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--brand-blue), var(--brand-cta));
+  }
+
+  .aesthetic-content-body h2::after {
+    content: "";
+    display: block;
+    width: clamp(64px, 6vw, 112px);
+    height: 3px;
+    margin-top: 18px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--brand-blue), rgba(var(--brand-blue-rgb), 0));
+  }
+
+  .aesthetic-content-body h3 {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--brand-blue);
+  }
+
+  .aesthetic-content-body h3::before {
+    content: "";
+    flex: 0 0 auto;
+    width: clamp(28px, 3vw, 48px);
+    height: 3px;
+    border-radius: 999px;
+    background: currentColor;
+  }
+
+  .aesthetic-content-body h4 {
+    width: fit-content;
+    margin: 28px 0 16px;
+    border: 1px solid rgba(var(--brand-primary-dark-rgb), 0.16);
+    border-radius: 999px;
+    padding: 8px 14px;
+    color: var(--aqua);
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+
+  .aesthetic-content-body h3:first-of-type {
+    margin-top: 0;
+  }
+
+  .clinical-case-copy {
+    max-width: 1040px;
+    margin: -6px 0 clamp(24px, 3vw, 42px);
+    color: var(--muted-text);
+  }
+
+  .clinical-case-copy :global(p) {
+    margin: 0;
+    font-size: clamp(1.08rem, 1.25vw, 1.32rem);
+    font-weight: 400;
+    line-height: 1.45;
+    letter-spacing: 0;
+    word-spacing: 0;
+  }
+
+  .aesthetic-case-figure {
+    margin: 0 0 74px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--background);
+    box-shadow: 0 18px 48px rgba(var(--brand-primary-dark-rgb), 0.12);
+  }
+
+  .aesthetic-case-figure img {
+    width: 100%;
+    height: auto;
+    max-height: 780px;
+    display: block;
+    object-fit: contain;
+  }
+
+  .aesthetic-case-figure figcaption {
+    padding: 14px 18px;
+    background: var(--surface-white);
+    color: var(--muted-text);
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: 0;
+    word-spacing: 0;
+  }
+
+  .clinical-media-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(18px, 2vw, 30px);
+    align-items: start;
+    margin: 0 0 74px;
+  }
+
+  .clinical-media-column {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .clinical-media-column h4 {
+    width: auto;
+    margin: 0 0 2px;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    color: var(--brand-cta);
+    font-size: clamp(1.05rem, 1.2vw, 1.24rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.2px;
+    text-transform: none;
+  }
+
+  .clinical-media-notes {
+    margin: -2px 0 4px;
+    color: var(--muted-text);
+  }
+
+  .clinical-media-note :global(p) {
+    margin: 0;
+    font-size: clamp(0.98rem, 1.08vw, 1.14rem);
+    font-weight: 400;
+    line-height: 1.45;
+    letter-spacing: 0;
+    word-spacing: 0;
+  }
+
+  .clinical-media-note + .clinical-media-note {
+    margin-top: 10px;
+  }
+
+  .clinical-media-column-images {
+    --clinical-media-frame-ratio: 3 / 2;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: clamp(16px, 1.6vw, 24px);
+    align-items: start;
+  }
+
+  .clinical-media-grid .aesthetic-case-figure {
+    margin: 0;
+    border: 1px solid rgba(var(--brand-primary-dark-rgb), 0.08);
+    border-radius: 8px;
+    background: var(--surface-white);
+    box-shadow: 0 18px 48px rgba(var(--brand-primary-dark-rgb), 0.1);
+  }
+
+  .clinical-media-grid .aesthetic-case-figure img {
+    height: auto;
+    aspect-ratio: var(--clinical-media-frame-ratio);
+    max-height: none;
+    display: block;
+    object-fit: contain;
+    object-position: center;
+    background: var(--background);
+  }
+
+  .clinical-image-carousel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--background);
+    box-shadow: 0 18px 48px rgba(var(--brand-primary-dark-rgb), 0.12);
+  }
+
+  .clinical-image-track {
+    display: flex;
+    transition: transform 420ms ease;
+    will-change: transform;
+  }
+
+  .clinical-carousel-slide {
+    flex: 0 0 100%;
+    min-width: 100%;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .clinical-carousel-slide img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--clinical-media-frame-ratio);
+    max-height: none;
+    display: block;
+    object-fit: contain;
+    object-position: center;
+    background: var(--background);
+  }
+
+  .clinical-carousel-button {
+    position: absolute;
+    top: calc(50% - 28px);
+    z-index: 2;
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(var(--brand-primary-dark-rgb), 0.14);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--blue-dark);
+    cursor: pointer;
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1;
+    box-shadow: 0 12px 28px rgba(var(--brand-primary-dark-rgb), 0.14);
+    transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+  }
+
+  .clinical-carousel-button:hover {
+    background: var(--blue-dark);
+    color: var(--surface-white);
+    transform: translateY(-1px);
+  }
+
+  .clinical-carousel-button-prev {
+    left: 14px;
+  }
+
+  .clinical-carousel-button-next {
+    right: 14px;
+  }
+
+  .aesthetic-faq {
+    margin-top: clamp(72px, 8vw, 120px);
+    padding-top: clamp(52px, 6vw, 86px);
+    border-top: 1px solid rgba(var(--brand-primary-dark-rgb), 0.14);
+  }
+
+  .aesthetic-faq > .eyebrow {
+    margin-bottom: 18px;
+    color: var(--aqua);
+  }
+
+  .aesthetic-faq h2 {
+    max-width: 1040px;
+    margin: 0 0 clamp(34px, 4vw, 58px);
+    color: var(--blue-dark);
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: clamp(2.75rem, 4.8vw, 5.7rem);
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 0.98;
+  }
+
+  .aesthetic-faq-list {
+    border-top: 2px solid var(--blue-dark);
+  }
+
+  .aesthetic-faq-item {
+    border-bottom: 2px solid var(--blue-dark);
+  }
+
+  .aesthetic-faq-item summary {
+    min-height: clamp(82px, 6vw, 118px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 42px;
+    gap: clamp(18px, 3vw, 32px);
+    align-items: center;
+    color: var(--blue-dark);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .aesthetic-faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .aesthetic-faq-item summary span {
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: clamp(1.45rem, 2.45vw, 2.85rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: 0;
+  }
+
+  .aesthetic-faq-item summary i {
+    position: relative;
+    width: 38px;
+    aspect-ratio: 1;
+    justify-self: end;
+    border-radius: 999px;
+    background: var(--blue-dark);
+    color: var(--surface-white);
+    transition: background-color 160ms ease, transform 160ms ease;
+  }
+
+  .aesthetic-faq-item summary i::before,
+  .aesthetic-faq-item summary i::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 15px;
+    height: 2px;
+    border-radius: 999px;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+  }
+
+  .aesthetic-faq-item summary i::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+    transition: transform 160ms ease;
+  }
+
+  .aesthetic-faq-item[open] summary i {
+    background: var(--blue);
+    transform: rotate(90deg);
+  }
+
+  .aesthetic-faq-item[open] summary i::after {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  .aesthetic-faq-answer {
+    max-width: 900px;
+    margin: -8px 74px clamp(30px, 4vw, 50px) 0;
+    color: var(--muted-text);
+    font-size: clamp(1.05rem, 1.18vw, 1.28rem);
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .aesthetic-faq-answer p {
+    margin: 0;
+  }
+
+  .conventions-hero {
+    --conventions-letter-spacing: -0.2px;
+    min-height: clamp(480px, 58vh, 660px);
+    display: grid;
+    place-items: center;
+    padding: clamp(80px, 7vw, 118px) 0 clamp(44px, 4vw, 68px);
+    background: var(--brand-primary-dark);
+    color: var(--surface-white);
+    font-family: "Inter", sans-serif;
+    letter-spacing: var(--conventions-letter-spacing);
+    text-align: center;
+    word-spacing: 0;
+  }
+
+  .conventions-hero-inner {
+    width: min(1680px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  .conventions-hero h1 {
+    margin: 0;
+    color: var(--surface-white);
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: clamp(3.75rem, 7.5vw, 8.5rem);
+    font-weight: 400;
+    letter-spacing: var(--conventions-letter-spacing);
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+
+  .conventions-media {
+    height: clamp(390px, 50vw, 780px);
+    margin: 0;
+    overflow: hidden;
+    background: var(--border);
+  }
+
+  .conventions-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+  }
+
+  @media (min-width: 721px) {
+    .conventions-media {
+      display: none;
+    }
+  }
+
+  .conventions-intro {
+    --conventions-letter-spacing: -0.2px;
+    padding: clamp(72px, 6.5vw, 108px) 0 clamp(80px, 7vw, 116px);
+    background: var(--surface-white);
+    font-family: "Inter", sans-serif;
+    letter-spacing: var(--conventions-letter-spacing);
+    word-spacing: 0;
+  }
+
+  .conventions-intro .eyebrow,
+  .conventions-process .eyebrow {
+    margin-bottom: clamp(18px, 1.6vw, 24px);
+    font-family: "Inter", sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: var(--conventions-letter-spacing);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .conventions-intro-wrap,
+  .conventions-process-wrap {
+    width: min(1320px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  .conventions-lead {
+    max-width: 1210px;
+    margin: 0;
+    color: var(--blue-dark);
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 3.65rem;
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+
+  .conventions-subtitle {
+    max-width: 1050px;
+    margin: clamp(24px, 2.3vw, 34px) 0 0;
+    color: var(--muted-text);
+    font-size: clamp(1.25rem, 1.65vw, 1.7rem);
+    font-weight: 500;
+    letter-spacing: var(--conventions-letter-spacing);
+    line-height: 1.35;
+  }
+
+  .conventions-copy-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(28px, 5vw, 80px);
+    margin-top: clamp(42px, 4.2vw, 62px);
+  }
+
+  .conventions-copy-grid p {
+    margin: 0;
+    color: var(--muted-text);
+    font-size: clamp(1.05rem, 1.35vw, 1.34rem);
+    font-weight: 400;
+    letter-spacing: var(--conventions-letter-spacing);
+    line-height: 1.45;
+  }
+
+  .conventions-process {
+    --conventions-letter-spacing: -0.2px;
+    padding: clamp(76px, 8vw, 132px) 0;
+    background: var(--soft);
+    font-family: "Inter", sans-serif;
+    letter-spacing: var(--conventions-letter-spacing);
+    word-spacing: 0;
+  }
+
+  .conventions-process-head {
+    max-width: 840px;
+    margin-bottom: clamp(34px, 4vw, 58px);
+  }
+
+  .conventions-process-head h2 {
+    margin: 0;
+    color: var(--blue-dark);
+    font-family: "Inter", sans-serif;
+    font-size: clamp(2.25rem, 4.2vw, 4.45rem);
+    font-weight: 400;
+    letter-spacing: var(--conventions-letter-spacing);
+    line-height: 1.02;
+  }
+
+  .conventions-step-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 2px solid rgba(21, 90, 148, 0.26);
+    border-bottom: 2px solid rgba(21, 90, 148, 0.26);
+  }
+
+  .conventions-step {
+    min-height: 310px;
+    display: grid;
+    align-content: start;
+    gap: 18px;
+    padding: clamp(26px, 3vw, 44px);
+    border-right: 1px solid rgba(21, 90, 148, 0.2);
+  }
+
+  .conventions-step:last-child {
+    border-right: 0;
+  }
+
+  .conventions-step-icon {
+    width: 58px;
+    height: 58px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: rgba(var(--brand-blue-rgb), 0.12);
+    box-shadow: inset 0 0 0 1px rgba(var(--brand-blue-rgb), 0.22);
+    color: var(--brand-blue);
+  }
+
+  .conventions-step-icon svg {
+    width: 36px;
+    height: 36px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+  }
+
+  .conventions-step h3 {
+    margin: 0;
+    color: var(--blue);
+    font-family: "Inter", sans-serif;
+    font-size: clamp(1.45rem, 2vw, 2rem);
+    font-weight: 500;
+    letter-spacing: var(--conventions-letter-spacing);
+    line-height: 1.3;
+  }
+
+  .conventions-step p {
+    margin: 0;
+    color: var(--muted-text);
+    font-size: 1.04rem;
+    font-weight: 400;
+    letter-spacing: var(--conventions-letter-spacing);
+    line-height: 1.45;
+  }
+
+  .conventions-mobile-cta {
+    display: none;
+  }
+
+  .emergency-cta a span {
+    font-size: 1.45rem;
+    line-height: 1;
+    color: var(--brand-primary-dark);
+  }
+
+  .office-hero,
+  .office-intro,
+  .office-details-section,
+  .office-contact-section {
+    --office-letter-spacing: -0.2px;
+    font-family: "Inter", sans-serif;
+    letter-spacing: var(--office-letter-spacing);
+    word-spacing: 0;
+  }
+
+  .office-hero {
+    min-height: clamp(560px, 70vh, 800px);
+    display: grid;
+    place-items: center;
+    padding: clamp(88px, 9vw, 154px) 0 clamp(76px, 8vw, 132px);
+    background: var(--brand-primary-dark);
+    color: var(--surface-white);
+    text-align: center;
+  }
+
+  .office-hero-inner {
+    width: min(1680px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  .office-hero h1 {
+    max-width: 1580px;
+    margin: 0 auto;
+    color: var(--surface-white);
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: clamp(4.2rem, 10.6vw, 12.1rem);
+    font-weight: 400;
+    letter-spacing: var(--office-letter-spacing);
+    line-height: 0.9;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .office-hero p {
+    max-width: 980px;
+    margin: clamp(30px, 3.4vw, 52px) auto 0;
+    color: var(--soft-blue-bg);
+    font-size: clamp(1.35rem, 2vw, 2.05rem);
+    font-weight: 500;
+    letter-spacing: var(--office-letter-spacing);
+    line-height: 1.28;
+  }
+
+  .office-media {
+    height: clamp(390px, 50vw, 780px);
+    margin: 0;
+    overflow: hidden;
+    background: var(--border);
+  }
+
+  .office-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .office-intro {
+    padding: clamp(84px, 9vw, 150px) 0;
+    background: var(--surface-white);
+  }
+
+  .office-intro .eyebrow,
+  .office-details-section .eyebrow,
+  .office-contact-section .eyebrow {
+    margin-bottom: 18px;
+    font-family: "Inter", sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: var(--office-letter-spacing);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .office-intro-wrap,
+  .office-details-wrap,
+  .office-contact-wrap {
+    width: min(1320px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  .office-lead {
+    max-width: 1210px;
+    margin: 0;
+    color: var(--blue-dark);
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: clamp(2.15rem, 4.3vw, 5.35rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: var(--office-letter-spacing);
+  }
+
+  .office-copy-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(28px, 5vw, 80px);
+    margin-top: clamp(42px, 6vw, 86px);
+  }
+
+  .office-copy-grid p {
+    margin: 0;
+    color: var(--muted-text);
+    font-size: clamp(1.05rem, 1.35vw, 1.34rem);
+    font-weight: 400;
+    letter-spacing: var(--office-letter-spacing);
+    line-height: 1.45;
+  }
+
+  .office-details-section {
+    padding: clamp(76px, 8vw, 132px) 0;
+    background: var(--soft);
+  }
+
+  .office-details-head {
+    max-width: 920px;
+    margin-bottom: clamp(34px, 4vw, 58px);
+  }
+
+  .office-details-head h2 {
+    margin: 0;
+    color: var(--blue-dark);
+    font-family: "Inter", sans-serif;
+    font-size: clamp(2.25rem, 4.2vw, 4.45rem);
+    font-weight: 400;
+    letter-spacing: var(--office-letter-spacing);
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  .office-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 2px solid rgba(21, 90, 148, 0.26);
+    border-bottom: 2px solid rgba(21, 90, 148, 0.26);
+  }
+
+  .office-detail-card {
+    min-width: 0;
+    min-height: 300px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 16px;
+    padding: clamp(24px, 2.8vw, 42px);
+    border-right: 1px solid rgba(21, 90, 148, 0.2);
+    overflow-wrap: anywhere;
+  }
+
+  .office-detail-card:last-child {
+    border-right: 0;
+  }
+
+  .office-detail-card > span,
+  .office-detail-card > p {
+    margin: 0;
+    color: var(--brand-blue);
+    font-family: "Inter", sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: var(--office-letter-spacing);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .office-detail-card h3 {
+    margin: 6px 0 0;
+    color: var(--blue);
+    font-family: "Inter", sans-serif;
+    font-size: clamp(1.32rem, 1.65vw, 1.8rem);
+    font-weight: 500;
+    letter-spacing: var(--office-letter-spacing);
+    line-height: 1.22;
+  }
+
+  .office-detail-card a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .office-detail-card-email h3 {
+    font-size: clamp(1rem, 1.3vw, 1.25rem);
+    line-height: 1.4;
+  }
+
+  .office-detail-card a:hover {
+    color: var(--brand-cta-hover);
+  }
+
+  .office-detail-card small {
+    color: var(--muted-text);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: var(--office-letter-spacing);
+    line-height: 1.45;
+  }
+
+  .office-contact-section {
+    padding: clamp(76px, 8vw, 132px) 0;
+    background: var(--brand-primary-dark);
+    color: var(--surface-white);
+  }
+
+  .office-contact-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(420px, 0.72fr);
+    gap: clamp(32px, 5vw, 86px);
+    align-items: start;
+  }
+
+  .office-contact-copy h2 {
+    max-width: 780px;
+    margin: 0;
+    color: var(--surface-white);
+    font-family: "Inter", sans-serif;
+    font-size: clamp(2.2rem, 4.7vw, 4.8rem);
+    font-weight: 500;
+    letter-spacing: var(--office-letter-spacing);
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  .office-contact-copy p:not(.eyebrow) {
+    max-width: 760px;
+    margin: clamp(24px, 3vw, 34px) 0 0;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: clamp(1.05rem, 1.25vw, 1.22rem);
+    font-weight: 400;
+    letter-spacing: var(--office-letter-spacing);
+    line-height: 1.42;
+  }
+
+  .office-contact-section .contact-form {
+    margin: 0;
+    border: 1px solid rgba(var(--surface-white-rgb), 0.18);
+    border-radius: 12px;
+    padding: clamp(24px, 3vw, 42px);
+    background: var(--surface-white);
+    color: var(--blue-dark);
+    box-shadow: none;
+  }
+
+  .office-contact-section .contact-form h2 {
+    color: var(--blue-dark);
+    font-family: "Inter", sans-serif;
+    font-size: clamp(1.55rem, 2.1vw, 2.2rem);
+    font-weight: 500;
+    letter-spacing: var(--office-letter-spacing);
+    line-height: 1.08;
+  }
+
+  .office-contact-section .contact-form .button {
+    min-height: 58px;
+    background: var(--brand-cta);
+    color: var(--surface-white);
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: var(--office-letter-spacing);
+    line-height: 16px;
+    text-transform: uppercase;
+  }
+
+  .faq-accordion-section {
+    --faq-letter-spacing: -0.2px;
+    padding: clamp(72px, 8vw, 122px) 0;
+    background: var(--surface-white);
+    font-family: "Inter", sans-serif;
+    letter-spacing: var(--faq-letter-spacing);
+    word-spacing: 0;
+  }
+
+  .emergency-hero,
+  .emergency-copy-section {
+    --emergency-letter-spacing: -0.2px;
+    font-family: "Inter", sans-serif;
+    letter-spacing: var(--emergency-letter-spacing);
+    word-spacing: 0;
+  }
+
+  .emergency-hero {
+    min-height: clamp(560px, 76vh, 840px);
+    display: grid;
+    place-items: center;
+    padding: clamp(84px, 9vw, 150px) 0 clamp(74px, 8vw, 130px);
+    background: var(--blue-dark);
+    color: var(--surface-white);
+    text-align: center;
+  }
+
+  .emergency-hero-inner {
+    width: min(1520px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  .emergency-hero h1 {
+    margin: 0;
+    color: var(--surface-white);
+    font-family: "Inter", sans-serif;
+    font-size: clamp(4.4rem, 10vw, 12.5rem);
+    font-weight: 400;
+    letter-spacing: var(--emergency-letter-spacing);
+    line-height: 0.88;
+    text-transform: uppercase;
+  }
+
+  .emergency-hero p {
+    max-width: 980px;
+    margin: clamp(28px, 3vw, 46px) auto 0;
+    color: var(--aqua);
+    font-size: clamp(1.35rem, 2vw, 2rem);
+    font-weight: 400;
+    letter-spacing: var(--emergency-letter-spacing);
+    line-height: 1.28;
+  }
+
+  .emergency-copy-section {
+    padding: 108px 0 122px;
+    background: var(--surface-white);
+    color: var(--blue-dark);
+  }
+
+  .emergency-copy-wrap {
+    width: min(1240px, calc(100% - 56px));
+    margin: 0 auto;
+  }
+
+  .emergency-copy-body {
+    max-width: 1480px;
+    margin: 0 auto;
+  }
+
+  .emergency-copy-block + .emergency-copy-block {
+    margin-top: clamp(30px, 3.2vw, 48px);
+  }
+
+  .emergency-copy-lead {
+    margin: 0;
+    color: var(--blue-dark);
+    font-family: "Inter", sans-serif;
+    font-size: clamp(2.85rem, 3.35vw, 3.85rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: var(--emergency-letter-spacing);
+  }
+
+  .emergency-copy-support {
+    max-width: 1180px;
+    margin: clamp(22px, 2.5vw, 34px) 0 0;
+    color: var(--muted-text);
+    font-size: clamp(1.25rem, 1.45vw, 1.55rem);
+    font-weight: 400;
+    line-height: 1.38;
+    letter-spacing: var(--emergency-letter-spacing);
+  }
+
+  .emergency-cta {
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(48px, 6vw, 88px);
+  }
+
+  .emergency-cta a {
+    width: min(100%, 304px);
+    display: inline-flex;
+    min-height: 68px;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid rgba(var(--brand-primary-dark-rgb), 0.52);
+    border-radius: 12px;
+    padding: 0 24px;
+    background: transparent;
+    color: var(--blue-dark);
+    font-size: 1.03rem;
+    font-weight: 500;
+    letter-spacing: var(--emergency-letter-spacing);
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    text-transform: none;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+  }
+
+  .emergency-cta a:hover {
+    border-color: var(--blue-dark);
+    background: rgba(var(--brand-primary-dark-rgb), 0.06);
+    color: var(--blue-dark);
+    transform: translateY(-1px);
+  }
+
+  .faq-accordion-wrap {
+    width: min(1500px, calc(100% - 48px));
+  }
+
+  .faq-accordion-head {
+    max-width: 760px;
+    margin-bottom: clamp(34px, 4vw, 58px);
+  }
+
+  .faq-accordion-head .eyebrow {
+    margin-bottom: 18px;
+    color: var(--brand-blue);
+    font-family: "Inter", sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: var(--faq-letter-spacing);
+    line-height: 18px;
+    text-transform: uppercase;
+  }
+
+  .faq-accordion-head h2 {
+    margin: 0;
+    color: var(--blue-dark);
+    font-family: "Inter", sans-serif;
+    font-size: clamp(3.4rem, 6.3vw, 7.1rem);
+    font-weight: 400;
+    letter-spacing: var(--faq-letter-spacing);
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  .faq-accordion-list {
+    border-top: 2px solid var(--blue-dark);
+  }
+
+  .faq-accordion-item {
+    border-bottom: 2px solid var(--blue-dark);
+  }
+
+  .faq-accordion-item summary {
+    min-height: clamp(82px, 6.3vw, 124px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    gap: 28px;
+    align-items: center;
+    color: var(--blue-dark);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq-accordion-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-accordion-item summary span {
+    font-family: "Inter", sans-serif;
+    font-size: clamp(1.75rem, 2.2vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.16;
+    letter-spacing: var(--faq-letter-spacing);
+  }
+
+  .faq-accordion-item summary i {
+    position: relative;
+    width: 38px;
+    aspect-ratio: 1;
+    justify-self: end;
+    border-radius: 999px;
+    background: var(--blue-dark);
+    color: var(--surface-white);
+    transition: background-color 160ms ease, transform 160ms ease;
+  }
+
+  .faq-accordion-item summary i::before,
+  .faq-accordion-item summary i::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 15px;
+    height: 2px;
+    border-radius: 999px;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+  }
+
+  .faq-accordion-item summary i::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+    transition: transform 160ms ease;
+  }
+
+  .faq-accordion-item[open] summary i {
+    background: var(--blue);
+    transform: rotate(90deg);
+  }
+
+  .faq-accordion-item[open] summary i::after {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  .faq-accordion-answer {
+    max-width: 900px;
+    margin: -10px 74px clamp(30px, 4vw, 52px) 0;
+    color: var(--muted-text);
+    font-family: "Inter", sans-serif;
+    font-size: clamp(1rem, 1.08vw, 1.2rem);
+    font-weight: 400;
+    letter-spacing: var(--faq-letter-spacing);
+    line-height: 1.45;
+  }
+
+  .faq-accordion-answer p {
+    margin: 0;
+  }
+
+  @media (min-width: 1500px) {
+    .aesthetic-hero h1 {
+      max-width: 1580px;
+      font-size: 8.8rem;
+    }
+
+    .aesthetic-hero p {
+      font-size: 1.9rem;
+    }
+  }
+
+  @media (max-width: 1180px) {
+    .aesthetic-content-wrap {
+      width: min(100% - 64px, 900px);
+    }
+
+    .aesthetic-hero h1 {
+      font-size: 5.75rem;
+    }
+
+    .aesthetic-hero p {
+      font-size: 1.55rem;
+    }
+
+    .aesthetic-intro-text {
+      gap: 76px;
+    }
+
+    .aesthetic-content-body .aesthetic-intro-block h2 {
+      margin-bottom: 36px;
+      font-size: 2.8rem;
+    }
+
+    .aesthetic-content-body .aesthetic-intro-block p {
+      font-size: 1.34rem;
+      line-height: 1.45;
+    }
+
+    .emergency-copy-lead {
+      font-size: 3.45rem;
+    }
+
+    .emergency-copy-support {
+      max-width: 960px;
+      font-size: 1.28rem;
+    }
+
+    .conventions-lead {
+      font-size: 2.8rem;
+    }
+
+    .aesthetic-faq h2 {
+      max-width: 880px;
+      font-size: 4.15rem;
+    }
+
+    .office-detail-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .office-detail-card:nth-child(2n) {
+      border-right: 0;
+    }
+
+    .office-contact-wrap {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .conventions-hero,
+    .conventions-intro,
+    .conventions-process,
+    .office-hero,
+    .office-intro,
+    .office-details-section,
+    .office-contact-section,
+    .faq-accordion-section,
+    .emergency-hero,
+    .emergency-copy-section {
+      --conventions-letter-spacing: -0.16px;
+      --office-letter-spacing: -0.16px;
+      --faq-letter-spacing: -0.16px;
+      --emergency-letter-spacing: -0.16px;
+    }
+
+    .aesthetic-hero {
+      min-height: auto;
+      padding: 86px 0 78px;
+    }
+
+    .aesthetic-hero-inner,
+    .aesthetic-content-wrap {
+      width: min(100% - 30px, 1240px);
+    }
+
+    .aesthetic-hero h1 {
+      font-size: 3.15rem;
+      line-height: 0.96;
+      overflow-wrap: anywhere;
+    }
+
+    .aesthetic-hero p {
+      margin-top: 28px;
+      font-size: 1.18rem;
+    }
+
+    .aesthetic-hero-media {
+      height: 430px;
+    }
+
+    .aesthetic-hero-media.aesthetic-mobile-refined {
+      height: 240px;
+    }
+
+    .aesthetic-hero-media img {
+      object-position: 50% 50%;
+    }
+
+    .aesthetic-content-section,
+    .emergency-copy-section {
+      padding: 66px 0 76px;
+    }
+
+    .aesthetic-content-body {
+      font-size: 1.02rem;
+    }
+
+    .aesthetic-intro-text {
+      margin-bottom: 58px;
+      gap: 52px;
+    }
+
+    .aesthetic-content-body .aesthetic-intro-block h2 {
+      margin-bottom: 22px;
+      font-size: 2rem;
+      line-height: 1.12;
+    }
+
+    .aesthetic-content-body .aesthetic-intro-block p {
+      font-size: 1.02rem;
+      line-height: 1.55;
+    }
+
+    .aesthetic-content-body h2,
+    .aesthetic-content-body h3 {
+      margin-top: 54px;
+      font-size: 1.58rem;
+    }
+
+    .aesthetic-case-figure {
+      margin-bottom: 52px;
+    }
+
+    .clinical-media-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-bottom: 52px;
+    }
+
+    .clinical-media-column-images {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .aesthetic-faq {
+      margin-top: 58px;
+      padding-top: 46px;
+    }
+
+    .aesthetic-faq > .eyebrow {
+      margin-bottom: 14px;
+    }
+
+    .aesthetic-faq h2 {
+      margin-bottom: 26px;
+      font-size: 2.25rem;
+      line-height: 1;
+    }
+
+    .aesthetic-faq-item summary {
+      min-height: 84px;
+      grid-template-columns: minmax(0, 1fr) 34px;
+      gap: 18px;
+    }
+
+    .aesthetic-faq-item summary span {
+      font-size: 1.22rem;
+      line-height: 1.18;
+    }
+
+    .aesthetic-faq-item summary i {
+      width: 34px;
+    }
+
+    .aesthetic-faq-answer {
+      margin: -4px 0 26px;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .aesthetic-hero.aesthetic-mobile-refined,
+    .aesthetic-content-section.aesthetic-mobile-refined {
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: -0.16px;
+      word-spacing: 0;
+    }
+
+    .aesthetic-hero.aesthetic-mobile-refined {
+      min-height: 260px;
+      place-items: stretch;
+      padding: 0;
+    }
+
+    .aesthetic-hero.aesthetic-mobile-refined .aesthetic-hero-inner {
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-sizing: border-box;
+      padding: 104px 0 8px;
+    }
+
+    .aesthetic-hero.aesthetic-mobile-refined h1 {
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: -0.16px;
+      line-height: 44px;
+    }
+
+    .aesthetic-hero.aesthetic-mobile-refined .aesthetic-hero-description {
+      display: none;
+    }
+
+    .aesthetic-content-section.aesthetic-mobile-refined .aesthetic-content-body {
+      font-size: 17px;
+      font-weight: 400;
+      letter-spacing: -0.16px;
+      line-height: 25px;
+    }
+
+    .aesthetic-content-section.aesthetic-mobile-refined .aesthetic-content-body .aesthetic-intro-block h2 {
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: -0.16px;
+      line-height: 41px;
+    }
+
+    .aesthetic-content-section.aesthetic-mobile-refined .aesthetic-content-body .aesthetic-intro-block p,
+    .aesthetic-content-section.aesthetic-mobile-refined .clinical-case-copy :global(p),
+    .aesthetic-content-section.aesthetic-mobile-refined .clinical-media-note :global(p) {
+      font-size: 17px;
+      font-weight: 400;
+      letter-spacing: -0.16px;
+      line-height: 25px;
+    }
+
+    .aesthetic-content-section.aesthetic-mobile-refined .aesthetic-content-body h2,
+    .aesthetic-content-section.aesthetic-mobile-refined .aesthetic-content-body h3 {
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: -0.16px;
+      line-height: 30px;
+    }
+
+    .aesthetic-content-section.aesthetic-mobile-refined .clinical-media-column h4 {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.16px;
+      line-height: 23px;
+    }
+
+    .aesthetic-content-section.aesthetic-mobile-refined .aesthetic-case-figure figcaption,
+    .aesthetic-content-section.aesthetic-mobile-refined .aesthetic-faq > .eyebrow {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: normal;
+      line-height: 18px;
+    }
+
+    .aesthetic-content-section.aesthetic-mobile-refined .aesthetic-faq h2 {
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: -0.16px;
+      line-height: 41px;
+    }
+
+    .aesthetic-content-section.aesthetic-mobile-refined .aesthetic-faq-item summary span {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.16px;
+      line-height: 23px;
+    }
+
+    .aesthetic-content-section.aesthetic-mobile-refined .aesthetic-faq-answer {
+      font-size: 17px;
+      font-weight: 400;
+      letter-spacing: -0.16px;
+      line-height: 25px;
+    }
+
+    .conventions-hero {
+      min-height: 260px;
+      place-items: stretch;
+      padding: 0;
+    }
+
+    .office-hero {
+      min-height: auto;
+      padding: 86px 0 78px;
+    }
+
+    .conventions-hero-inner,
+    .conventions-intro-wrap,
+    .conventions-process-wrap,
+    .office-hero-inner,
+    .office-intro-wrap,
+    .office-details-wrap,
+    .office-contact-wrap {
+      width: min(100% - 30px, 1320px);
+    }
+
+    .conventions-hero-inner {
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      padding: 104px 0 8px;
+    }
+
+    .conventions-hero h1 {
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: normal;
+      line-height: 44px;
+      overflow-wrap: anywhere;
+    }
+
+    .office-hero h1 {
+      font-size: clamp(3rem, 14vw, 5.3rem);
+      line-height: 0.95;
+      overflow-wrap: anywhere;
+    }
+
+    .office-hero p {
+      font-size: clamp(1.12rem, 5vw, 1.48rem);
+    }
+
+    .conventions-media {
+      height: 240px;
+    }
+
+    .office-media {
+      height: 430px;
+    }
+
+    .conventions-intro,
+    .conventions-process,
+    .office-intro,
+    .office-details-section,
+    .office-contact-section {
+      padding: 68px 0;
+    }
+
+    .conventions-intro,
+    .conventions-process {
+      padding: 58px 0;
+    }
+
+    .conventions-intro .eyebrow,
+    .conventions-process .eyebrow {
+      margin: 0 0 20px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: normal;
+      line-height: 18px;
+    }
+
+    .conventions-lead {
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: -0.16px;
+      line-height: 41px;
+    }
+
+    .conventions-subtitle {
+      margin-top: 20px;
+      font-size: 17px;
+      font-weight: 400;
+      letter-spacing: -0.16px;
+      line-height: 25px;
+    }
+
+    .conventions-copy-grid {
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .conventions-copy-grid p {
+      font-size: 17px;
+      font-weight: 400;
+      letter-spacing: -0.16px;
+      line-height: 25px;
+    }
+
+    .conventions-process-head {
+      margin-bottom: 40px;
+    }
+
+    .conventions-process-head h2 {
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: -0.16px;
+      line-height: 41px;
+    }
+
+    .office-lead {
+      font-size: clamp(2rem, 10vw, 3.35rem);
+    }
+
+    .conventions-copy-grid,
+    .conventions-step-grid,
+    .office-copy-grid,
+    .office-detail-grid,
+    .office-contact-wrap {
+      grid-template-columns: 1fr;
+    }
+
+    .conventions-step-grid,
+    .office-detail-grid {
+      border-bottom: 0;
+    }
+
+    .conventions-step,
+    .office-detail-card {
+      min-height: auto;
+      border-right: 0;
+      border-bottom: 2px solid rgba(21, 90, 148, 0.2);
+      padding: 28px 0;
+    }
+
+    .conventions-step {
+      gap: 14px;
+    }
+
+    .conventions-step-icon {
+      width: 44px;
+      height: 44px;
+    }
+
+    .conventions-step-icon svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .conventions-step h3 {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.16px;
+      line-height: 23px;
+    }
+
+    .conventions-step p {
+      font-size: 17px;
+      font-weight: 400;
+      letter-spacing: -0.16px;
+      line-height: 25px;
+    }
+
+    .conventions-mobile-cta {
+      display: block;
+      padding: 58px 0;
+      background: var(--surface-white);
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    }
+
+    .conventions-mobile-cta-card {
+      width: min(100% - 30px, 1320px);
+      margin: 0 auto;
+      box-sizing: border-box;
+      padding: 32px 24px;
+      border: 1px solid rgba(var(--surface-white-rgb), 0.12);
+      border-radius: 20px;
+      background: var(--brand-primary-dark);
+      box-shadow: 0 22px 54px rgba(var(--brand-primary-dark-rgb), 0.18);
+      color: var(--surface-white);
+    }
+
+    .conventions-mobile-cta-eyebrow {
+      margin: 0 0 20px;
+      color: rgba(var(--surface-white-rgb), 0.72);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: normal;
+      line-height: 18px;
+      text-transform: uppercase;
+    }
+
+    .conventions-mobile-cta h2 {
+      margin: 0;
+      color: var(--surface-white);
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: -0.16px;
+      line-height: 41px;
+    }
+
+    .conventions-mobile-cta-copy {
+      margin: 20px 0 0;
+      color: rgba(var(--surface-white-rgb), 0.72);
+      font-size: 17px;
+      font-weight: 400;
+      letter-spacing: -0.16px;
+      line-height: 25px;
+    }
+
+    .conventions-mobile-cta-button {
+      width: 100%;
+      min-height: 56px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-sizing: border-box;
+      margin-top: 32px;
+      border: 1px solid var(--surface-white);
+      border-radius: 12px;
+      padding: 0 24px;
+      background: var(--surface-white);
+      color: var(--brand-primary-dark);
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.16px;
+      line-height: 16px;
+      text-decoration: none;
+    }
+
+    .conventions-mobile-cta-button:hover,
+    .conventions-mobile-cta-button:focus-visible {
+      border-color: var(--soft-blue-bg);
+      background: var(--soft-blue-bg);
+      color: var(--brand-primary-dark);
+    }
+
+    .conventions-mobile-cta-button:focus-visible {
+      outline: 3px solid var(--brand-blue);
+      outline-offset: 4px;
+    }
+
+    .conventions-mobile-cta-button span {
+      width: 24px;
+      height: 24px;
+      display: inline-grid;
+      flex: 0 0 24px;
+      place-items: center;
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      font-size: 23.2px;
+      font-weight: 400;
+      letter-spacing: normal;
+      line-height: 23.2px;
+    }
+
+    .conventions-page :global(.treatment-prefooter-inner) {
+      gap: 40px;
+    }
+
+    .conventions-page :global(.treatment-prefooter-eyebrow) {
+      margin: 0 0 20px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: normal;
+      line-height: 18px;
+    }
+
+    .conventions-page :global(.treatment-prefooter h2) {
+      margin: 0;
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: -0.16px;
+      line-height: 41px;
+    }
+
+    .conventions-page :global(.treatment-prefooter-lead) {
+      margin-top: 20px;
+      font-size: 17px;
+      font-weight: 400;
+      letter-spacing: -0.16px;
+      line-height: 25px;
+    }
+
+    .conventions-page :global(.treatment-prefooter-action a) {
+      min-height: 56px;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.16px;
+      line-height: 16px;
+    }
+
+    .conventions-page :global(.treatment-prefooter-action a span) {
+      width: 24px;
+      height: 24px;
+      display: inline-grid;
+      flex: 0 0 24px;
+      place-items: center;
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      font-size: 23.2px;
+      font-weight: 400;
+      letter-spacing: normal;
+      line-height: 23.2px;
+    }
+
+    .conventions-page :global(.treatment-prefooter-action > span) {
+      font-size: 14px;
+      letter-spacing: -0.16px;
+      line-height: 18px;
+    }
+
+    .office-details-head h2,
+    .office-contact-copy h2 {
+      font-size: clamp(2rem, 10vw, 3.35rem);
+    }
+
+    .office-contact-section .contact-form {
+      padding: 24px;
+    }
+
+    .emergency-hero {
+      min-height: 260px;
+      place-items: stretch;
+      padding: 0;
+    }
+
+    .emergency-hero-inner {
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-sizing: border-box;
+      padding: 104px 0 8px;
+    }
+
+    .emergency-hero h1 {
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: -0.16px;
+      line-height: 44px;
+    }
+
+    .emergency-hero p {
+      display: none;
+    }
+
+    .emergency-copy-wrap {
+      width: min(100% - 30px, 1240px);
+    }
+
+    .emergency-copy-body {
+      margin-bottom: 58px;
+    }
+
+    .emergency-copy-lead {
+      color: var(--brand-blue);
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: -0.16px;
+      line-height: 30px;
+    }
+
+    .emergency-copy-support {
+      font-size: 17px;
+      font-weight: 400;
+      letter-spacing: -0.16px;
+      line-height: 25px;
+    }
+
+    .emergency-cta a {
+      width: 100%;
+      border-color: var(--brand-cta);
+      background: var(--brand-cta);
+      color: var(--surface-white);
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.16px;
+      line-height: 16px;
+      text-transform: uppercase;
+    }
+
+    .emergency-cta a:hover {
+      border-color: var(--brand-cta-hover);
+      background: var(--brand-cta-hover);
+      color: var(--surface-white);
+    }
+
+    .emergency-cta a span {
+      width: 24px;
+      height: 24px;
+      display: inline-grid;
+      flex: 0 0 24px;
+      place-items: center;
+      color: inherit;
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      font-size: 0;
+      line-height: 1;
+    }
+
+    .emergency-cta a span::before {
+      content: "→";
+      font-size: 23.2px;
+      font-weight: 400;
+      line-height: 23.2px;
+    }
+
+    .faq-accordion-section {
+      padding: 58px 0;
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    }
+
+    .faq-accordion-head .eyebrow,
+    .faq-accordion-head h2,
+    .faq-accordion-item summary span,
+    .faq-accordion-answer,
+    .faq-accordion-answer p {
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif !important;
+    }
+
+    .faq-accordion-wrap {
+      width: min(100% - 30px, 1500px);
+    }
+
+    .faq-accordion-head {
+      max-width: none;
+      margin-bottom: 40px;
+    }
+
+    .faq-accordion-head .eyebrow {
+      margin: 0 0 20px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: normal;
+      line-height: 18px;
+    }
+
+    .faq-accordion-head h2 {
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: -0.16px;
+      line-height: 41px;
+    }
+
+    .faq-accordion-item summary {
+      min-height: 86px;
+      grid-template-columns: minmax(0, 1fr) 36px;
+      gap: 18px;
+      box-sizing: border-box;
+      padding: 16px 0;
+    }
+
+    .faq-accordion-item summary span {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.16px;
+      line-height: 23px;
+    }
+
+    .faq-accordion-item summary i {
+      width: 34px;
+    }
+
+    .faq-accordion-item[open] summary i {
+      transform: none;
+    }
+
+    .faq-accordion-answer {
+      margin: 0 52px 24px 0;
+      font-size: 17px;
+      font-weight: 400;
+      letter-spacing: -0.16px;
+      line-height: 25px;
+    }
+  }
+</style>

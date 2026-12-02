@@ -1,0 +1,197 @@
+---
+import CtaArrowIcon from './CtaArrowIcon.astro';
+
+interface Props {
+  treatment: string;
+  href?: string;
+  alwaysVisible?: boolean;
+  hideAtFooter?: boolean;
+  mobileLabel?: string;
+  mobileHideFrom?: string;
+}
+
+const { treatment, href, alwaysVisible = false, hideAtFooter = true, mobileLabel, mobileHideFrom } = Astro.props;
+const requestHref = href || `/richiesta/?trattamento=${encodeURIComponent(treatment)}`;
+---
+
+<aside class:list={['treatment-sticky-cta', alwaysVisible && 'is-visible']} data-treatment-sticky-cta data-sticky-always={alwaysVisible ? 'true' : undefined} data-sticky-hide-at-footer={hideAtFooter ? undefined : 'false'} data-sticky-mobile-hide-from={mobileHideFrom} aria-hidden={alwaysVisible ? 'false' : 'true'}>
+  <div class="treatment-sticky-cta-inner">
+    <p>{treatment}</p>
+    <a href={requestHref} tabindex={alwaysVisible ? undefined : '-1'}>
+      {mobileLabel ? <><span class="treatment-sticky-label-default">Richiedi informazioni</span><span class="treatment-sticky-label-mobile">{mobileLabel}</span></> : 'Richiedi informazioni'}
+      <CtaArrowIcon className="ui-glyph" />
+    </a>
+  </div>
+</aside>
+
+<script>
+  const setupTreatmentStickyCtas = () => {
+    document.querySelectorAll('[data-treatment-sticky-cta]').forEach((bar) => {
+      if (!(bar instanceof HTMLElement)) return;
+
+      const hero = document.querySelector('[data-treatment-sticky-hero]');
+      const footerEnd = document.querySelector('.footer-bottom') || document.querySelector('.site-footer');
+      const action = bar.querySelector('a');
+      const alwaysVisible = bar.dataset.stickyAlways === 'true';
+      const hideAtFooter = bar.dataset.stickyHideAtFooter !== 'false';
+      const mobileViewport = window.matchMedia('(max-width: 720px)');
+      const mobileHideFrom = bar.dataset.stickyMobileHideFrom
+        ? document.querySelector(bar.dataset.stickyMobileHideFrom)
+        : null;
+      let ticking = false;
+      let lastScrollY = window.scrollY;
+      let isScrollingUp = false;
+
+      const setVisible = (isVisible) => {
+        bar.classList.toggle('is-visible', isVisible);
+        bar.setAttribute('aria-hidden', String(!isVisible));
+        if (action instanceof HTMLAnchorElement) {
+          if (isVisible) {
+            action.removeAttribute('tabindex');
+          } else {
+            action.setAttribute('tabindex', '-1');
+          }
+        }
+      };
+
+      const syncVisibility = () => {
+        const isAfterHero = hero instanceof HTMLElement
+          ? hero.getBoundingClientRect().bottom <= 0
+          : window.scrollY > 420;
+        const barHeight = bar.offsetHeight || 86;
+        const footerEndReached = footerEnd instanceof HTMLElement
+          ? footerEnd.getBoundingClientRect().top <= window.innerHeight - Math.min(barHeight, 110)
+          : false;
+        const mobileHideFromReached = (document.body.classList.contains('ortho-unified') || mobileViewport.matches) && mobileHideFrom instanceof HTMLElement
+          && mobileHideFrom.getBoundingClientRect().top <= window.innerHeight;
+        const showBar = !mobileHideFromReached && (alwaysVisible || (isAfterHero && (!hideAtFooter || !footerEndReached || isScrollingUp)));
+
+        setVisible(showBar);
+        ticking = false;
+      };
+
+      const requestSync = () => {
+        const currentScrollY = window.scrollY;
+        isScrollingUp = currentScrollY < lastScrollY;
+        lastScrollY = currentScrollY;
+
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(syncVisibility);
+      };
+
+      syncVisibility();
+      window.addEventListener('scroll', requestSync, { passive: true });
+      window.addEventListener('resize', requestSync);
+      window.addEventListener('pageshow', requestSync);
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupTreatmentStickyCtas, { once: true });
+  } else {
+    setupTreatmentStickyCtas();
+  }
+</script>
+
+<style>
+  .treatment-sticky-cta {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 70;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 -8px 28px rgba(var(--brand-primary-dark-rgb), 0.16);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(112%);
+    transition: opacity 180ms ease, transform 220ms ease;
+  }
+
+  .treatment-sticky-cta.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .treatment-sticky-cta-inner {
+    width: min(100% - 56px, 1840px);
+    min-height: 86px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 24px;
+    align-items: center;
+    margin: 0 auto;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .treatment-sticky-cta p {
+    margin: 0;
+    color: var(--aqua);
+    font-size: clamp(1rem, 1.35vw, 1.28rem);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1.12;
+    text-transform: uppercase;
+  }
+
+  .treatment-sticky-cta a {
+    min-width: min(260px, 42vw);
+    min-height: 56px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 0;
+    border-radius: 4px;
+    padding: 0 28px;
+    background: var(--blue-dark);
+    color: var(--surface-white);
+    font-size: clamp(0.82rem, 1vw, 1rem);
+    font-weight: 800;
+    line-height: 1;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background-color 160ms ease, transform 160ms ease;
+  }
+
+  .treatment-sticky-cta a:hover,
+  .treatment-sticky-cta a:focus-visible {
+    background: var(--blue);
+    color: var(--surface-white);
+    transform: translateY(-1px);
+  }
+
+  .treatment-sticky-cta a span {
+    font-size: 1.18rem;
+    line-height: 1;
+  }
+
+  .treatment-sticky-cta a :is(.treatment-sticky-label-default, .treatment-sticky-label-mobile) { font: inherit; }
+  .treatment-sticky-label-mobile { display: none; }
+
+  @media (max-width: 720px) {
+    .treatment-sticky-label-default { display: none; }
+    .treatment-sticky-label-mobile { display: inline; }
+    .treatment-sticky-cta-inner {
+      width: min(100% - 28px, 1840px);
+      min-height: 112px;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .treatment-sticky-cta p {
+      font-size: 0.9rem;
+    }
+
+    .treatment-sticky-cta a {
+      width: 100%;
+      min-width: 0;
+      min-height: 48px;
+    }
+  }
+</style>

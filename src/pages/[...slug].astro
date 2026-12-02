@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import ContentPage from '../components/ContentPage.astro';
+import TreatmentMarketingPage from '../components/TreatmentMarketingPage.astro';
+import { publishedPages } from '../data/publishedPages';
+import { site } from '../data/site';
+import { treatmentMarketingPages } from '../data/treatmentMarketing';
+
+export function getStaticPaths() {
+  return publishedPages
+    .filter((page) => page.path !== '/' && page.path !== '/prima-visita/' && page.path !== '/chi-siamo/' && page.path !== '/orari-e-sedi/' && page.path !== '/trattamenti/' && page.path !== '/igiene-orale-prevenzione/' && page.path !== '/sbiancamento/' && page.path !== '/strumentazioni-attrezzature-tecniche/')
+    .map((page) => ({
+      params: { slug: page.slug },
+      props: { page },
+    }));
+}
+
+const { page } = Astro.props;
+
+const transparentHeaderPaths = new Set([
+  '/urgenze/',
+  '/convenzioni/',
+  '/estetica/',
+  '/volta-mantovana/',
+  '/privacy-policy/',
+  '/cookie-privacy/',
+]);
+const treatmentMarketing =
+  page.kind === 'treatment' && page.path in treatmentMarketingPages
+    ? treatmentMarketingPages[page.path as keyof typeof treatmentMarketingPages]
+    : undefined;
+const transparentHeader = Boolean(treatmentMarketing) || transparentHeaderPaths.has(page.path);
+const mobileTransparentHeader =
+  !transparentHeader && site.clinicalLinks.some((item) => item.href === page.path);
+const layoutTitle = treatmentMarketing ? `${treatmentMarketing.seoTitle} | ${site.name}` : page.title;
+const layoutDescription = treatmentMarketing?.description || page.description;
+const layoutOgImage = treatmentMarketing?.ogImage || page.ogImage || site.heroImage;
+const headerCtaHref = treatmentMarketing
+  ? `/richiesta/?trattamento=${encodeURIComponent(treatmentMarketing.requestLabel)}`
+  : '/richiesta/';
+---
+
+<BaseLayout
+  title={layoutTitle}
+  description={layoutDescription}
+  ogImage={layoutOgImage}
+  canonicalPath={page.path}
+  transparentHeader={transparentHeader}
+  mobileTransparentHeader={mobileTransparentHeader}
+  headerCtaHref={headerCtaHref}
+>
+  {treatmentMarketing ? <TreatmentMarketingPage config={treatmentMarketing} /> : <ContentPage page={page} />}
+</BaseLayout>

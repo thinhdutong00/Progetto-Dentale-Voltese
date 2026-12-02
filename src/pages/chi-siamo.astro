@@ -1,0 +1,1650 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import ClinicalCasesCarousel from '../components/ClinicalCasesCarousel.astro';
+import { site } from '../data/site';
+
+const heroImages = [
+  {
+    src: '/assets/voltese/sala-operativa-verticale.jpg',
+    alt: 'Sala operativa di Progetto Dentale Voltese',
+  },
+  {
+    src: '/assets/voltese/attesa-poltrone.jpg',
+    alt: 'Angolo d’attesa dello studio con due poltrone bianche',
+  },
+  {
+    src: '/assets/voltese/sala-operativa-blu.jpg',
+    alt: 'Seconda sala operativa dello studio',
+  },
+  {
+    src: '/assets/voltese/studio-colloquio.jpg',
+    alt: 'Studio dedicato ai colloqui e alla prima visita',
+  },
+];
+
+const networkImages = [
+  {
+    src: '/assets/voltese/riunito.jpg',
+    alt: 'Riunito odontoiatrico in una sala operativa dello studio',
+  },
+  {
+    src: '/assets/voltese/ortopantomografo.jpg',
+    alt: 'Ortopantomografo per la radiografia panoramica digitale',
+  },
+  {
+    src: '/assets/voltese/lampada-operatoria.jpg',
+    alt: 'Lampada operatoria regolata durante una seduta',
+  },
+];
+
+// Équipe riportata dal precedente sito dello studio: confermare nomi, ruoli e fotografie.
+const team = [
+  {
+    name: 'Ines Turcato',
+    role: 'Founder e responsabile dello studio',
+    photo: '/assets/voltese/team/ines-turcato.jpg',
+  },
+  {
+    name: 'Dott. Massimo Viscuso',
+    role: 'Chirurgia orale e implantologia',
+    note: 'Medico chirurgo specialista in chirurgia maxillo-facciale.',
+  },
+  {
+    name: 'Dott.ssa Debora Calliope',
+    role: 'Odontoiatra',
+    photo: '/assets/voltese/team/debora-calliope.jpg',
+  },
+  {
+    name: 'Dott.ssa Antonella Covino',
+    role: 'Odontoiatra',
+    photo: '/assets/voltese/team/antonella-covino.jpg',
+  },
+  {
+    name: 'Dott.ssa Lisa Rinaldi',
+    role: 'Odontoiatra',
+    photo: '/assets/voltese/team/lisa-rinaldi.jpg',
+  },
+].map((member) => ({
+  ...member,
+  initials: member.name
+    .replace(/^Dott\.(ssa)?\s+/, '')
+    .split(/\s+/)
+    .map((word) => word[0])
+    .join(''),
+}));
+
+const officeImages: Record<string, { src: string; alt: string; position: string }> = {
+  'Volta Mantovana': {
+    src: '/assets/voltese/esterno-studio.jpg',
+    alt: 'Ingresso di Progetto Dentale Voltese a Volta Mantovana',
+    position: 'center',
+  },
+};
+
+const officeDetails: Record<string, { label: string; title: string; description: string; cta: string }> = {
+  'Volta Mantovana': {
+    label: site.name,
+    title: 'Studio dentistico a Volta Mantovana',
+    description:
+      'A Volta Mantovana lo studio accoglie adulti e bambini per visite, prevenzione, igiene e percorsi specialistici coordinati.',
+    cta: 'Vai alla sede di Volta Mantovana',
+  },
+};
+
+---
+
+<BaseLayout
+  title={`Chi siamo - ${site.name}`}
+  description="Conosci Progetto Dentale Voltese: il team, il metodo di lavoro, i valori e lo studio di Volta Mantovana."
+  ogImage="/assets/voltese/sala-operativa.jpg"
+  canonicalPath="/chi-siamo/"
+  mobileTransparentHeader
+>
+  <div class="about-page">
+    <section class="about-hero" aria-labelledby="about-title">
+      <div class="about-wrap about-hero-copy">
+        <p class="about-kicker">{site.name}</p>
+        <h1 id="about-title"><span>Il tuo sorriso,</span><span>la nostra priorità</span></h1>
+        <div class="about-lead">
+          <p>
+            A Volta Mantovana accompagniamo adulti e bambini in percorsi odontoiatrici fondati su ascolto,
+            diagnosi accurata e continuità, con un approccio coordinato che segue ogni fase della salute orale.
+          </p>
+          <p>
+            Ogni piano di cura nasce da una valutazione completa: prevenzione, estetica, chirurgia, implantologia,
+            ortodonzia e riabilitazioni vengono integrate per proteggere salute, funzione e naturalezza del sorriso,
+            con attenzione costante alla relazione e alla continuità nel tempo.
+          </p>
+        </div>
+      </div>
+
+      <div class="hero-image-strip" aria-label="Immagini dello studio">
+        {heroImages.map((image) => (
+          <figure>
+            <img src={image.src} alt={image.alt} loading="eager" />
+          </figure>
+        ))}
+      </div>
+
+      <div class="hero-video-frame">
+        <video
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          tabindex="-1"
+          disablepictureinpicture
+          controlslist="nodownload nofullscreen noplaybackrate"
+          aria-label="Gli ambienti di Progetto Dentale Voltese"
+        >
+          <source src="/assets/voltese/chi-siamo-hero-mobile.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </section>
+
+    <section class="vision-section" aria-labelledby="vision-title">
+      <div class="about-wrap text-stack">
+        <article>
+          <h2 id="vision-title">La nostra visione.</h2>
+          <p>
+            All’orizzonte vediamo uno studio odontoiatrico che mette al centro le persone, attraverso una cura sempre
+            più specialistica, capace di rispondere alle esigenze cliniche di ogni paziente prendendolo in carico
+            completamente dalla prima visita, alla diagnosi, sino al trattamento e ai controlli nel tempo.
+          </p>
+        </article>
+
+        <article>
+          <h2>La nostra missione.</h2>
+          <p>
+            Tutti i servizi di {site.name} sono finalizzati a costruire un percorso ragionato, organizzato ed
+            efficiente per gestire salute orale, benessere e prevenzione dei pazienti, grazie alla possibilità di
+            coordinare competenze diverse, diagnostica in sede e controlli nel tempo.
+          </p>
+        </article>
+        <a class="vision-more" href="#values-title">Leggi di più <span aria-hidden="true">+</span></a>
+      </div>
+    </section>
+
+    <section class="values-section" aria-labelledby="values-title">
+      <div class="about-wrap values-title-wrap">
+        <h2 id="values-title">Lo studio dentistico</h2>
+      </div>
+      <div class="about-wrap team-grid">
+        {team.map((member) => (
+          <article class="team-card">
+            <figure class="team-card-photo">
+              {member.photo ? (
+                <img src={member.photo} alt={member.name} width="260" height="260" loading="lazy" decoding="async" />
+              ) : (
+                <span aria-hidden="true">{member.initials}</span>
+              )}
+            </figure>
+            <p class="doctor-profile-heading">
+              <strong>{member.name}</strong>
+              <small>{member.role}</small>
+            </p>
+            {member.note && <p class="team-card-note">{member.note}</p>}
+          </article>
+        ))}
+      </div>
+      <p class="about-wrap team-director">Direttore sanitario: {site.medicalDirector}</p>
+    </section>
+
+    <section class="network-section" aria-labelledby="network-title">
+      <div class="about-wrap network-copy">
+        <h2 id="network-title"><span>Tutto in un</span><span>unico studio</span></h2>
+        <div class="network-paragraphs">
+          <p>
+            Concepito come uno studio dentistico integrato, con diagnostica radiografica in sede, prevenzione,
+            chirurgia, implantologia, ortodonzia ed estetica dentale che ruotano attorno alla persona, il nostro
+            studio vuole essere un punto di riferimento per la salute del sorriso a Volta Mantovana.
+          </p>
+          <figure class="network-gallery-mobile-lead">
+            <img src={networkImages[0].src} alt={networkImages[0].alt} loading="eager" />
+          </figure>
+          <p>
+            Punto di forza è la continuità nella presa in carico, grazie a una organizzazione condivisa e a
+            professionisti coordinati che rendono visite, controlli e trattamenti più chiari e precisi nel tempo.
+          </p>
+        </div>
+      </div>
+
+      <div class="network-gallery" aria-label="Ambienti, tecnologia e persone dello studio">
+        {networkImages.map((image) => (
+          <figure>
+            <img src={image.src} alt={image.alt} loading="eager" />
+          </figure>
+        ))}
+      </div>
+
+      <div class="about-wrap network-foot">
+        <h3>Il nostro studio dentistico a Volta Mantovana</h3>
+        <div class="network-foot-copy">
+          <p>
+            Un unico metodo clinico, dalla prima visita ai controlli, per dare risposte affidabili e accompagnare
+            ogni paziente nel percorso più adatto.
+          </p>
+          <a href="#sedi">Scopri la nostra sede <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="sedi" class="offices-section" aria-labelledby="offices-title">
+      <div class="about-wrap offices-head">
+        <h2 id="offices-title">La nostra sede</h2>
+        <p>
+          Lo studio riceve a Volta Mantovana, in Via Risorgimento 57, con ingresso e parcheggio accessibili. Qui trovi
+          i nostri principi di lavoro: visita approfondita, spiegazioni semplici e comunicazione chiara.
+        </p>
+      </div>
+
+      <div class="about-wrap office-list">
+        {site.offices.map((office, index) => {
+          const image = officeImages[office.city] || officeImages['Volta Mantovana'];
+          const detail = officeDetails[office.city] || officeDetails['Volta Mantovana'];
+
+          return (
+            <article class:list={['office-feature', index % 2 === 1 && 'office-feature-reverse']}>
+              <div class="office-copy">
+                <p class="office-city">{detail.label}</p>
+                <h3><span>Studio dentistico</span>{' '}<span>a {office.city}</span></h3>
+                <p>{detail.description}</p>
+                <p>{office.address}</p>
+                <div class="office-actions">
+                  <a href={office.href}>{detail.cta} <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+              <figure class="office-image" style={`--office-position: ${image.position};`}>
+                <img src={image.src} alt={image.alt} loading="eager" />
+              </figure>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
+    <ClinicalCasesCarousel />
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  const aboutHeroVideo = document.querySelector('.hero-video-frame video');
+
+  if (aboutHeroVideo instanceof HTMLVideoElement) {
+    let isAboutHeroVideoVisible = !('IntersectionObserver' in window);
+
+    const playAboutHeroVideo = () => {
+      if (document.hidden || !isAboutHeroVideoVisible) return;
+
+      aboutHeroVideo.muted = true;
+      aboutHeroVideo.defaultMuted = true;
+      aboutHeroVideo.loop = true;
+      aboutHeroVideo.controls = false;
+      aboutHeroVideo.setAttribute('muted', '');
+      aboutHeroVideo.setAttribute('playsinline', '');
+      aboutHeroVideo.removeAttribute('controls');
+      aboutHeroVideo.play().catch(() => {});
+    };
+
+    if (aboutHeroVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+      playAboutHeroVideo();
+    } else {
+      aboutHeroVideo.addEventListener('canplay', playAboutHeroVideo, { once: true });
+    }
+
+    aboutHeroVideo.addEventListener('pause', playAboutHeroVideo);
+
+    if ('IntersectionObserver' in window) {
+      const aboutHeroVideoObserver = new IntersectionObserver(
+        ([entry]) => {
+          isAboutHeroVideoVisible = Boolean(entry?.isIntersecting);
+          if (isAboutHeroVideoVisible) playAboutHeroVideo();
+        },
+        { threshold: 0.01 }
+      );
+
+      aboutHeroVideoObserver.observe(aboutHeroVideo);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) playAboutHeroVideo();
+    });
+
+    window.addEventListener('pageshow', playAboutHeroVideo);
+  }
+
+</script>
+
+<style>
+  .about-page {
+    --about-green: var(--brand-primary-dark);
+    --about-green-dark: var(--brand-primary-dark);
+    --about-blue: var(--brand-blue);
+    --about-ink: var(--text-dark);
+    --about-muted: var(--muted-text);
+    --about-soft: var(--soft-blue-bg);
+    --about-soft-blue: var(--soft-blue-bg);
+    --about-line: var(--border);
+    background: var(--surface-white);
+    color: var(--about-ink);
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    letter-spacing: 0;
+  }
+
+  .about-page :global(a) {
+    color: inherit;
+  }
+
+  .about-wrap {
+    width: min(1120px, calc(100% - 42px));
+    margin: 0 auto;
+  }
+
+  .about-kicker {
+    margin: 0 0 52px;
+    color: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.3;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .about-hero {
+    --hero-strip-cut: 325px;
+    padding: 126px 0 0;
+    background: linear-gradient(
+      to bottom,
+      var(--about-green) 0 calc(100% - var(--hero-strip-cut)),
+      var(--surface-white) calc(100% - var(--hero-strip-cut)) 100%
+    );
+    color: var(--surface-white);
+    text-align: center;
+  }
+
+  .about-hero-copy {
+    width: min(1500px, calc(100% - 220px));
+    display: grid;
+    justify-items: center;
+  }
+
+  .about-hero h1,
+  .values-section h2,
+  .network-section h2,
+  .offices-section h2,
+  .discover-section h2 {
+    margin: 0;
+    color: inherit;
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.02;
+    text-transform: uppercase;
+  }
+
+  .about-hero h1 {
+    max-width: none;
+    font-size: 5.45rem;
+    font-weight: 400;
+    line-height: 0.98;
+  }
+
+  .about-hero h1 span {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .about-lead {
+    max-width: 1420px;
+    margin: 68px auto 0;
+    color: inherit;
+    font-size: 2.02rem;
+    font-weight: 400;
+    line-height: 1.43;
+  }
+
+  .about-lead p {
+    margin: 0;
+  }
+
+  .about-lead p + p {
+    margin-top: 54px;
+  }
+
+  .hero-image-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+    gap: 22px;
+    margin-top: 160px;
+  }
+
+  .hero-video-frame {
+    display: none;
+  }
+
+  .hero-image-strip figure,
+  .network-gallery figure,
+  .office-image {
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .hero-image-strip figure {
+    height: clamp(540px, 34vw, 680px);
+    background: var(--border);
+  }
+
+  .hero-image-strip figure:nth-child(2),
+  .hero-image-strip figure:nth-child(4) {
+    height: clamp(620px, 38vw, 760px);
+  }
+
+  .hero-image-strip img,
+  .network-gallery img,
+  .office-image img,
+  .discover-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-image-strip figure:nth-child(1) img {
+    object-position: 62% center;
+  }
+
+  .hero-image-strip figure:nth-child(2) img {
+    object-position: 56% center;
+  }
+
+  .hero-image-strip figure:nth-child(3) img {
+    object-position: 46% center;
+  }
+
+  .hero-image-strip figure:nth-child(4) img {
+    object-position: 70% center;
+  }
+
+  .vision-section {
+    padding: 100px 0 106px;
+    background: var(--surface-white);
+  }
+
+  .text-stack {
+    width: min(1400px, calc(100% - 220px));
+    max-width: none;
+    display: grid;
+    gap: 142px;
+  }
+
+  .text-stack h2 {
+    margin: 0 0 60px;
+    color: var(--about-green);
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    font-size: 3.65rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.08;
+  }
+
+  .text-stack p {
+    max-width: 1360px;
+    margin: 0;
+    color: var(--text-dark);
+    font-size: 2.15rem;
+    font-weight: 400;
+    line-height: 1.34;
+  }
+
+  .vision-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    margin-top: -22px;
+    color: var(--about-green);
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1;
+    text-decoration: none;
+  }
+
+  .vision-more span {
+    width: 25px;
+    height: 25px;
+    display: inline-grid;
+    place-items: center;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    font-size: 1.4rem;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .values-section {
+    padding: 86px 0 118px;
+    background: var(--about-green);
+    color: var(--surface-white);
+  }
+
+  .values-title-wrap {
+    width: min(1576px, calc(100% - 160px));
+    margin-bottom: 88px;
+    text-align: center;
+  }
+
+  .doctor-profiles {
+    width: min(1500px, calc(100% - 160px));
+    display: grid;
+    gap: 120px;
+  }
+
+  .values-section h2 {
+    color: var(--surface-white);
+    font-size: 3.9rem;
+    text-align: center;
+  }
+
+  .doctor-profile {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(420px, 1.1fr);
+    align-items: center;
+    gap: clamp(64px, 7vw, 120px);
+  }
+
+  .doctor-profile-stefano {
+    grid-template-columns: minmax(420px, 1.1fr) minmax(0, 0.9fr);
+  }
+
+  .doctor-profile-copy {
+    min-width: 0;
+    border-left: 3px solid var(--brand-blue);
+    padding-left: clamp(32px, 4vw, 52px);
+  }
+
+  .doctor-profile-heading {
+    margin: 0 0 28px;
+  }
+
+  .doctor-profile-heading strong,
+  .doctor-profile-heading small {
+    display: block;
+  }
+
+  .doctor-profile-heading strong {
+    color: var(--brand-blue);
+    font-size: clamp(2rem, 2.5vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1.08;
+  }
+
+  .doctor-profile-heading small {
+    margin-top: 12px;
+    color: var(--surface-white);
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .doctor-profile-biography {
+    display: grid;
+    gap: 16px;
+  }
+
+  .doctor-profile-biography p {
+    margin: 0;
+    color: var(--surface-white);
+    font-size: 1.18rem;
+    font-weight: 400;
+    line-height: 1.55;
+  }
+
+  .doctor-profile-biography a {
+    color: var(--brand-blue);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .doctor-profile-image {
+    width: min(100%, 560px);
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    margin: 0;
+    background: var(--about-green-dark);
+  }
+
+  .doctor-profile-chiara .doctor-profile-image {
+    justify-self: end;
+  }
+
+  .doctor-profile-stefano .doctor-profile-image {
+    justify-self: start;
+  }
+
+  .doctor-profile-image picture {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .doctor-profile-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .network-section {
+    padding: 118px 0 0;
+    background: var(--background);
+    color: var(--about-green);
+  }
+
+  .network-copy {
+    width: min(1500px, calc(100% - 220px));
+    max-width: none;
+    text-align: center;
+  }
+
+  .network-section h2 {
+    display: grid;
+    gap: 4px;
+    justify-items: center;
+    font-size: 6.1rem;
+    font-weight: 400;
+    line-height: 0.98;
+  }
+
+  .network-section h2 span {
+    display: block;
+  }
+
+  .network-paragraphs {
+    max-width: 1390px;
+    margin: 78px auto 0;
+  }
+
+  .network-paragraphs p {
+    margin: 0 auto;
+    color: var(--about-green);
+    font-size: 2.05rem;
+    font-weight: 400;
+    line-height: 1.48;
+  }
+
+  .network-paragraphs p + p {
+    max-width: 1310px;
+    margin-top: 62px;
+  }
+
+  .network-gallery-mobile-lead {
+    display: none;
+  }
+
+  .network-gallery {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 34px;
+    margin-top: 112px;
+  }
+
+  .network-gallery figure {
+    aspect-ratio: 0.92;
+    background: var(--border);
+  }
+
+  .network-gallery figure:nth-child(1) img {
+    object-position: 48% center;
+  }
+
+  .network-gallery figure:nth-child(2) img {
+    object-position: 50% center;
+  }
+
+  .network-gallery figure:nth-child(3) img {
+    object-position: 46% center;
+  }
+
+  .network-foot {
+    width: min(1720px, calc(100% - 220px));
+    display: grid;
+    grid-template-columns: minmax(0, 0.98fr) minmax(420px, 0.72fr);
+    gap: 118px;
+    align-items: start;
+    padding: 100px 0 118px;
+  }
+
+  .network-foot h3 {
+    max-width: 880px;
+    margin: 0;
+    color: var(--about-green);
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    font-size: 3.65rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.12;
+  }
+
+  .network-foot p {
+    margin: 0;
+    color: var(--muted-text);
+    font-size: 1.42rem;
+    line-height: 1.45;
+  }
+
+  .network-foot a,
+  .office-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border: 1px solid rgba(var(--brand-primary-dark-rgb), 0.34);
+    border-radius: 8px;
+    padding: 0 18px;
+    color: var(--about-green);
+    font-size: 0.88rem;
+    font-weight: 900;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+
+  .network-foot a:hover,
+  .office-actions a:hover {
+    border-color: var(--blue-dark);
+    background: rgba(var(--brand-primary-dark-rgb), 0.06);
+    color: var(--about-green);
+  }
+
+  .network-foot a {
+    justify-content: space-between;
+    width: min(100%, 304px);
+    min-height: 68px;
+    margin-top: 38px;
+    border-color: rgba(var(--brand-primary-dark-rgb), 0.52);
+    border-radius: 12px;
+    padding: 0 24px;
+    font-size: 1.03rem;
+    font-weight: 700;
+  }
+
+  .network-foot a span {
+    font-size: 1.45rem;
+    line-height: 1;
+  }
+
+  .offices-section {
+    padding: 104px 0 96px;
+    background: var(--surface-white);
+    color: var(--about-green);
+  }
+
+  .offices-head {
+    max-width: 980px;
+    text-align: center;
+  }
+
+  .offices-section h2 {
+    font-size: 4.2rem;
+  }
+
+  .offices-head p {
+    max-width: 900px;
+    margin: 26px auto 0;
+    color: var(--text-dark);
+    font-size: 1.26rem;
+    line-height: 1.48;
+  }
+
+  .office-list {
+    width: min(1640px, calc(100% - 220px));
+    display: grid;
+    gap: 106px;
+    margin: 92px auto 0;
+  }
+
+  .office-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 650px) minmax(0, 840px);
+    align-items: center;
+    gap: 150px;
+  }
+
+  .office-feature:not(.office-feature-reverse) {
+    transform: translateX(60px);
+  }
+
+  .office-feature-reverse {
+    grid-template-columns: minmax(0, 840px) minmax(0, 650px);
+  }
+
+  .office-feature-reverse .office-copy {
+    order: 2;
+  }
+
+  .office-copy {
+    min-width: 0;
+    max-width: 650px;
+  }
+
+  .office-city {
+    margin: 0 0 4px;
+    color: var(--about-green);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-transform: none;
+  }
+
+  .office-copy h3 {
+    max-width: 12ch;
+    margin: 0 0 28px;
+    color: var(--about-green);
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    font-size: 4.35rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 0.98;
+    text-transform: uppercase;
+  }
+
+  .office-copy p:not(.office-city) {
+    margin: 0 0 26px;
+    color: var(--text-dark);
+    font-size: 1.32rem;
+    line-height: 1.45;
+  }
+
+  .office-actions {
+    display: flex;
+    margin-top: 52px;
+  }
+
+  .office-actions a {
+    justify-content: space-between;
+    width: min(100%, 304px);
+    min-height: 68px;
+    border-color: rgba(var(--brand-primary-dark-rgb), 0.52);
+    border-radius: 12px;
+    padding: 0 24px;
+    font-size: 1.03rem;
+    font-weight: 700;
+  }
+
+  .office-actions a span {
+    font-size: 1.45rem;
+    line-height: 1;
+  }
+
+  .office-image {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 0;
+    background: var(--soft-blue-bg);
+  }
+
+  .office-image img {
+    object-position: var(--office-position, center);
+  }
+
+  .discover-section {
+    padding: 18px 0 76px;
+    background: var(--surface-white);
+    color: var(--about-green);
+  }
+
+  .discover-head {
+    max-width: 900px;
+    text-align: center;
+  }
+
+  .discover-section h2 {
+    font-size: 2.35rem;
+  }
+
+  .discover-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 34px;
+  }
+
+  .discover-card {
+    position: relative;
+    min-height: 430px;
+    display: block;
+    overflow: hidden;
+    border-radius: 8px;
+    color: var(--surface-white);
+    text-decoration: none;
+    isolation: isolate;
+  }
+
+  .discover-card img,
+  .discover-shade {
+    position: absolute;
+    inset: 0;
+  }
+
+  .discover-card img {
+    z-index: -2;
+    object-position: center;
+    transform: scale(1.01);
+    transition: transform 220ms ease;
+  }
+
+  .discover-shade {
+    z-index: -1;
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.02) 26%, rgba(0, 0, 0, 0.62) 100%),
+      linear-gradient(90deg, rgba(var(--brand-primary-dark-rgb), 0.28), rgba(var(--brand-blue-rgb), 0.18));
+  }
+
+  .discover-copy {
+    min-height: 430px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 28px;
+  }
+
+  .discover-copy strong {
+    display: block;
+    max-width: 12ch;
+    color: var(--surface-white);
+    font-size: 2.1rem;
+    font-weight: 500;
+    line-height: 1.03;
+  }
+
+  .discover-copy small {
+    display: block;
+    max-width: 38ch;
+    margin-top: 14px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
+  .discover-card:hover img {
+    transform: scale(1.055);
+  }
+
+  @media (max-width: 1020px) {
+    .about-hero {
+      padding-top: 86px;
+    }
+
+    .about-kicker {
+      margin-bottom: 30px;
+      font-size: 0.86rem;
+    }
+
+    .about-hero-copy {
+      width: min(100% - 64px, 900px);
+    }
+
+    .about-hero h1 {
+      max-width: 13ch;
+      font-size: 3.75rem;
+    }
+
+    .about-lead {
+      max-width: 860px;
+      margin-top: 38px;
+      font-size: 1.32rem;
+      line-height: 1.48;
+    }
+
+    .about-lead p + p {
+      margin-top: 26px;
+    }
+
+    .hero-image-strip,
+    .network-gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero-image-strip {
+      align-items: stretch;
+      gap: 18px;
+      margin-top: 72px;
+    }
+
+    .hero-image-strip figure,
+    .hero-image-strip figure:nth-child(2),
+    .hero-image-strip figure:nth-child(4) {
+      height: auto;
+      aspect-ratio: 3 / 4;
+    }
+
+    .text-stack {
+      width: min(100% - 64px, 900px);
+      gap: 76px;
+    }
+
+    .text-stack h2 {
+      margin-bottom: 36px;
+      font-size: 2.8rem;
+    }
+
+    .text-stack p {
+      font-size: 1.34rem;
+      line-height: 1.45;
+    }
+
+    .vision-more {
+      margin-top: -12px;
+    }
+
+    .network-section {
+      padding-top: 86px;
+    }
+
+    .network-copy,
+    .network-foot {
+      width: min(100% - 64px, 900px);
+    }
+
+    .network-section h2 {
+      font-size: 4.25rem;
+    }
+
+    .network-paragraphs {
+      margin-top: 48px;
+    }
+
+    .network-paragraphs p {
+      font-size: 1.28rem;
+      line-height: 1.55;
+    }
+
+    .network-paragraphs p + p {
+      margin-top: 32px;
+    }
+
+    .network-gallery {
+      gap: 24px;
+      margin-top: 72px;
+    }
+
+    .network-foot {
+      gap: 34px;
+      padding: 74px 0 88px;
+    }
+
+    .network-foot h3 {
+      max-width: 780px;
+      font-size: 2.85rem;
+    }
+
+    .network-foot p {
+      font-size: 1.15rem;
+    }
+
+    .office-feature,
+    .office-feature-reverse {
+      grid-template-columns: 1fr;
+    }
+
+    .office-feature-reverse .office-copy {
+      order: initial;
+    }
+
+    .office-list {
+      width: min(100% - 64px, 900px);
+      gap: 72px;
+    }
+
+    .office-feature {
+      gap: 32px;
+      transform: none;
+    }
+
+    .office-feature:not(.office-feature-reverse) {
+      transform: none;
+    }
+
+    .office-copy h3 {
+      max-width: 14ch;
+      font-size: 3.25rem;
+    }
+
+    .office-copy p:not(.office-city) {
+      font-size: 1.12rem;
+    }
+
+    .office-actions {
+      margin-top: 34px;
+    }
+
+    .network-foot {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .doctor-profiles {
+      width: min(100% - 64px, 900px);
+      gap: 80px;
+    }
+
+    .doctor-profile,
+    .doctor-profile-stefano {
+      grid-template-columns: minmax(0, 1fr) minmax(360px, 1fr);
+      gap: 48px;
+    }
+
+    .values-title-wrap {
+      margin-bottom: 50px;
+    }
+
+    .values-section h2 {
+      font-size: 2.9rem;
+    }
+
+    .doctor-profile-heading strong {
+      font-size: 2rem;
+    }
+
+    .doctor-profile-biography p {
+      font-size: 1.03rem;
+    }
+
+    .office-image {
+      min-height: 0;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .about-page {
+      font-size: 17px;
+      letter-spacing: -0.16px;
+      line-height: 25px;
+      word-spacing: 0;
+    }
+
+    .about-wrap {
+      width: min(100% - 30px, 1120px);
+    }
+
+    .about-hero {
+      --hero-strip-cut: 120px;
+      padding-top: calc(58px + var(--nav-height));
+    }
+
+    .about-kicker {
+      margin-bottom: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: normal;
+      line-height: 18px;
+    }
+
+    .about-hero h1 {
+      max-width: none;
+      font-size: clamp(30px, 8.9vw, 40px);
+      font-weight: 600;
+      letter-spacing: -0.16px;
+      line-height: 1.1;
+    }
+
+    .about-lead {
+      margin-top: 20px;
+      font-size: 17px;
+      letter-spacing: -0.16px;
+      line-height: 25px;
+    }
+
+    .about-lead p + p {
+      margin-top: 20px;
+    }
+
+    .hero-image-strip {
+      display: none;
+    }
+
+    .hero-video-frame {
+      width: 100%;
+      height: 240px;
+      display: block;
+      overflow: hidden;
+      margin-top: 32px;
+      background: var(--border);
+    }
+
+    .hero-video-frame video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .vision-section,
+    .values-section,
+    .network-section,
+    .offices-section {
+      padding-top: 58px;
+      padding-bottom: 58px;
+    }
+
+    .text-stack {
+      width: min(100% - 30px, 1120px);
+      gap: 40px;
+    }
+
+    .text-stack h2 {
+      margin-bottom: 20px;
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: -0.16px;
+      line-height: 41px;
+    }
+
+    .text-stack p {
+      font-size: 17px;
+      letter-spacing: -0.16px;
+      line-height: 25px;
+    }
+
+    .vision-more {
+      display: none;
+    }
+
+    .values-section h2,
+    .network-section h2,
+    .offices-section h2 {
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: -0.16px;
+      line-height: 41px;
+    }
+
+    .network-copy,
+    .network-foot {
+      width: min(100% - 30px, 1120px);
+    }
+
+    .network-section h2 {
+      gap: 2px;
+    }
+
+    .network-paragraphs {
+      margin-top: 20px;
+    }
+
+    .network-paragraphs p {
+      font-size: 17px;
+      letter-spacing: -0.16px;
+      line-height: 25px;
+    }
+
+    .network-paragraphs p + p {
+      margin-top: 20px;
+    }
+
+    .network-gallery-mobile-lead {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      display: block;
+      overflow: hidden;
+      margin: 24px 0 0;
+      background: var(--border);
+    }
+
+    .network-gallery-mobile-lead img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: 48% center;
+    }
+
+    .network-gallery-mobile-lead + p {
+      margin-top: 20px;
+    }
+
+    .values-title-wrap {
+      margin-bottom: 32px;
+    }
+
+    .doctor-profiles {
+      width: min(100% - 30px, 1120px);
+      gap: 40px;
+    }
+
+    .doctor-profile,
+    .doctor-profile-stefano {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .doctor-profile-chiara .doctor-profile-image {
+      order: 1;
+    }
+
+    .doctor-profile-chiara .doctor-profile-copy {
+      order: 2;
+    }
+
+    .doctor-profile-copy {
+      border-left: 2px solid var(--brand-blue);
+      padding-left: 22px;
+    }
+
+    .doctor-profile-heading {
+      margin: 0 0 16px;
+    }
+
+    .doctor-profile-heading strong {
+      font-size: 19px;
+      letter-spacing: -0.16px;
+      line-height: 23px;
+    }
+
+    .doctor-profile-heading small {
+      margin-top: 8px;
+      font-size: 14px;
+      letter-spacing: -0.16px;
+      line-height: 18px;
+    }
+
+    .doctor-profile-biography {
+      gap: 14px;
+    }
+
+    .doctor-profile-biography p {
+      font-size: 17px;
+      letter-spacing: -0.16px;
+      line-height: 25px;
+    }
+
+    .discover-section h2 {
+      font-size: 1.9rem;
+    }
+
+    .network-gallery,
+    .discover-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .network-gallery {
+      gap: 14px;
+      margin-top: 40px;
+    }
+
+    .network-gallery figure {
+      aspect-ratio: 1.2;
+    }
+
+    .network-gallery figure:first-child {
+      display: none;
+    }
+
+    .network-gallery figure:nth-child(3) {
+      order: -1;
+    }
+
+    .network-foot {
+      gap: 24px;
+      padding: 40px 0 0;
+    }
+
+    .network-foot h3 {
+      max-width: 100%;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.16px;
+      line-height: 30px;
+    }
+
+    .network-foot p {
+      font-size: 17px;
+      letter-spacing: -0.16px;
+      line-height: 25px;
+    }
+
+    .network-foot a {
+      width: 100%;
+      min-height: 56px;
+      margin-top: 24px;
+    }
+
+    .network-foot a span,
+    .office-actions a span {
+      width: 24px;
+      height: 24px;
+      display: inline-grid;
+      flex: 0 0 24px;
+      place-items: center;
+      color: inherit;
+      font-size: 0;
+      line-height: 1;
+    }
+
+    .network-foot a span::before,
+    .office-actions a span::before {
+      content: "→";
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      font-size: 23.2px;
+      font-weight: 400;
+      line-height: 23.2px;
+    }
+
+    .office-list {
+      width: min(100% - 30px, 900px);
+      gap: 56px;
+      margin-top: 40px;
+    }
+
+    .offices-section {
+      background: var(--brand-primary-dark);
+      color: var(--surface-white);
+    }
+
+    .offices-head,
+    .offices-section h2,
+    .offices-head p {
+      text-align: center;
+    }
+
+    .offices-section h2,
+    .office-copy h3 {
+      color: var(--surface-white);
+    }
+
+    .offices-head p,
+    .office-copy p:not(.office-city) {
+      color: rgba(var(--surface-white-rgb), 0.86);
+    }
+
+    .office-city {
+      color: var(--brand-blue);
+    }
+
+    .office-feature {
+      gap: 24px;
+    }
+
+    .offices-head p {
+      margin-top: 20px;
+      font-size: 17px;
+      letter-spacing: -0.16px;
+      line-height: 25px;
+    }
+
+    .office-city {
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: normal;
+      line-height: 18px;
+    }
+
+    .office-copy h3 {
+      max-width: none;
+      margin-bottom: 16px;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.16px;
+      line-height: 30px;
+    }
+
+    .office-copy h3 span {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .office-copy p:not(.office-city) {
+      margin-bottom: 16px;
+      font-size: 17px;
+      letter-spacing: -0.16px;
+      line-height: 25px;
+    }
+
+    .office-actions {
+      margin-top: 24px;
+    }
+
+    .network-foot a,
+    .office-actions a {
+      width: 100%;
+      min-height: 56px;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: normal;
+      line-height: 16px;
+      text-transform: uppercase;
+    }
+
+    .office-actions a {
+      border-color: rgba(var(--surface-white-rgb), 0.7);
+      background: transparent;
+      color: var(--surface-white);
+    }
+
+    .office-actions a:hover,
+    .office-actions a:focus-visible {
+      border-color: var(--surface-white);
+      background: rgba(var(--surface-white-rgb), 0.1);
+      color: var(--surface-white);
+    }
+
+    .discover-card,
+    .discover-copy {
+      min-height: 360px;
+    }
+
+    .about-page :global(.clinical-carousel-head h2) {
+      text-align: center;
+    }
+
+  }
+
+  @media (max-width: 620px) {
+    .about-hero {
+      padding-top: calc(58px + var(--nav-height) + 30px);
+    }
+  }
+
+  /* Équipe: griglia compatta al posto dei due profili con curriculum del layout di riferimento. */
+  .team-grid {
+    width: min(1500px, calc(100% - 160px));
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(28px, 3vw, 56px);
+    align-items: start;
+  }
+
+  .team-card {
+    min-width: 0;
+  }
+
+  .team-card-photo {
+    margin: 0 0 28px;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: rgb(255 255 255 / 0.08);
+  }
+
+  .team-card-photo img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  .team-card-photo span {
+    color: var(--brand-blue);
+    font-size: clamp(2.4rem, 3.4vw, 3.6rem);
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .team-card .doctor-profile-heading {
+    margin: 0;
+    border-left: 3px solid var(--brand-blue);
+    padding-left: clamp(14px, 1.4vw, 22px);
+  }
+
+  .team-card .doctor-profile-heading strong {
+    font-size: clamp(1.25rem, 1.55vw, 1.7rem);
+  }
+
+  .team-card-note,
+  .team-director {
+    color: rgb(255 255 255 / 0.82);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .team-card-note {
+    margin: 14px 0 0;
+    padding-left: calc(clamp(14px, 1.4vw, 22px) + 3px);
+  }
+
+  .team-director {
+    width: min(1500px, calc(100% - 160px));
+    margin-top: 72px;
+    text-align: center;
+  }
+
+  @media (max-width: 1180px) {
+    .team-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 56px 32px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .team-grid,
+    .team-director {
+      width: min(1120px, calc(100% - 42px));
+    }
+
+    .team-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 42px 18px;
+    }
+
+    .team-card-photo {
+      margin-bottom: 18px;
+    }
+
+    .team-director {
+      margin-top: 48px;
+    }
+  }
+</style>

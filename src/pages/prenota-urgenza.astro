@@ -1,0 +1,1223 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import BookingFields from '../components/BookingFields.astro';
+import { bookingAgeRangeOptions } from '../data/bookingForms';
+import { site } from '../data/site';
+import '../styles/booking-questionnaire.css';
+
+const title = `Prenota urgenza - ${site.name}`;
+const description =
+  'Modulo dedicato alle urgenze dentali di Progetto Dentale Voltese.';
+
+const emergencyTypes = [
+  'Dolore forte o pulsante',
+  'Gonfiore, ascesso o infezione',
+  'Trauma o dente rotto',
+  'Perdita di otturazione, corona o protesi',
+  'Problema con apparecchio o allineatore',
+  'Urgenza per un bambino',
+  'Altro',
+];
+
+const symptomOptions = [
+  'Dolore da meno di 24 ore',
+  'Dolore da piu giorni',
+  'Gonfiore visibile',
+  'Febbre o malessere',
+  'Difficolta a masticare',
+  'Sanguinamento o trauma recente',
+  'Altro',
+];
+
+const offices = site.offices.map((office) => office.city);
+const availabilityOptions = [
+  'Oggi appena possibile',
+  'Entro 24 ore',
+  'Domani',
+  'Prima disponibilita in settimana',
+];
+
+const emergencyConfigJson = JSON.stringify({
+  emergencyTypes,
+  symptomOptions,
+  offices,
+  availabilityOptions,
+}).replace(/</g, '\\u003c');
+---
+
+<BaseLayout title={title} description={description} ogImage={site.heroImage} canonicalPath="/prenota-urgenza/">
+  <section class="urgent-request-page booking-questionnaire" aria-labelledby="urgent-questionnaire-title">
+    <div class="urgent-request-shell">
+      <form class="urgent-request-form" data-urgent-form data-booking-kind="urgent" action="/api/booking" method="post" autocomplete="on" novalidate>
+        <BookingFields />
+        <script id="urgent-config" type="application/json" set:html={emergencyConfigJson}></script>
+        <input type="hidden" name="emergencyType" data-field="emergencyType" />
+        <input type="hidden" name="symptom" data-field="symptom" />
+        <input type="hidden" name="painLevel" data-field="painLevel" />
+        <input type="hidden" name="ageRange" data-field="ageRange" />
+        <input type="hidden" name="office" data-field="office" />
+        <input type="hidden" name="availability" data-field="availability" />
+
+        <div class="urgent-progress" aria-hidden="true">
+          <span data-progress-bar></span>
+        </div>
+
+        <header class="urgent-request-head booking-questionnaire-heading">
+          <p class="booking-questionnaire-eyebrow" data-booking-eyebrow>Scegli il tipo di urgenza</p>
+          <h1 id="urgent-questionnaire-title">Anamnesi</h1>
+        </header>
+
+        <p class="urgent-step-count" data-step-count>Step 1 di 5</p>
+
+        <fieldset class="urgent-step is-active" data-step="0" data-step-key="emergencyType" data-step-label="Scegli il tipo di urgenza">
+          <legend>
+            <span class="urgent-kicker">Tipo di urgenza</span>
+            <strong id="urgent-step-title">Che cosa sta succedendo?</strong>
+          </legend>
+
+          <div class="urgent-options">
+            {emergencyTypes.map((option) => (
+              <button class="urgent-choice" type="button" data-choice="emergencyType" data-value={option}>
+                {option}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="urgent-step" data-step="1" data-step-key="symptom" data-step-label="Descrivi i sintomi" hidden>
+          <legend>
+            <span class="urgent-kicker">Sintomi</span>
+            <strong>Quanto e urgente il problema?</strong>
+          </legend>
+
+          <div class="urgent-options">
+            {symptomOptions.map((option) => (
+              <button class="urgent-choice" type="button" data-choice="symptom" data-value={option}>
+                {option}
+              </button>
+            ))}
+          </div>
+
+          <label class="pain-scale">
+            <span>Intensita del dolore</span>
+            <strong data-pain-label>5 / 10</strong>
+            <input type="range" name="painRange" min="0" max="10" value="5" step="1" data-pain-range />
+          </label>
+        </fieldset>
+
+        <fieldset class="urgent-step" data-step="2" data-step-key="otherDetails" data-step-label="Raccontaci che cosa è successo" data-conditional-other hidden>
+          <legend>
+            <span class="urgent-kicker">Raccontaci di più</span>
+            <strong>Descrivi brevemente che cosa hai</strong>
+          </legend>
+
+          <div class="urgent-field-grid urgent-other-field-grid">
+            <label class="urgent-field-wide">
+              <span>Che cosa stai riscontrando?</span>
+              <textarea
+                name="otherDetails"
+                rows="6"
+                minlength="10" maxlength="3000"
+                placeholder="Raccontaci i sintomi o che cosa è successo"
+                data-other-details
+              ></textarea>
+            </label>
+          </div>
+
+          <div class="urgent-other-actions">
+            <button class="urgent-btn urgent-btn-primary booking-conditional-next" type="button" data-urgent-other-next>
+              Conferma dettagli <span class="ui-glyph module-cta-glyph" aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </fieldset>
+
+        <fieldset class="urgent-step" data-step="3" data-step-key="ageRange" data-step-label="Fascia d’età" hidden>
+          <legend>
+            <span class="urgent-kicker">Fascia d’età</span>
+            <strong>Qual è la fascia d’età della persona da visitare?</strong>
+          </legend>
+
+          <div class="urgent-options">
+            {bookingAgeRangeOptions.map((option) => (
+              <button class="urgent-choice" type="button" data-choice="ageRange" data-value={option}>
+                {option}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="urgent-step" data-step="4" data-step-key="logistics" data-step-label="Studio e disponibilità" hidden>
+          <legend>
+            <span class="urgent-kicker">Studio e disponibilita</span>
+            <strong>Dove e quando puoi venire?</strong>
+          </legend>
+
+          <div class="urgent-split">
+            <div>
+              <h2>Studio</h2>
+              <div class="urgent-options urgent-options-compact">
+                {offices.map((office) => (
+                  <button class="urgent-choice" type="button" data-choice="office" data-value={office}>
+                    {office}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h2>Disponibilita</h2>
+              <div class="urgent-options urgent-options-compact">
+                {availabilityOptions.map((option) => (
+                  <button class="urgent-choice" type="button" data-choice="availability" data-value={option}>
+                    {option}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="urgent-step" data-step="5" data-step-key="contact" data-step-label="I tuoi dati" hidden>
+          <legend>
+            <span class="urgent-kicker">Contatti</span>
+            <strong>Lasciaci i dati per ricontattarti</strong>
+          </legend>
+
+          <div class="urgent-field-grid">
+            <label>
+              <span>Nome e cognome</span>
+              <input type="text" name="fullName" autocomplete="name" minlength="2" maxlength="120" required />
+            </label>
+            <label>
+              <span>Telefono</span>
+              <input type="tel" name="phone" autocomplete="tel" inputmode="tel" minlength="6" maxlength="30" required />
+            </label>
+            <label class="urgent-field-wide">
+              <span>Email</span>
+              <input type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254" required />
+            </label>
+            <label class="urgent-field-wide">
+              <span>Descrivi brevemente cosa e successo <em>facoltativo</em></span>
+              <textarea name="details" rows="4" maxlength="3000"></textarea>
+            </label>
+          </div>
+
+          <label class="booking-privacy-consent">
+            <input type="checkbox" name="privacyConsent" required data-privacy-consent />
+            <span>
+              Ho letto l’<a href="/privacy-policy/" target="_blank" rel="noopener noreferrer">informativa privacy</a>
+              e acconsento al trattamento dei dati per essere ricontattato in merito alla richiesta di urgenza.
+            </span>
+          </label>
+        </fieldset>
+
+        <p class="urgent-error" data-urgent-error role="alert" aria-live="polite"></p>
+
+        <div class="urgent-actions">
+          <a class="multistep-backbar" href="/" data-urgent-back hidden>
+            <span class="ui-glyph module-back-glyph" aria-hidden="true">‹</span>
+            <strong>Indietro</strong>
+          </a>
+          <button class="urgent-btn urgent-btn-primary booking-desktop-next" type="button" data-urgent-next>
+            Continua <span class="ui-glyph module-cta-glyph" aria-hidden="true">↗</span>
+          </button>
+          <button class="urgent-btn urgent-btn-primary" type="submit" data-submit-urgent hidden>Invia urgenza <span class="ui-glyph module-cta-glyph" aria-hidden="true">↗</span></button>
+        </div>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  body {
+    background: var(--surface-white);
+  }
+
+  .site-header {
+    display: none !important;
+  }
+
+  .multistep-backbar {
+    min-height: clamp(88px, 8vw, 112px);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 clamp(24px, 4vw, 52px);
+    background: var(--brand-primary-dark);
+    color: var(--surface-white);
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: clamp(1.55rem, 3vw, 2.35rem);
+    font-weight: 500;
+    letter-spacing: -0.2px;
+    line-height: 1;
+    text-decoration: none;
+    word-spacing: 0;
+  }
+
+  .multistep-backbar .module-back-glyph {
+    width: 1em;
+    height: 1em;
+    display: inline-grid;
+    flex: 0 0 1em;
+    place-items: center;
+    font-size: 1.45em;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .multistep-backbar strong {
+    font: inherit;
+  }
+
+  .multistep-backbar:hover,
+  .multistep-backbar:focus-visible {
+    background: var(--brand-cta-hover);
+    color: var(--surface-white);
+  }
+
+  .urgent-request-page {
+    min-height: calc(100vh - var(--nav-height));
+    padding: clamp(30px, 5vw, 64px) 0 80px;
+    background: var(--surface-white);
+    color: var(--text-dark);
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    letter-spacing: -0.2px;
+    word-spacing: 0;
+  }
+
+  .urgent-request-shell {
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  .urgent-request-form {
+    min-height: calc(100vh - var(--nav-height) - 144px);
+  }
+
+  .urgent-progress {
+    height: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--border);
+  }
+
+  .urgent-progress span {
+    display: block;
+    width: 25%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--brand-primary-dark);
+    transition: width 220ms ease;
+  }
+
+  .urgent-step-count {
+    margin: 20px 0 30px;
+    color: var(--muted-text);
+    font-weight: 500;
+  }
+
+  .urgent-step {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .urgent-step[hidden] {
+    display: none;
+  }
+
+  .urgent-step legend {
+    width: 100%;
+    margin: 0 0 28px;
+    padding: 0;
+  }
+
+  .urgent-kicker {
+    display: block;
+    margin: 0 0 10px;
+    color: var(--brand-primary-dark);
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.76rem;
+    font-weight: 500;
+    letter-spacing: normal;
+    line-height: 1.35;
+    text-transform: uppercase;
+  }
+
+  .urgent-step legend strong {
+    display: block;
+    max-width: 860px;
+    color: var(--brand-primary-dark);
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    font-size: clamp(2rem, 4.4vw, 3.6rem);
+    font-weight: 500;
+    letter-spacing: -0.2px;
+    line-height: 1.05;
+  }
+
+  .urgent-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .urgent-options-compact {
+    grid-template-columns: 1fr;
+  }
+
+  .urgent-choice {
+    min-height: 72px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    background: var(--surface-white);
+    color: var(--text-dark);
+    font: inherit;
+    font-weight: 500;
+    letter-spacing: -0.2px;
+    line-height: 1.25;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 160ms ease, background 160ms ease, color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+  }
+
+  .urgent-choice:hover {
+    border-color: rgba(var(--brand-cta-rgb), 0.4);
+    transform: translateY(-1px);
+    box-shadow: 0 14px 30px rgba(var(--brand-cta-rgb), 0.08);
+  }
+
+  .urgent-choice.is-selected {
+    border-color: var(--brand-primary-dark);
+    background: var(--brand-primary-dark);
+    color: var(--surface-white);
+    box-shadow: 0 18px 34px rgba(var(--brand-cta-rgb), 0.2);
+  }
+
+  .pain-scale {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px 18px;
+    align-items: center;
+    margin-top: 28px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    background: var(--surface-white);
+    color: var(--brand-primary-dark);
+    font-weight: 500;
+  }
+
+  .pain-scale input {
+    grid-column: 1 / -1;
+    width: 100%;
+    accent-color: var(--brand-primary-dark);
+  }
+
+  .urgent-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .urgent-split > div {
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    background: var(--surface-white);
+  }
+
+  .urgent-split h2 {
+    margin: 0 0 16px;
+    color: var(--brand-primary-dark);
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: -0.2px;
+  }
+
+  .urgent-field-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .urgent-field-grid label {
+    display: grid;
+    gap: 8px;
+    color: var(--text-dark);
+    font-weight: 500;
+  }
+
+  .urgent-field-grid em {
+    color: var(--muted-text);
+    font-style: normal;
+    font-weight: 400;
+  }
+
+  .urgent-field-wide {
+    grid-column: 1 / -1;
+  }
+
+  .urgent-field-grid input,
+  .urgent-field-grid textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px 16px;
+    background: var(--surface-white);
+    color: var(--text-dark);
+    font: inherit;
+    font-weight: 400;
+    letter-spacing: -0.2px;
+    outline: none;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+  }
+
+  .urgent-field-grid textarea {
+    resize: vertical;
+  }
+
+  .urgent-other-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 22px;
+  }
+
+  .urgent-field-grid input:focus,
+  .urgent-field-grid textarea:focus {
+    border-color: var(--brand-primary-dark);
+    background: var(--surface-white);
+    box-shadow: 0 0 0 4px rgba(var(--brand-cta-rgb), 0.1);
+  }
+
+  .urgent-field-grid .is-invalid {
+    border-color: var(--error);
+    box-shadow: 0 0 0 4px rgba(var(--error-rgb), 0.1);
+  }
+
+  .urgent-privacy {
+    margin: 18px 0 0;
+    color: var(--muted-text);
+    font-size: 0.95rem;
+    font-weight: 400;
+  }
+
+  .urgent-error {
+    min-height: 26px;
+    margin: 24px 0 0;
+    color: var(--error);
+    font-weight: 500;
+  }
+
+  .urgent-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 0;
+  }
+
+  .urgent-actions:has(.urgent-btn:not([hidden])) {
+    margin-top: 26px;
+  }
+
+  .urgent-btn {
+    min-height: 54px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    padding: 14px 24px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.2px;
+    line-height: 16px;
+    cursor: pointer;
+    transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+  }
+
+  .urgent-btn .module-cta-glyph {
+    width: 24px;
+    height: 24px;
+    display: inline-grid;
+    flex: 0 0 24px;
+    place-items: center;
+    font-size: 23.2px;
+    font-weight: 400;
+    line-height: 23.2px;
+  }
+
+  .urgent-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .urgent-btn-primary {
+    margin-left: auto;
+    background: var(--brand-primary-dark);
+    color: var(--surface-white);
+    box-shadow: 0 18px 34px rgba(var(--brand-cta-rgb), 0.2);
+  }
+
+  .urgent-btn-primary:hover {
+    background: var(--brand-blue);
+  }
+
+  .urgent-btn-outline {
+    border-color: var(--border);
+    background: var(--surface-white);
+    color: var(--brand-primary-dark);
+  }
+
+  .urgent-btn-outline:hover {
+    border-color: rgba(var(--brand-cta-rgb), 0.38);
+    background: var(--soft-blue-bg);
+  }
+
+  @media (max-width: 860px) {
+    .urgent-request-form {
+      min-height: 0;
+    }
+
+    .urgent-options,
+    .urgent-split,
+    .urgent-field-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .urgent-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .urgent-btn,
+    .urgent-btn-primary {
+      width: 100%;
+      margin-left: 0;
+    }
+
+    .urgent-btn {
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .multistep-backbar {
+      min-height: 86px;
+      gap: 12px;
+      padding: 0 22px;
+      font-size: 1.72rem;
+    }
+
+    .urgent-request-shell {
+      width: min(100% - 24px, 1180px);
+    }
+
+    .urgent-step legend strong {
+      font-size: 1.75rem;
+    }
+
+    .urgent-choice,
+    .urgent-split > div,
+    .pain-scale {
+      padding: 14px;
+    }
+  }
+
+  .urgent-request-page {
+    padding: clamp(50px, 7vw, 96px) 0 96px;
+    background: var(--background);
+  }
+
+  .urgent-request-shell {
+    width: min(890px, calc(100% - 32px));
+  }
+
+  .urgent-request-head {
+    margin: 0 0 18px;
+  }
+
+  .urgent-request-head h1 {
+    max-width: 900px;
+    margin: 0;
+    color: var(--text-dark);
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    font-size: clamp(2.25rem, 6vw, 4.5rem);
+    font-weight: 400;
+    letter-spacing: -0.2px;
+    line-height: 0.96;
+  }
+
+  .urgent-request-form {
+    position: relative;
+    min-height: auto;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .urgent-progress {
+    height: 8px;
+    margin-bottom: 20px;
+    background: rgba(var(--brand-blue-rgb), 0.18);
+  }
+
+  .urgent-progress span {
+    background: var(--brand-cta);
+  }
+
+  .urgent-step-count {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .urgent-kicker {
+    margin-bottom: 12px;
+    color: var(--brand-cta);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: normal;
+  }
+
+  .urgent-step legend {
+    margin-bottom: 22px;
+  }
+
+  .urgent-step legend strong {
+    max-width: none;
+    color: var(--text-dark);
+    font-size: clamp(1.65rem, 3vw, 2rem);
+    font-weight: 500;
+    letter-spacing: -0.2px;
+    line-height: 1.08;
+  }
+
+  .urgent-options,
+  .urgent-options-compact {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .urgent-choice {
+    position: relative;
+    min-height: 74px;
+    border-color: rgba(var(--brand-primary-dark-rgb), 0.14);
+    border-radius: 14px;
+    padding: 20px 76px 20px 20px;
+    background: var(--surface-white);
+    color: var(--text-dark);
+    font-weight: 500;
+    box-shadow: none;
+  }
+
+  .urgent-choice::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    width: 34px;
+    height: 34px;
+    border: 4px solid rgba(var(--brand-primary-dark-rgb), 0.24);
+    border-radius: 999px;
+    transform: translateY(-50%);
+    transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+  }
+
+  .urgent-choice:hover {
+    border-color: rgba(var(--brand-cta-rgb), 0.38);
+    background: var(--surface-white);
+    box-shadow: 0 14px 28px rgba(var(--brand-primary-dark-rgb), 0.08);
+  }
+
+  .urgent-choice.is-selected {
+    border-color: var(--brand-cta);
+    background: var(--brand-cta);
+    color: var(--surface-white);
+    box-shadow: 0 18px 34px rgba(var(--brand-cta-rgb), 0.22);
+  }
+
+  .urgent-choice.is-selected::after {
+    border-color: var(--surface-white);
+    background: var(--surface-white);
+    box-shadow: inset 0 0 0 8px var(--brand-cta);
+  }
+
+  .pain-scale,
+  .urgent-split > div {
+    border-color: rgba(var(--brand-primary-dark-rgb), 0.14);
+    border-radius: 14px;
+    background: var(--surface-white);
+  }
+
+  .urgent-btn {
+    border-radius: 14px;
+    font-weight: 500;
+  }
+
+  .urgent-btn[hidden] {
+    display: none !important;
+  }
+
+  .urgent-btn-primary {
+    background: var(--brand-cta);
+    box-shadow: 0 18px 34px rgba(var(--brand-cta-rgb), 0.22);
+  }
+
+  .urgent-btn-primary:hover {
+    background: var(--brand-cta-hover);
+  }
+
+  @media (max-width: 620px) {
+    .urgent-request-page {
+      padding: 34px 0 70px;
+    }
+
+    .urgent-request-shell {
+      width: min(100% - 32px, 890px);
+    }
+
+    .urgent-request-head h1 {
+      font-size: clamp(2rem, 11vw, 3.35rem);
+    }
+
+    .urgent-request-form {
+      padding: 0;
+      border-radius: 0;
+    }
+
+    .urgent-choice {
+      min-height: 68px;
+      padding: 18px 66px 18px 16px;
+    }
+
+    .urgent-choice::after {
+      right: 16px;
+      width: 34px;
+      height: 34px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .multistep-backbar,
+    .urgent-request-page {
+      --urgent-mobile-font-display: "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --urgent-mobile-font-text: "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-family: var(--urgent-mobile-font-text) !important;
+      font-synthesis: none;
+      letter-spacing: -0.0629px;
+      word-spacing: 0;
+    }
+
+    .multistep-backbar {
+      min-height: 86px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.374px;
+      line-height: 21px;
+    }
+
+    .urgent-request-page {
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 21.0012px;
+    }
+
+    .urgent-request-head h1,
+    .urgent-step legend strong,
+    .urgent-split h2 {
+      font-family: var(--urgent-mobile-font-display) !important;
+      font-weight: 600;
+      letter-spacing: normal;
+    }
+
+    .urgent-request-head h1 {
+      font-size: 40px;
+      line-height: 41px;
+    }
+
+    .urgent-step legend strong {
+      font-size: 20px;
+      line-height: 25px;
+    }
+
+    .urgent-kicker {
+      font-family: var(--urgent-mobile-font-text) !important;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.00308px;
+      line-height: 18.0008px;
+    }
+
+    .urgent-choice {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.374px;
+      line-height: 21px;
+    }
+
+    .pain-scale,
+    .urgent-split h2,
+    .urgent-field-grid label,
+    .urgent-error {
+      font-weight: 600;
+    }
+
+    .urgent-field-grid input,
+    .urgent-field-grid textarea {
+      font-size: 17px;
+      font-weight: 400;
+      letter-spacing: -0.0629px;
+      line-height: 21.0012px;
+    }
+
+    .urgent-privacy {
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: -0.224px;
+      line-height: 18.0008px;
+    }
+
+    .urgent-btn {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.374px;
+      line-height: 17px;
+    }
+  }
+</style>
+
+<script>
+  import { submitBooking } from '../utils/submitBooking';
+  const urgentForm = document.querySelector('[data-urgent-form]');
+
+  if (urgentForm instanceof HTMLFormElement) {
+    const steps = Array.from(urgentForm.querySelectorAll('[data-step]'));
+    const progressBar = urgentForm.querySelector('[data-progress-bar]');
+    const stepCount = urgentForm.querySelector('[data-step-count]');
+    const errorBox = urgentForm.querySelector('[data-urgent-error]');
+    const topBackButton = document.querySelector('[data-urgent-back]');
+    const bookingEyebrow = document.querySelector('[data-booking-eyebrow]');
+    const submitButton = urgentForm.querySelector('[data-submit-urgent]');
+    const nextButton = urgentForm.querySelector('[data-urgent-next]');
+    const conditionalOtherStep = urgentForm.querySelector('[data-conditional-other]');
+    const otherDetails = urgentForm.querySelector('[data-other-details]');
+    const painRange = urgentForm.querySelector('[data-pain-range]');
+    const painLabel = urgentForm.querySelector('[data-pain-label]');
+    const privacyConsent = urgentForm.querySelector('[data-privacy-consent]');
+    const fields = {
+      emergencyType: urgentForm.querySelector('[data-field="emergencyType"]'),
+      symptom: urgentForm.querySelector('[data-field="symptom"]'),
+      painLevel: urgentForm.querySelector('[data-field="painLevel"]'),
+      ageRange: urgentForm.querySelector('[data-field="ageRange"]'),
+      office: urgentForm.querySelector('[data-field="office"]'),
+      availability: urgentForm.querySelector('[data-field="availability"]'),
+    };
+
+    const state = {
+      step: 0,
+      emergencyType: '',
+      symptom: '',
+      painLevel: '5',
+      ageRange: '',
+      office: '',
+      availability: '',
+    };
+    const otherChoiceValue = 'Altro';
+    let autoAdvanceTimer = 0;
+    const usesMobilePillFlow = () => window.matchMedia('(max-width: 720px)').matches;
+
+    const needsOtherDetails = () =>
+      state.emergencyType === otherChoiceValue || state.symptom === otherChoiceValue;
+
+    const getActiveSteps = () =>
+      steps.filter((step) => step !== conditionalOtherStep || needsOtherDetails());
+
+    const setError = (message = '') => {
+      if (errorBox) {
+        errorBox.textContent = message;
+      }
+    };
+
+    const syncHiddenFields = () => {
+      if (fields.emergencyType) fields.emergencyType.value = state.emergencyType;
+      if (fields.symptom) fields.symptom.value = state.symptom;
+      if (fields.painLevel) fields.painLevel.value = state.painLevel;
+      if (fields.ageRange) fields.ageRange.value = state.ageRange;
+      if (fields.office) fields.office.value = state.office;
+      if (fields.availability) fields.availability.value = state.availability;
+    };
+
+    const renderPain = () => {
+      if (painLabel) {
+        painLabel.textContent = `${state.painLevel} / 10`;
+      }
+    };
+
+    const isCurrentStepComplete = () => {
+      const currentStep = getActiveSteps()[state.step];
+      const stepKey = currentStep?.dataset.stepKey;
+
+      if (stepKey === 'emergencyType') return Boolean(state.emergencyType);
+      if (stepKey === 'symptom') return Boolean(state.symptom);
+      if (stepKey === 'otherDetails') {
+        return otherDetails instanceof HTMLTextAreaElement && otherDetails.value.trim().length >= 10;
+      }
+      if (stepKey === 'ageRange') return Boolean(state.ageRange);
+      if (stepKey === 'logistics') return Boolean(state.office && state.availability);
+      return true;
+    };
+
+    const syncNextButton = () => {
+      if (nextButton instanceof HTMLButtonElement) {
+        nextButton.disabled = !isCurrentStepComplete();
+      }
+    };
+
+    const renderStep = () => {
+      const activeSteps = getActiveSteps();
+      state.step = Math.max(0, Math.min(state.step, activeSteps.length - 1));
+      const currentStep = activeSteps[state.step];
+
+      steps.forEach((step) => {
+        const isActive = step === currentStep;
+        step.toggleAttribute('hidden', !isActive);
+        step.classList.toggle('is-active', isActive);
+      });
+
+      if (progressBar instanceof HTMLElement) {
+        progressBar.style.width = `${((state.step + 1) / activeSteps.length) * 100}%`;
+      }
+      if (stepCount) {
+        stepCount.textContent = `Step ${state.step + 1} di ${activeSteps.length}`;
+      }
+      if (submitButton instanceof HTMLButtonElement) {
+        submitButton.hidden = state.step !== activeSteps.length - 1;
+      }
+      if (nextButton instanceof HTMLButtonElement) {
+        nextButton.hidden = state.step === activeSteps.length - 1;
+      }
+      if (topBackButton instanceof HTMLElement) {
+        topBackButton.hidden = state.step === 0;
+      }
+      if (bookingEyebrow) {
+        bookingEyebrow.textContent = currentStep?.dataset.stepLabel || '';
+      }
+
+      setError();
+      syncNextButton();
+    };
+
+    const goToStep = (stepIndex) => {
+      window.clearTimeout(autoAdvanceTimer);
+      const activeSteps = getActiveSteps();
+      state.step = Math.max(0, Math.min(stepIndex, activeSteps.length - 1));
+      renderStep();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    const autoAdvance = () => {
+      window.clearTimeout(autoAdvanceTimer);
+      autoAdvanceTimer = window.setTimeout(() => {
+        goToStep(state.step + 1);
+      }, 170);
+    };
+
+    const leaveForm = () => {
+      if (window.history.length > 1) {
+        window.history.back();
+        return;
+      }
+
+      window.location.href = '/';
+    };
+
+    const selectChoice = (button) => {
+      if (!(button instanceof HTMLButtonElement)) return;
+      const choiceType = button.dataset.choice;
+      const value = button.dataset.value || button.textContent?.trim() || '';
+
+      if (!choiceType || !(choiceType in state)) return;
+
+      state[choiceType] = value;
+      urgentForm.querySelectorAll(`[data-choice="${choiceType}"]`).forEach((option) => {
+        const isSelected = option === button;
+        option.classList.toggle('is-selected', isSelected);
+        option.setAttribute('aria-pressed', String(isSelected));
+      });
+
+      if (otherDetails instanceof HTMLTextAreaElement) {
+        otherDetails.required = needsOtherDetails();
+        if (!needsOtherDetails()) {
+          otherDetails.value = '';
+          markInvalid(otherDetails, false);
+        }
+      }
+
+      syncHiddenFields();
+      setError();
+      syncNextButton();
+    };
+
+    const markInvalid = (input, invalid) => {
+      if (input instanceof HTMLElement) {
+        input.classList.toggle('is-invalid', invalid);
+      }
+    };
+
+    const validateContactStep = () => {
+      const fullName = urgentForm.elements.namedItem('fullName');
+      const phone = urgentForm.elements.namedItem('phone');
+      const email = urgentForm.elements.namedItem('email');
+      const emailValue = email instanceof HTMLInputElement ? email.value.trim() : '';
+      const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue);
+
+      const missingName = !(fullName instanceof HTMLInputElement) || fullName.value.trim().length < 2;
+      const missingPhone = !(phone instanceof HTMLInputElement) || phone.value.trim().length < 6;
+      const missingEmail = !isEmailValid;
+      const missingPrivacy = !(privacyConsent instanceof HTMLInputElement) || !privacyConsent.checked;
+
+      markInvalid(fullName, missingName);
+      markInvalid(phone, missingPhone);
+      markInvalid(email, missingEmail);
+      if (privacyConsent instanceof HTMLInputElement) {
+        if (missingPrivacy) {
+          privacyConsent.setAttribute('aria-invalid', 'true');
+        } else {
+          privacyConsent.removeAttribute('aria-invalid');
+        }
+      }
+
+      if (missingName || missingPhone || missingEmail || missingPrivacy) {
+        if (!missingName && !missingPhone && !missingEmail && missingPrivacy) {
+          setError('Accetta l’informativa privacy per inviare la richiesta di urgenza.');
+          return false;
+        }
+        setError('Compila nome, telefono ed email per inviare la richiesta di urgenza.');
+        return false;
+      }
+
+      return true;
+    };
+
+    const validateCurrentStep = () => {
+      const currentStep = getActiveSteps()[state.step];
+      const stepKey = currentStep?.dataset.stepKey;
+
+      if (stepKey === 'emergencyType' && !state.emergencyType) {
+        setError('Seleziona il tipo di urgenza per continuare.');
+        return false;
+      }
+      if (stepKey === 'symptom' && !state.symptom) {
+        setError('Seleziona il sintomo piu vicino alla tua situazione.');
+        return false;
+      }
+      if (stepKey === 'otherDetails') {
+        const otherDetailsValue = otherDetails instanceof HTMLTextAreaElement ? otherDetails.value.trim() : '';
+        const missingOtherDetails = otherDetailsValue.length < 10;
+        markInvalid(otherDetails, missingOtherDetails);
+
+        if (missingOtherDetails) {
+          setError('Raccontaci brevemente che cosa hai o che cosa è successo.');
+          return false;
+        }
+      }
+      if (stepKey === 'ageRange' && !state.ageRange) {
+        setError('Seleziona una fascia d’età per continuare.');
+        return false;
+      }
+      if (stepKey === 'logistics' && (!state.office || !state.availability)) {
+        setError('Scegli una disponibilita.');
+        return false;
+      }
+      if (stepKey === 'contact') {
+        return validateContactStep();
+      }
+
+      setError();
+      return true;
+    };
+
+    urgentForm.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+
+      const choiceButton = target.closest('[data-choice]');
+      if (choiceButton) {
+        selectChoice(choiceButton);
+        const choiceType = choiceButton.getAttribute('data-choice');
+        const shouldAutoAdvance =
+          choiceType === 'emergencyType' ||
+          choiceType === 'symptom' ||
+          choiceType === 'ageRange' ||
+          ((choiceType === 'office' || choiceType === 'availability') && state.office && state.availability);
+        if (usesMobilePillFlow() && shouldAutoAdvance) {
+          autoAdvance();
+        }
+        return;
+      }
+
+      const otherNextButton = target.closest('[data-urgent-other-next]');
+      if (otherNextButton && validateCurrentStep()) {
+        goToStep(state.step + 1);
+      }
+    });
+
+    painRange?.addEventListener('input', () => {
+      if (painRange instanceof HTMLInputElement) {
+        state.painLevel = painRange.value;
+        syncHiddenFields();
+        renderPain();
+      }
+    });
+
+    nextButton?.addEventListener('click', () => {
+      if (validateCurrentStep()) {
+        goToStep(state.step + 1);
+      }
+    });
+
+    topBackButton?.addEventListener('click', (event) => {
+      event.preventDefault();
+      if (state.step === 0) {
+        leaveForm();
+        return;
+      }
+
+      goToStep(state.step - 1);
+    });
+
+    urgentForm.addEventListener('input', (event) => {
+      markInvalid(event.target, false);
+      if (event.target === privacyConsent && privacyConsent instanceof HTMLInputElement) {
+        privacyConsent.removeAttribute('aria-invalid');
+      }
+      setError();
+      syncNextButton();
+    });
+
+    urgentForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (getActiveSteps()[state.step]?.dataset.stepKey !== 'contact' || !validateCurrentStep()) return;
+      syncHiddenFields();
+      void submitBooking(urgentForm, setError);
+    });
+
+    // Con un solo studio la scelta è già fatta.
+    const officeChoices = urgentForm.querySelectorAll('[data-choice="office"]');
+    if (officeChoices.length === 1 && officeChoices[0] instanceof HTMLButtonElement) selectChoice(officeChoices[0]);
+
+    syncHiddenFields();
+    renderPain();
+    renderStep();
+  }
+</script>

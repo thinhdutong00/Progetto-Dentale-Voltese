@@ -6259,4 +6259,26 @@ const showSectionReveal = !sectionRevealExcludedPaths.has(canonicalPath);
       transition: none;
     }
   }
+
+  /* Contrasto del testo (WCAG AA). Su sfondo chiaro l'azzurro del brand (#5E9ACC) si ferma a circa 3:1:
+     per queste etichette, titoletti e link si usa il blu delle CTA (oltre 5:1). Sugli sfondi scuri resta l'azzurro. */
+  .clinical-carousel-head p,
+  .clinical-cases-header h2,
+  .conventions-step h3,
+  .aesthetic-faq .eyebrow,
+  .faq-accordion-head .eyebrow,
+  .fv-inline-link,
+  .office-detail-card :is(h3, h3 > a, p, span),
+  .review-person p,
+  .reviews-eyebrow,
+  .technology-kicker,
+  .treatment-kicker,
+  .whitening-kicker {
+    color: var(--brand-cta) !important;
+  }
+
+  .office-contact-section .eyebrow {
+    color: var(--brand-blue) !important;
+  }
+
 </style>

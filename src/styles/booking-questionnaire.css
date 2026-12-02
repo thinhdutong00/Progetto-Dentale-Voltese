@@ -272,7 +272,8 @@ body .booking-questionnaire :is(.calendar-nav, .date-btn, .slot-btn) {
 body .booking-questionnaire :is(.date-btn, .slot-btn).is-selected {
   border-color: var(--surface-white) !important;
   background: var(--surface-white) !important;
-  color: var(--brand-blue) !important;
+  /* testo su fondo bianco: il blu delle CTA garantisce il contrasto 4,5:1 */
+  color: var(--brand-cta) !important;
 }
 
 body .booking-questionnaire .date-btn:disabled {
@@ -445,7 +446,8 @@ body .booking-questionnaire :is(.request-btn, .urgent-btn, .first-visit-btn) {
   padding: 0 24px !important;
   background: var(--surface-white) !important;
   box-shadow: none !important;
-  color: var(--brand-blue) !important;
+  /* testo su fondo bianco: il blu delle CTA garantisce il contrasto 4,5:1 */
+  color: var(--brand-cta) !important;
   font-size: 16px !important;
   font-weight: 600 !important;
   letter-spacing: -0.2px !important;

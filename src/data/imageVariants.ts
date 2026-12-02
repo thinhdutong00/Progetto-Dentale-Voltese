@@ -5,7 +5,8 @@ export const imageVariants: Record<string, { width: number; height: number; widt
     "width": 1080,
     "height": 1350,
     "widths": [
-      640
+      640,
+      750
     ]
   },
   "/assets/voltese/esterno-studio.webp": {
@@ -13,6 +14,7 @@ export const imageVariants: Record<string, { width: number; height: number; widt
     "height": 1031,
     "widths": [
       640,
+      750,
       960
     ]
   },
@@ -21,6 +23,7 @@ export const imageVariants: Record<string, { width: number; height: number; widt
     "height": 800,
     "widths": [
       640,
+      750,
       960
     ]
   },
@@ -29,6 +32,7 @@ export const imageVariants: Record<string, { width: number; height: number; widt
     "height": 800,
     "widths": [
       640,
+      750,
       960
     ]
   },
@@ -37,6 +41,7 @@ export const imageVariants: Record<string, { width: number; height: number; widt
     "height": 917,
     "widths": [
       640,
+      750,
       960
     ]
   },
@@ -44,7 +49,8 @@ export const imageVariants: Record<string, { width: number; height: number; widt
     "width": 1080,
     "height": 1350,
     "widths": [
-      640
+      640,
+      750
     ]
   },
   "/assets/voltese/radiografia-panoramica.webp": {
@@ -52,6 +58,7 @@ export const imageVariants: Record<string, { width: number; height: number; widt
     "height": 917,
     "widths": [
       640,
+      750,
       960
     ]
   },
@@ -60,6 +67,7 @@ export const imageVariants: Record<string, { width: number; height: number; widt
     "height": 820,
     "widths": [
       640,
+      750,
       960
     ]
   },
@@ -68,6 +76,7 @@ export const imageVariants: Record<string, { width: number; height: number; widt
     "height": 800,
     "widths": [
       640,
+      750,
       960
     ]
   },
@@ -75,7 +84,8 @@ export const imageVariants: Record<string, { width: number; height: number; widt
     "width": 1080,
     "height": 1350,
     "widths": [
-      640
+      640,
+      750
     ]
   },
   "/assets/voltese/sala-operativa-dettaglio.webp": {
@@ -83,6 +93,7 @@ export const imageVariants: Record<string, { width: number; height: number; widt
     "height": 760,
     "widths": [
       640,
+      750,
       960
     ]
   },
@@ -90,7 +101,8 @@ export const imageVariants: Record<string, { width: number; height: number; widt
     "width": 1080,
     "height": 1350,
     "widths": [
-      640
+      640,
+      750
     ]
   },
   "/assets/voltese/sala-operativa.webp": {
@@ -98,6 +110,7 @@ export const imageVariants: Record<string, { width: number; height: number; widt
     "height": 1067,
     "widths": [
       640,
+      750,
       960
     ]
   },
@@ -106,6 +119,7 @@ export const imageVariants: Record<string, { width: number; height: number; widt
     "height": 844,
     "widths": [
       640,
+      750,
       960
     ]
   },
@@ -114,6 +128,7 @@ export const imageVariants: Record<string, { width: number; height: number; widt
     "height": 1086,
     "widths": [
       640,
+      750,
       960
     ]
   },
@@ -122,6 +137,7 @@ export const imageVariants: Record<string, { width: number; height: number; widt
     "height": 1086,
     "widths": [
       640,
+      750,
       960
     ]
   },
@@ -130,6 +146,7 @@ export const imageVariants: Record<string, { width: number; height: number; widt
     "height": 1024,
     "widths": [
       640,
+      750,
       960
     ]
   },
@@ -138,6 +155,7 @@ export const imageVariants: Record<string, { width: number; height: number; widt
     "height": 1086,
     "widths": [
       640,
+      750,
       960
     ]
   },
@@ -146,6 +164,7 @@ export const imageVariants: Record<string, { width: number; height: number; widt
     "height": 1086,
     "widths": [
       640,
+      750,
       960
     ]
   },
@@ -154,6 +173,7 @@ export const imageVariants: Record<string, { width: number; height: number; widt
     "height": 1086,
     "widths": [
       640,
+      750,
       960
     ]
   }

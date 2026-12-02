@@ -1155,6 +1155,11 @@ const offices = site.offices.map((office) => ({
     }
 
     .first-visit-page .fv-kicker {
+      color: var(--brand-cta);
+    }
+
+    /* L'azzurro del brand resta solo sulle sezioni a sfondo scuro, dove il contrasto è sufficiente. */
+    .first-visit-page :is(.fv-hero, .fv-trust-band, .fv-final) .fv-kicker {
       color: var(--brand-blue);
     }
 

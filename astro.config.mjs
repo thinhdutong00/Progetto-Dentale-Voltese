@@ -11,5 +11,9 @@ export default defineConfig({
   build: {
     inlineStylesheets: 'always',
   },
-  vite: { plugins: [bookingApiDev()] },
+  vite: {
+    plugins: [bookingApiDev()],
+    // Gli script senza import sotto i 10 KB (menu, home) finiscono nell'HTML: una richiesta in meno prima che la pagina sia pronta.
+    build: { assetsInlineLimit: 10240 },
+  },
 });

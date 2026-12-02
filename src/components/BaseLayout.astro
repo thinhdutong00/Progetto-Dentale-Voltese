@@ -71,6 +71,7 @@ const showSectionReveal = !sectionRevealExcludedPaths.has(canonicalPath);
     <link rel="preload" as="font" href="/fonts/inter/inter-latin.woff2" type="font/woff2" crossorigin media={isHome ? undefined : '(min-width: 721px)'} />
     {!isHome && <link rel="preload" as="font" href="/fonts/apple/sf-pro-display-semibold-latin.woff2" type="font/woff2" crossorigin media="(max-width: 720px)" />}
     {!isHome && <link rel="preload" as="font" href="/fonts/apple/sf-pro-text-regular-latin.woff2" type="font/woff2" crossorigin media="(max-width: 720px)" />}
+    {!isHome && <link rel="preload" as="font" href="/fonts/apple/sf-pro-text-semibold-latin.woff2" type="font/woff2" crossorigin media="(max-width: 720px)" />}
     {isHome && <link rel="preload" as="image" href={homeHeroImage.mobileSrc} type="image/avif" media="(max-width: 720px)" fetchpriority="high" />}
     {isHome && <link rel="preload" as="image" href={homeHeroImage.desktopSrc} imagesrcset={homeHeroImage.desktopSrcset} imagesizes="100vw" type="image/avif" media="(min-width: 721px)" fetchpriority="high" />}
     <title>{title}</title>

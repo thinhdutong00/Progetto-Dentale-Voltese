@@ -165,7 +165,7 @@ export const treatmentMarketingPages = {
     ],
     finalKicker: 'Hai un dente da controllare?',
     finalTitle: 'Valutiamo come riparare e conservare il tuo dente.',
-    ogImage: '/assets/menu/casi-clinici-conservativa.png',
+    ogImage: '/assets/menu/casi-clinici-conservativa.webp',
   },
   '/endodonzia-devitalizzazioni/': {
     seoTitle: 'Endodonzia e devitalizzazioni',
@@ -257,7 +257,7 @@ export const treatmentMarketingPages = {
     ],
     finalKicker: 'Dolore o dente compromesso?',
     finalTitle: 'Valutiamo se la devitalizzazione può conservare il tuo dente.',
-    ogImage: '/assets/menu/casi-clinici-endodonzia.png',
+    ogImage: '/assets/menu/casi-clinici-endodonzia.webp',
   },
   '/pedodonzia-odontoiatria-infantile/': {
     seoTitle: 'Pedodonzia e odontoiatria infantile',
@@ -348,7 +348,7 @@ export const treatmentMarketingPages = {
     ],
     finalKicker: 'Una visita pensata per i più piccoli',
     finalTitle: 'Un percorso di cura pensato per il sorriso dei più piccoli.',
-    ogImage: '/assets/voltese/sala-attesa.jpg',
+    ogImage: '/assets/voltese/sala-attesa.webp',
   },
   '/ortodonzia-allineatori-invisibili/': {
     seoTitle: 'Ortodonzia e allineatori invisibili',
@@ -440,7 +440,7 @@ export const treatmentMarketingPages = {
     ],
     finalKicker: 'Apparecchio o allineatori?',
     finalTitle: 'Esploriamo le possibilità ortodontiche per il tuo sorriso.',
-    ogImage: '/assets/menu/casi-clinici-ortodonzia.png',
+    ogImage: '/assets/menu/casi-clinici-ortodonzia.webp',
   },
   '/estetica-diretta-faccette-composito/': {
     seoTitle: 'Faccette in composito ed estetica diretta',
@@ -527,7 +527,7 @@ export const treatmentMarketingPages = {
     ],
     finalKicker: 'Hai in mente un cambiamento?',
     finalTitle: 'Valutiamo le faccette in composito per il tuo sorriso.',
-    ogImage: '/assets/voltese/estetica-lampada.jpg',
+    ogImage: '/assets/voltese/estetica-lampada.webp',
   },
   '/parodontologia-cure-gengivali/': {
     seoTitle: 'Parodontologia e cure gengivali',
@@ -619,7 +619,7 @@ export const treatmentMarketingPages = {
     ],
     finalKicker: 'Gengive che chiedono attenzione?',
     finalTitle: 'La salute del sorriso comincia dalle gengive.',
-    ogImage: '/assets/menu/casi-clinici-parodontologia.png',
+    ogImage: '/assets/menu/casi-clinici-parodontologia.webp',
   },
   '/protesi-fissa-mobile/': {
     seoTitle: 'Protesi fissa e mobile',
@@ -711,7 +711,7 @@ export const treatmentMarketingPages = {
     ],
     finalKicker: 'Denti mancanti o compromessi?',
     finalTitle: 'Progettiamo una soluzione protesica per il tuo sorriso.',
-    ogImage: '/assets/menu/casi-clinici-protesi.png',
+    ogImage: '/assets/menu/casi-clinici-protesi.webp',
   },
   '/chirurgia-stomatologica/': {
     seoTitle: 'Chirurgia stomatologica e orale',
@@ -802,7 +802,7 @@ export const treatmentMarketingPages = {
     ],
     finalKicker: 'Hai ricevuto un’indicazione chirurgica?',
     finalTitle: 'Pianifichiamo con attenzione il tuo percorso chirurgico.',
-    ogImage: '/assets/voltese/sala-operativa.jpg',
+    ogImage: '/assets/voltese/sala-operativa.webp',
   },
   '/implantologia-tradizionale-computer-guidata/': {
     seoTitle: 'Implantologia tradizionale e computer guidata',
@@ -894,7 +894,7 @@ export const treatmentMarketingPages = {
     ],
     finalKicker: 'Stai valutando un impianto?',
     finalTitle: 'Valutiamo una soluzione implantare per il tuo caso.',
-    ogImage: '/assets/menu/casi-clinici-implantologia.png',
+    ogImage: '/assets/menu/casi-clinici-implantologia.webp',
   },
   '/gnatologia-articolazione-temporo-mandibolare/': {
     seoTitle: 'Gnatologia e disturbi dell’articolazione temporo-mandibolare',
@@ -985,6 +985,6 @@ export const treatmentMarketingPages = {
     ],
     finalKicker: 'Dolore, rigidità o affaticamento?',
     finalTitle: 'Valutiamo dolore e funzione della tua mandibola.',
-    ogImage: '/assets/voltese/riunito.jpg',
+    ogImage: '/assets/voltese/riunito.webp',
   },
 } satisfies Record<TreatmentMarketingPath, TreatmentMarketingConfig>;

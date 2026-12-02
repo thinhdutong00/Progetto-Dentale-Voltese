@@ -8,6 +8,7 @@ import SectionBand from './SectionBand.astro';
 import TreatmentPrefooterCta from './TreatmentPrefooterCta.astro';
 import { site, type SitePage } from '../data/site';
 import { getOriginalImageAlt } from '../data/originalImageAlt';
+import { responsiveImage } from '../utils/responsiveImage';
 
 interface Props {
   page: SitePage;
@@ -103,7 +104,7 @@ type ClinicalShowcasePage = {
 const clinicalShowcasePages: Record<string, ClinicalShowcasePage> = {
   '/estetica/': {
     title: 'Estetica dentale',
-    heroImage: '/assets/voltese/sala-operativa-dettaglio.jpg',
+    heroImage: '/assets/voltese/sala-operativa-dettaglio.webp',
     heroAlt: 'Dettaglio di una sala operativa dello studio',
     heroImagePosition: 'center 48%',
     heroLines: [
@@ -158,7 +159,7 @@ const clinicalShowcasePages: Record<string, ClinicalShowcasePage> = {
   },
   '/protesi/': {
     title: 'Protesi',
-    heroImage: '/assets/menu/casi-clinici-protesi.png',
+    heroImage: '/assets/menu/casi-clinici-protesi.webp',
     heroAlt: 'Progettazione digitale di una protesi dentale al computer',
     heroImagePosition: '54% 50%',
     heroLines: [
@@ -208,7 +209,7 @@ const clinicalShowcasePages: Record<string, ClinicalShowcasePage> = {
   },
   '/parodontologia/': {
     title: 'Parodontologia',
-    heroImage: '/assets/menu/casi-clinici-parodontologia.png',
+    heroImage: '/assets/menu/casi-clinici-parodontologia.webp',
     heroAlt: 'Controllo parodontale su gengive e denti',
     heroImagePosition: '54% 48%',
     heroLines: [
@@ -258,7 +259,7 @@ const clinicalShowcasePages: Record<string, ClinicalShowcasePage> = {
   },
   '/implantologia/': {
     title: 'Implantologia',
-    heroImage: '/assets/menu/casi-clinici-implantologia.png',
+    heroImage: '/assets/menu/casi-clinici-implantologia.webp',
     heroAlt: 'Impianto dentale con corona e gengiva',
     heroImagePosition: '50% 52%',
     heroLines: [
@@ -308,7 +309,7 @@ const clinicalShowcasePages: Record<string, ClinicalShowcasePage> = {
   },
   '/ortodonzia/': {
     title: 'Ortodonzia',
-    heroImage: '/assets/menu/casi-clinici-ortodonzia.png',
+    heroImage: '/assets/menu/casi-clinici-ortodonzia.webp',
     heroAlt: 'Allineatore trasparente applicato sul sorriso',
     heroImagePosition: '52% 50%',
     heroLines: [
@@ -358,7 +359,7 @@ const clinicalShowcasePages: Record<string, ClinicalShowcasePage> = {
   },
   '/conservativa/': {
     title: 'Conservativa',
-    heroImage: '/assets/menu/casi-clinici-conservativa.png',
+    heroImage: '/assets/menu/casi-clinici-conservativa.webp',
     heroAlt: 'Restauro conservativo su molare',
     heroImagePosition: '52% 48%',
     heroLines: [
@@ -408,7 +409,7 @@ const clinicalShowcasePages: Record<string, ClinicalShowcasePage> = {
   },
   '/endodonzia/': {
     title: 'Endodonzia',
-    heroImage: '/assets/menu/casi-clinici-endodonzia.png',
+    heroImage: '/assets/menu/casi-clinici-endodonzia.webp',
     heroAlt: 'Trattamento endodontico su sezione di dente',
     heroImagePosition: '50% 48%',
     heroLines: [
@@ -600,7 +601,7 @@ const buildClinicalRenderItems = (blocks: SiteBlock[]): ClinicalRenderItem[] => 
 
 const clinicalShowcaseRenderItems = buildClinicalRenderItems(clinicalShowcaseBodyBlocks);
 
-const conventionsHeroImage = '/assets/voltese/sala-operativa.jpg';
+const conventionsHeroImage = '/assets/voltese/sala-operativa.webp';
 const conventionsSteps = [
   {
     icon: '<rect x="7" y="10" width="34" height="28" rx="4"/><circle cx="17" cy="21" r="4"/><path d="M11.5 31c1.4-3.3 3.2-5 5.5-5s4.1 1.7 5.5 5M27 18h8M27 24h8M27 30h5"/>',
@@ -625,7 +626,7 @@ const officePageConfigs = {
     heroTitle: 'Volta Mantovana',
     heroDescription:
       'Lo studio di Progetto Dentale Voltese per visite, prevenzione e percorsi odontoiatrici coordinati.',
-    heroImage: '/assets/voltese/esterno-studio.jpg',
+    heroImage: '/assets/voltese/esterno-studio.webp',
     heroAlt: 'Ingresso di Progetto Dentale Voltese a Volta Mantovana',
     heroImagePosition: '50% 50%',
     lead: 'A Volta Mantovana trovi uno studio organizzato per trasformare ogni esigenza in un piano di cura chiaro.',
@@ -807,9 +808,12 @@ const officePage = officePageConfigs[page.path as keyof typeof officePageConfigs
 
     <figure class="office-media">
       <img
-        src={officePage.heroImage}
+        {...responsiveImage(officePage.heroImage)}
+        sizes="100vw"
         alt={officePage.heroAlt}
         loading="eager"
+        fetchpriority="high"
+        decoding="async"
         style={`object-position: ${officePage.heroImagePosition};`}
       />
     </figure>
@@ -877,9 +881,12 @@ const officePage = officePageConfigs[page.path as keyof typeof officePageConfigs
 
     <figure class:list={['aesthetic-hero-media', usesRefinedMobileClinicalStyle && 'aesthetic-mobile-refined']}>
       <img
-        src={clinicalShowcase.heroImage}
+        {...responsiveImage(clinicalShowcase.heroImage)}
+        sizes="100vw"
         alt={clinicalShowcase.heroAlt}
         loading="eager"
+        fetchpriority="high"
+        decoding="async"
         style={`object-position: ${clinicalShowcase.heroImagePosition ?? 'center 48%'}`}
       />
     </figure>

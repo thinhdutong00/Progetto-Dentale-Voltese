@@ -69,7 +69,22 @@ export default {
           node.append(image);
         }
 
-        const updated = updatePageImagePreview(html, pageUrl, images, $);
+        // Photos are served as WebP; a JPEG copy (name.jpg or name-og.jpg) is kept for link previews.
+        const socialAlternatives = new Map();
+        for (const { url } of images) {
+          if (!url.pathname.endsWith('.webp')) continue;
+          for (const candidate of [url.pathname.replace(/\.webp$/, '-og.jpg'), url.pathname.replace(/\.webp$/, '.jpg')]) {
+            try {
+              await access(new URL('.' + candidate, dir));
+              socialAlternatives.set(url.href, new URL(candidate, url));
+              break;
+            } catch {
+              // No JPEG copy with this name: try the next one.
+            }
+          }
+        }
+
+        const updated = updatePageImagePreview(html, pageUrl, images, $, socialAlternatives);
         if (updated !== html) await writeFile(htmlFile, updated);
       }
       await writeFile(sitemapFile, xml.xml());

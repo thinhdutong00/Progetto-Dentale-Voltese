@@ -6,7 +6,7 @@ function attribute(value) {
   return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 }
 
-export function updatePageImagePreview(html, pageUrl, images, $) {
+export function updatePageImagePreview(html, pageUrl, images, $, socialAlternatives = new Map()) {
   const og = $('head meta[property="og:image"][data-select-page-photo]');
   if (!og.length || !images.length) return html;
 
@@ -16,10 +16,12 @@ export function updatePageImagePreview(html, pageUrl, images, $) {
     ?? images.find(({ element }) => !$(element).closest(secondaryImages).length);
   if (!image) return html;
 
+  // Not every social network renders WebP previews: prefer the JPEG copy when the build found one.
+  const socialUrl = socialAlternatives.get(image.url.href) ?? image.url;
   const values = {
-    'og:image': image.url.href,
+    'og:image': socialUrl.href,
     'og:image:alt': image.alt,
-    'twitter:image': image.url.href,
+    'twitter:image': socialUrl.href,
     'twitter:image:alt': image.alt,
   };
 

@@ -72,3 +72,14 @@ Per attivarla inserire ID dell'account, etichette di conversione e dominio in `S
 Le pagine delle aree cliniche (`/estetica/`, `/protesi/`, …) mostrano introduzione e domande frequenti. Per
 pubblicare i casi aggiungere i blocchi (`heading`, `paragraph`, `image`) alla pagina corrispondente in
 `src/data/site.ts`, le immagini in `public/assets/` e i testi alternativi in `src/data/originalImageAlt.ts`.
+
+## Immagini
+
+- Le foto dello studio sono in `public/assets/voltese/` in WebP (`nome.webp`), con varianti ridotte `nome-640.webp` e
+  `nome-960.webp` elencate in `src/data/imageVariants.ts`. Accanto a ogni foto resta la copia JPEG (`nome.jpg`), usata
+  solo come anteprima per i social (`og:image`).
+- `responsiveImage()` in `src/utils/responsiveImage.ts` genera `srcset`, `width` e `height` per le immagini che il CSS
+  dimensiona già (hero delle aree cliniche e della sede, carosello delle aree cliniche).
+- Le immagini in `voltese`, `menu`, `cta`, `brand` e `social` restano in cache 30 giorni: quando si sostituisce una foto
+  conviene darle un nome nuovo, altrimenti chi ha già visitato il sito continua a vedere la vecchia.
+- Il preloader della home è in `src/components/HomePreloader.astro` (solo CSS, 2 secondi).

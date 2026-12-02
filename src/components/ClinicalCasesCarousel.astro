@@ -1,6 +1,7 @@
 ---
 import { site } from '../data/site';
 import type { TreatmentClinicalCase } from '../data/treatmentMarketing';
+import { responsiveImage } from '../utils/responsiveImage';
 
 interface Props {
   initialCase?: TreatmentClinicalCase;
@@ -12,43 +13,43 @@ const { initialCase, className } = Astro.props;
 const caseDetails: Record<string, { description: string; image: string; imageAlt: string; imagePosition: string }> = {
   Estetica: {
     description: 'Percorsi dedicati all’armonia del sorriso, al colore, alla forma e alla naturalezza del risultato finale.',
-    image: '/assets/voltese/estetica-lampada.jpg',
+    image: '/assets/voltese/estetica-lampada.webp',
     imageAlt: 'Lampada operatoria di una sala dello studio',
     imagePosition: '50% 50%',
   },
   Protesi: {
     description: 'Riabilitazioni protesiche fisse e mobili per recuperare funzione masticatoria, stabilità ed estetica.',
-    image: '/assets/menu/casi-clinici-protesi.png',
+    image: '/assets/menu/casi-clinici-protesi.webp',
     imageAlt: 'Progettazione digitale di una protesi dentale al computer',
     imagePosition: '54% 50%',
   },
   Parodontologia: {
     description: 'Percorsi dedicati alla salute delle gengive e dei tessuti di sostegno del sorriso.',
-    image: '/assets/menu/casi-clinici-parodontologia.png',
+    image: '/assets/menu/casi-clinici-parodontologia.webp',
     imageAlt: 'Controllo parodontale su gengive e denti',
     imagePosition: '54% 48%',
   },
   Implantologia: {
     description: 'Percorsi con impianti dentali, dalla progettazione alla riabilitazione.',
-    image: '/assets/menu/casi-clinici-implantologia.png',
+    image: '/assets/menu/casi-clinici-implantologia.webp',
     imageAlt: 'Impianto dentale con corona e gengiva',
     imagePosition: '50% 52%',
   },
   Ortodonzia: {
     description: 'Allineamenti dentali e correzioni funzionali per adulti e bambini, anche con allineatori.',
-    image: '/assets/menu/casi-clinici-ortodonzia.png',
+    image: '/assets/menu/casi-clinici-ortodonzia.webp',
     imageAlt: 'Allineatore trasparente applicato sul sorriso',
     imagePosition: '52% 50%',
   },
   Conservativa: {
     description: 'Restauri, otturazioni e ricostruzioni conservative per recuperare i denti naturali.',
-    image: '/assets/menu/casi-clinici-conservativa.png',
+    image: '/assets/menu/casi-clinici-conservativa.webp',
     imageAlt: 'Restauro conservativo su molare',
     imagePosition: '52% 48%',
   },
   Endodonzia: {
     description: 'Cure canalari e salvataggio del dente quando carie profonde o traumi compromettono la polpa.',
-    image: '/assets/menu/casi-clinici-endodonzia.png',
+    image: '/assets/menu/casi-clinici-endodonzia.webp',
     imageAlt: 'Trattamento endodontico su sezione di dente',
     imagePosition: '50% 48%',
   },
@@ -86,7 +87,13 @@ const cases = caseOrder.flatMap((label) => {
           data-case-label={item.label}
           style={`--clinical-card-position: ${item.imagePosition};`}
         >
-          <img src={item.image} alt={item.imageAlt} loading="lazy" />
+          <img
+            {...responsiveImage(item.image)}
+            sizes="(max-width: 720px) 430px, 59vw"
+            alt={item.imageAlt}
+            loading="lazy"
+            decoding="async"
+          />
           <span class="clinical-carousel-shade" aria-hidden="true"></span>
           <span class="clinical-carousel-card-copy">
             <strong>{item.label}</strong>

@@ -24,7 +24,6 @@ const iconByHref: Record<string, string> = {
   '/estetica-diretta-faccette-composito/': 'composite',
   '/parodontologia-cure-gengivali/': 'periodontology',
   '/protesi-fissa-mobile/': 'prosthesis',
-  '/estetica-indiretta-faccette-porcellana/': 'ceramic',
   '/chirurgia-stomatologica/': 'surgery',
   '/implantologia-tradizionale-computer-guidata/': 'implantology',
   '/gnatologia-articolazione-temporo-mandibolare/': 'gnathology',
@@ -37,7 +36,7 @@ const featuredTreatmentHrefs = [
   '/endodonzia-devitalizzazioni/',
   '/ortodonzia-allineatori-invisibili/',
   '/implantologia-tradizionale-computer-guidata/',
-  '/estetica-indiretta-faccette-porcellana/',
+  '/estetica-diretta-faccette-composito/',
 ];
 
 const featuredServices = featuredTreatmentHrefs.flatMap((href) => {
@@ -50,7 +49,6 @@ const orderedServices = [...featuredServices, ...remainingServices];
 const mobileTreatmentOrder = [
   '/ortodonzia-allineatori-invisibili/',
   '/implantologia-tradizionale-computer-guidata/',
-  '/estetica-indiretta-faccette-porcellana/',
   '/estetica-diretta-faccette-composito/',
 ];
 const mobileOrderedServices = [

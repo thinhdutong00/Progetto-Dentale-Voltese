@@ -87,7 +87,7 @@ export const site = {
     }
   ],
   "footerNote": "Direttore sanitario: Dott. Roberto Citarella · Tutte le immagini presenti sul sito sono sotto il copyright di Progetto Dentale Voltese",
-  "generatedAt": "2026-12-02T10:02:27.698Z",
+  "generatedAt": "2026-12-02T11:04:40.191Z",
   "assetCount": 0,
   "navigationPages": [
     {
@@ -131,7 +131,7 @@ export const site = {
         {
           "type": "list",
           "ordered": false,
-          "html": "<ul><li><a href=\"/igiene-orale-prevenzione/\">Igiene orale e Prevenzione</a></li><li><a href=\"/sbiancamento/\">Sbiancamento</a></li><li><a href=\"/conservativa-otturazioni/\">Conservativa (otturazioni)</a></li><li><a href=\"/endodonzia-devitalizzazioni/\">Endodonzia (devitalizzazioni)</a></li><li><a href=\"/pedodonzia-odontoiatria-infantile/\">Pedodonzia (odontoiatria infantile)</a></li><li><a href=\"/ortodonzia-allineatori-invisibili/\">Ortodonzia e Allineatori invisibili (adulti e bimbi)</a></li><li><a href=\"/estetica-diretta-faccette-composito/\">Estetica diretta (faccette in composito)</a></li><li><a href=\"/parodontologia-cure-gengivali/\">Parodontologia (cure gengivali)</a></li><li><a href=\"/protesi-fissa-mobile/\">Protesi fissa e mobile</a></li><li><a href=\"/estetica-indiretta-faccette-porcellana/\">Estetica Indiretta (faccette in porcellana)</a></li><li><a href=\"/chirurgia-stomatologica/\">Chirurgia Stomatologica</a></li><li><a href=\"/implantologia-tradizionale-computer-guidata/\">Implantologia tradizionale e computer guidata</a></li><li><a href=\"/gnatologia-articolazione-temporo-mandibolare/\">Gnatologia (disturbi articolazione temporo-mandibolare)</a></li><li><a href=\"/dispositivi-russamento-apnee-notturne/\">Dispositivi contro il russamento e le apnee notturne</a></li></ul>"
+          "html": "<ul><li><a href=\"/igiene-orale-prevenzione/\">Igiene orale e Prevenzione</a></li><li><a href=\"/sbiancamento/\">Sbiancamento</a></li><li><a href=\"/conservativa-otturazioni/\">Conservativa (otturazioni)</a></li><li><a href=\"/endodonzia-devitalizzazioni/\">Endodonzia (devitalizzazioni)</a></li><li><a href=\"/pedodonzia-odontoiatria-infantile/\">Pedodonzia (odontoiatria infantile)</a></li><li><a href=\"/ortodonzia-allineatori-invisibili/\">Ortodonzia e Allineatori invisibili (adulti e bimbi)</a></li><li><a href=\"/estetica-diretta-faccette-composito/\">Estetica diretta (faccette in composito)</a></li><li><a href=\"/parodontologia-cure-gengivali/\">Parodontologia (cure gengivali)</a></li><li><a href=\"/protesi-fissa-mobile/\">Protesi fissa e mobile</a></li><li><a href=\"/chirurgia-stomatologica/\">Chirurgia Stomatologica</a></li><li><a href=\"/implantologia-tradizionale-computer-guidata/\">Implantologia tradizionale e computer guidata</a></li><li><a href=\"/gnatologia-articolazione-temporo-mandibolare/\">Gnatologia (disturbi articolazione temporo-mandibolare)</a></li><li><a href=\"/dispositivi-russamento-apnee-notturne/\">Dispositivi contro il russamento e le apnee notturne</a></li></ul>"
         }
       ]
     },
@@ -332,10 +332,6 @@ export const site = {
         {
           "label": "Estetica diretta (faccette in composito)",
           "href": "/estetica-diretta-faccette-composito/"
-        },
-        {
-          "label": "Estetica Indiretta (faccette in porcellana)",
-          "href": "/estetica-indiretta-faccette-porcellana/"
         }
       ]
     },
@@ -578,26 +574,6 @@ export const site = {
           "type": "heading",
           "level": 1,
           "text": "Protesi fissa e mobile"
-        },
-        {
-          "type": "paragraph",
-          "html": "<p>Pagina trattamento in preparazione.</p>"
-        }
-      ]
-    },
-    {
-      "path": "/estetica-indiretta-faccette-porcellana/",
-      "slug": "estetica-indiretta-faccette-porcellana",
-      "kind": "treatment",
-      "title": "Estetica Indiretta (faccette in porcellana) - Progetto Dentale Voltese",
-      "navTitle": "Estetica Indiretta (faccette in porcellana)",
-      "description": "Pagina trattamento in preparazione.",
-      "hasContactForm": false,
-      "blocks": [
-        {
-          "type": "heading",
-          "level": 1,
-          "text": "Estetica Indiretta (faccette in porcellana)"
         },
         {
           "type": "paragraph",

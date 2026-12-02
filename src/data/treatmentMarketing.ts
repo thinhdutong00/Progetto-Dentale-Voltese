@@ -67,7 +67,6 @@ export const treatmentMarketingPaths = [
   '/estetica-diretta-faccette-composito/',
   '/parodontologia-cure-gengivali/',
   '/protesi-fissa-mobile/',
-  '/estetica-indiretta-faccette-porcellana/',
   '/chirurgia-stomatologica/',
   '/implantologia-tradizionale-computer-guidata/',
   '/gnatologia-articolazione-temporo-mandibolare/',
@@ -459,7 +458,7 @@ export const treatmentMarketingPages = {
       'Minima invasività quando possibile',
       'Materiale riparabile e controllabile nel tempo',
     ],
-    formOptions: ['Modificare forma o proporzioni', 'Dente scheggiato o usurato', 'Confrontare composito e ceramica'],
+    formOptions: ['Modificare forma o proporzioni', 'Dente scheggiato o usurato', 'Chiudere piccoli spazi tra i denti'],
     sections: [
       {
         title: 'A cosa serve',
@@ -472,7 +471,7 @@ export const treatmentMarketingPages = {
         title: 'Per chi è indicato',
         paragraphs: [
           'Può essere una possibilità per chi desidera modifiche circoscritte e presenta denti e gengive in condizioni compatibili con il trattamento adesivo. Entità del difetto, colore di partenza, quantità di smalto e rapporti del morso influenzano il risultato ottenibile.',
-          'Carie attive, infiammazione gengivale, usura importante, serramento o richieste di trasformazioni estese possono richiedere cure preliminari o alternative. In alcuni casi sbiancamento, ortodonzia o restauri ceramici sono opzioni da confrontare.',
+          'Carie attive, infiammazione gengivale, usura importante, serramento o richieste di trasformazioni estese possono richiedere cure preliminari o alternative. In alcuni casi sbiancamento, ortodonzia o soluzioni protesiche sono opzioni da confrontare.',
         ],
       },
       {
@@ -500,11 +499,6 @@ export const treatmentMarketingPages = {
         question: 'Il composito cambia colore?',
         answer:
           'Può assorbire pigmenti e perdere brillantezza nel tempo, soprattutto in relazione ad alimentazione, fumo e caratteristiche del materiale. Lucidature e manutenzione possono migliorare la superficie, ma non evitano ogni cambiamento.',
-      },
-      {
-        question: 'Qual è la differenza rispetto alle faccette in ceramica?',
-        answer:
-          'Il composito viene modellato direttamente, è in genere più semplice da riparare e può richiedere un approccio più conservativo. La ceramica offre proprietà ottiche e stabilità differenti, ma comporta un percorso e indicazioni diverse.',
       },
       {
         question: 'Il trattamento è reversibile?',
@@ -719,98 +713,6 @@ export const treatmentMarketingPages = {
     finalKicker: 'Denti mancanti o compromessi?',
     finalTitle: 'Progettiamo una soluzione protesica per il tuo sorriso.',
     ogImage: '/assets/menu/casi-clinici-protesi.png',
-  },
-  '/estetica-indiretta-faccette-porcellana/': {
-    seoTitle: 'Faccette in ceramica ed estetica indiretta',
-    description:
-      'Faccette in ceramica a Volta Mantovana per armonizzare forma, proporzioni e colore del sorriso dopo una valutazione completa.',
-    requestLabel: 'Estetica Indiretta (faccette in porcellana)',
-    clinicalCase: 'Estetica',
-    heroTitle: 'Faccette in ceramica',
-    kicker: 'Estetica del sorriso',
-    lead:
-      'Le faccette in ceramica permettono di armonizzare forma, proporzioni e colore attraverso un progetto personalizzato. Prima valutiamo smalto, gengive, occlusione e alternative.',
-    trustItems: [
-      'Progetto estetico condiviso prima del trattamento',
-      'Conservazione del tessuto quando possibile',
-      'Forma e colore studiati sul volto',
-    ],
-    formOptions: ['Valutazione estetica del sorriso', 'Denti usurati o discromici', 'Confrontare composito e ceramica'],
-    sections: [
-      {
-        title: 'A cosa serve',
-        paragraphs: [
-          'Le faccette sono sottili restauri realizzati in laboratorio e applicati sulla superficie visibile dei denti anteriori. Possono modificare forma, proporzioni, colore, piccoli spazi o alcuni segni di usura, quando vi sono condizioni adeguate.',
-          'La ceramica non è la risposta automatica a ogni richiesta estetica. Sbiancamento, restauri diretti in composito o ortodonzia possono essere più adatti quando permettono di raggiungere l’obiettivo con un intervento meno esteso.',
-        ],
-      },
-      {
-        title: 'Per chi è indicato',
-        paragraphs: [
-          'Il trattamento può essere valutato per denti con alterazioni di forma o colore, ricostruzioni visibili, piccoli spazi o usure che interessano il sorriso. Una quantità adeguata di smalto favorisce un’adesione più affidabile e un approccio conservativo.',
-          'Carie, infiammazione gengivale, usura attiva, bruxismo non gestito o problemi di chiusura richiedono attenzione prima di iniziare. In alcuni casi è opportuno stabilizzare la bocca o scegliere un percorso diverso.',
-        ],
-      },
-      {
-        title: 'Come si svolge e come prepararsi',
-        paragraphs: [
-          'La pianificazione comprende visita, fotografie, scansioni o impronte e analisi del sorriso. Quando utile, una simulazione o un mock-up consente di osservare forme e proporzioni prima di intervenire sui denti.',
-          'La preparazione può essere molto contenuta, ma dipende dalla posizione, dal colore e dalla quantità di tessuto disponibile. Dopo le prove, le faccette vengono adesivamente cementate seguendo il progetto concordato.',
-        ],
-      },
-      {
-        title: 'Dopo il trattamento',
-        paragraphs: [
-          'Nei primi giorni possono comparire una sensibilità lieve o una diversa percezione dei contatti, da riferire se non si riducono. Le gengive devono poter essere pulite senza ostacoli e il morso viene controllato anche dopo la consegna.',
-          'Le faccette si mantengono con igiene quotidiana, sedute professionali e controlli periodici. È bene evitare di usare i denti come strumenti o mordere oggetti molto duri; quando indicato, un dispositivo notturno può aiutare a proteggere il lavoro.',
-        ],
-      },
-    ],
-    faqs: [
-      {
-        question: 'Per applicare le faccette bisogna sempre limare i denti?',
-        answer:
-          'Non sempre nella stessa misura. Posizione, colore, volume e smalto disponibile determinano se sia possibile una preparazione minima o se la ceramica non rappresenti la scelta più conservativa.',
-      },
-      {
-        question: 'Il sorriso rischia di sembrare artificiale?',
-        answer:
-          'Il progetto considera volto, gengive, traslucenza, colore e caratteristiche dei denti vicini. L’obiettivo non è uniformare tutti i sorrisi, ma trovare proporzioni coerenti con la persona.',
-      },
-      {
-        question: 'Le faccette sono indicate se digrigno i denti?',
-        answer:
-          'Il bruxismo e i segni di sovraccarico devono essere valutati prima. Possono influenzare il progetto, richiedere un trattamento preliminare o rendere opportuna una protezione notturna.',
-      },
-      {
-        question: 'Quanto durano le faccette in ceramica?',
-        answer:
-          'La durata dipende da adesione, igiene, quantità di smalto, occlusione, abitudini e controlli. Anche una faccetta ben mantenuta può richiedere nel tempo riparazione o sostituzione.',
-      },
-    ],
-    pathwayTitle: 'Dal desiderio al progetto',
-    pathwayLead:
-      'L’estetica viene costruita su salute orale, funzione e caratteristiche del volto, confrontando anche le alternative più conservative.',
-    pathwayCards: [
-      {
-        icon: 'goal',
-        title: 'Ascoltiamo l’obiettivo',
-        text: 'Valutiamo ciò che desideri cambiare insieme a salute orale, funzione e caratteristiche del sorriso.',
-      },
-      {
-        icon: 'design',
-        title: 'Condividiamo il progetto',
-        text: 'Fotografie, scansioni e simulazioni aiutano a definire forma, proporzioni e alternativa più appropriata.',
-      },
-      {
-        icon: 'prevention',
-        title: 'Proteggiamo il lavoro',
-        text: 'Dopo l’applicazione controlliamo occlusione, igiene e condizioni dei tessuti con richiami personalizzati.',
-      },
-    ],
-    finalKicker: 'Vuoi cambiare forma o colore?',
-    finalTitle: 'Valutiamo le faccette in porcellana per il tuo sorriso.',
-    ogImage: '/assets/voltese/estetica-lampada.jpg',
   },
   '/chirurgia-stomatologica/': {
     seoTitle: 'Chirurgia stomatologica e orale',

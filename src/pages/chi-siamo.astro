@@ -1,4 +1,5 @@
 ---
+import { responsiveImage } from '../utils/responsiveImage';
 import BaseLayout from '../components/BaseLayout.astro';
 import ClinicalCasesCarousel from '../components/ClinicalCasesCarousel.astro';
 import { site } from '../data/site';
@@ -121,7 +122,7 @@ const officeDetails: Record<string, { label: string; title: string; description:
       <div class="hero-image-strip" aria-label="Immagini dello studio">
         {heroImages.map((image) => (
           <figure>
-            <img src={image.src} alt={image.alt} loading="eager" />
+            <img {...responsiveImage(image.src)} sizes="(max-width: 720px) 50vw, 25vw" alt={image.alt} loading="eager" decoding="async" />
           </figure>
         ))}
       </div>
@@ -201,7 +202,7 @@ const officeDetails: Record<string, { label: string; title: string; description:
             studio vuole essere un punto di riferimento per la salute del sorriso a Volta Mantovana.
           </p>
           <figure class="network-gallery-mobile-lead">
-            <img src={networkImages[0].src} alt={networkImages[0].alt} loading="eager" />
+            <img {...responsiveImage(networkImages[0].src)} sizes="(max-width: 720px) 100vw, 50vw" alt={networkImages[0].alt} loading="lazy" decoding="async" />
           </figure>
           <p>
             Punto di forza è la continuità nella presa in carico, grazie a una organizzazione condivisa e a
@@ -213,7 +214,7 @@ const officeDetails: Record<string, { label: string; title: string; description:
       <div class="network-gallery" aria-label="Ambienti, tecnologia e persone dello studio">
         {networkImages.map((image) => (
           <figure>
-            <img src={image.src} alt={image.alt} loading="eager" />
+            <img {...responsiveImage(image.src)} sizes="(max-width: 720px) 100vw, 50vw" alt={image.alt} loading="lazy" decoding="async" />
           </figure>
         ))}
       </div>
@@ -256,7 +257,7 @@ const officeDetails: Record<string, { label: string; title: string; description:
                 </div>
               </div>
               <figure class="office-image" style={`--office-position: ${image.position};`}>
-                <img src={image.src} alt={image.alt} loading="eager" />
+                <img {...responsiveImage(image.src)} sizes="(max-width: 720px) 100vw, 50vw" alt={image.alt} loading="lazy" decoding="async" />
               </figure>
             </article>
           );

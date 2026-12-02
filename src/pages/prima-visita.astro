@@ -1,4 +1,5 @@
 ---
+import { responsiveImage } from '../utils/responsiveImage';
 import BaseLayout from '../components/BaseLayout.astro';
 import { site } from '../data/site';
 
@@ -256,7 +257,7 @@ const offices = site.offices.map((office) => ({
       <figure class="fv-hero-media">
         <picture>
           <source media="(max-width: 720px)" srcset="/assets/voltese/riunito.webp" />
-          <img src="/assets/voltese/sala-operativa.webp" alt="Sala operativa di Progetto Dentale Voltese" loading="eager" />
+          <img {...responsiveImage('/assets/voltese/sala-operativa.webp')} sizes="100vw" alt="Sala operativa di Progetto Dentale Voltese" loading="eager" fetchpriority="high" decoding="async" />
         </picture>
       </figure>
     </section>
@@ -289,7 +290,7 @@ const offices = site.offices.map((office) => ({
     <section class="fv-split fv-split-soft" aria-labelledby="diagnosis-title">
       <div class="fv-wrap fv-split-grid">
         <figure class="fv-split-image">
-          <img src="/assets/voltese/radiografia-panoramica-verticale.webp" alt="Radiografia panoramica digitale eseguita in studio" loading="eager" />
+          <img {...responsiveImage('/assets/voltese/radiografia-panoramica-verticale.webp')} sizes="(max-width: 900px) 100vw, 640px" alt="Radiografia panoramica digitale eseguita in studio" loading="lazy" decoding="async" />
         </figure>
         <div class="fv-split-copy">
           <p class="fv-kicker">Diagnosi prima del piano</p>
@@ -392,7 +393,7 @@ const offices = site.offices.map((office) => ({
           </ul>
         </div>
         <figure class="fv-split-image">
-          <img src="/assets/voltese/studio-colloquio.webp" alt="Studio dedicato all’ascolto e alla prima visita" loading="eager" />
+          <img {...responsiveImage('/assets/voltese/studio-colloquio.webp')} sizes="(max-width: 900px) 100vw, 640px" alt="Studio dedicato all’ascolto e alla prima visita" loading="lazy" decoding="async" />
         </figure>
       </div>
     </section>
@@ -499,7 +500,8 @@ const offices = site.offices.map((office) => ({
 
   .fv-kicker {
     margin: 0 0 14px;
-    color: var(--fv-blue-bright);
+    /* Su sfondo chiaro l'azzurro del brand non raggiunge il contrasto 4,5:1: qui si usa il blu delle CTA. */
+    color: var(--brand-cta);
     font-size: 0.88rem;
     font-weight: 400;
     letter-spacing: 0;

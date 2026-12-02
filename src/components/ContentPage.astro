@@ -731,7 +731,7 @@ const officePage = officePageConfigs[page.path as keyof typeof officePageConfigs
     </section>
 
     <figure class="conventions-media">
-      <img src={conventionsHeroImage} alt="Sala operativa di Progetto Dentale Voltese" loading="eager" />
+      <img {...responsiveImage(conventionsHeroImage)} sizes="100vw" alt="Sala operativa di Progetto Dentale Voltese" loading="eager" decoding="async" />
     </figure>
 
     <section class="conventions-intro" aria-labelledby="conventions-intro-title">

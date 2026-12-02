@@ -43,8 +43,13 @@
       return true;
     };
 
+    const viewportHeight = window.innerHeight;
+
     const addTarget = (element, order) => {
       if (!canAnimate(element) || targets.has(element)) return;
+      // What is already on screen when the page opens stays visible: hiding it to fade it in
+      // would only delay the first thing the visitor sees. The reveal is kept for what comes on scroll.
+      if (element.getBoundingClientRect().top < viewportHeight) return;
 
       element.dataset.sectionReveal = '';
       element.style.setProperty('--section-reveal-delay', `${Math.min(order * 0.06, 0.18)}s`);

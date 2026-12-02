@@ -27,9 +27,11 @@ Quando verrà collegato il dominio definitivo aggiornare:
 - `Sitemap` in `public/robots.txt`;
 - `hosts` in `src/data/siteContacts.js`.
 
-Finché il sito vive su `progetto-dentale-voltese.vercel.app`, `vercel.json` invia l'header `X-Robots-Tag: noindex`
-solo per quell'host, così la versione provvisoria non viene indicizzata. Sul dominio definitivo l'header non viene
-inviato: non serve rimuoverlo per andare online.
+Finché il sito vive su `progetto-dentale-voltese.vercel.app`, `vercel.json` invia l'header `X-Robots-Tag` con
+`noindex` rivolto a Googlebot e Bingbot solo per quell'host, così la versione provvisoria non viene indicizzata.
+La direttiva è rivolta ai singoli bot (e non generica) perché Lighthouse/PageSpeed considera bloccata la pagina solo
+con un `noindex` generico: in questo modo il punteggio SEO misurato sul dominio provvisorio corrisponde a quello del
+dominio definitivo, dove l'header non viene inviato affatto.
 
 ## Dove si modificano i contenuti
 

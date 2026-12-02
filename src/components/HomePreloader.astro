@@ -1,0 +1,104 @@
+---
+// Preloader della sola home: sfondo bianco, logo al centro e barra di caricamento.
+// Logo e barra si riempiono insieme da sinistra a destra; il tutto dura 2 secondi (1,7 s di caricamento + 0,3 s di dissolvenza).
+// È fatto solo in CSS, quindi sparisce da solo anche se JavaScript non parte.
+---
+
+<div class="home-preloader" aria-hidden="true">
+  <div class="home-preloader-inner">
+    <div class="home-preloader-reveal">
+      <div class="home-preloader-reveal-inner">
+        <svg class="home-preloader-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 52" width="400" height="52" aria-hidden="true" focusable="false"><path fill="#1d1d1d" d="M0 0h52v33H21V22h20V11H11v41H0z"/><path fill="#5890b0" d="M21 41h11v11H21z"/><path fill="#1d1d1d" d="M73 21.8H76.85V14.53H80.98C85.94 14.53 88.61 11.54 88.61 7.41C88.61 3.32 85.99 0.3 81.04 0.3H73ZM76.85 11.35V3.53H80.45C83.39 3.53 84.67 5.12 84.67 7.41C84.67 9.71 83.39 11.35 80.47 11.35ZM93.52 21.8H97.37V13.91H101.38L105.61 21.8H109.92L105.26 13.26C107.8 12.25 109.13 10.1 109.13 7.18C109.13 3.08 106.5 0.3 101.55 0.3H93.52ZM97.37 10.72V3.53H100.96C103.89 3.53 105.19 4.89 105.19 7.18C105.19 9.46 103.89 10.72 100.99 10.72ZM123.46 22.09C129.08 22.09 133.31 18.01 133.31 11.06C133.31 4.11 129.08 0.01 123.46 0.01C117.81 0.01 113.57 4.11 113.57 11.06C113.57 17.99 117.81 22.09 123.46 22.09ZM123.46 18.64C119.94 18.64 117.44 15.96 117.44 11.06C117.44 6.14 119.94 3.46 123.46 3.46C126.95 3.46 129.43 6.13 129.43 11.06C129.43 15.97 126.95 18.64 123.46 18.64ZM147.7 22.09C153.01 22.09 156.82 18.67 156.82 13.14V10.56H148.11V13.59H153.08C153.01 16.68 150.94 18.64 147.71 18.64C144.09 18.64 141.61 15.91 141.61 11.05C141.61 6.17 144.15 3.46 147.62 3.46C150.24 3.46 152 4.87 152.69 7.17H156.63C155.96 2.94 152.31 0.01 147.58 0.01C141.95 0.01 137.74 4.15 137.74 11.08C137.74 17.88 141.77 22.09 147.7 22.09ZM162.01 21.8H176.03V18.55H165.86V12.55H175.23V9.35H165.86V3.55H175.98V0.3H162.01ZM180.39 3.55H187.03V21.8H190.88V3.55H197.5V0.3H180.39ZM201.35 3.55H207.99V21.8H211.84V3.55H218.47V0.3H201.35ZM232.49 22.09C238.12 22.09 242.35 18.01 242.35 11.06C242.35 4.11 238.12 0.01 232.49 0.01C226.85 0.01 222.61 4.11 222.61 11.06C222.61 17.99 226.85 22.09 232.49 22.09ZM232.49 18.64C228.97 18.64 226.47 15.96 226.47 11.06C226.47 6.14 228.97 3.46 232.49 3.46C235.98 3.46 238.46 6.13 238.46 11.06C238.46 15.97 235.98 18.64 232.49 18.64ZM263.62 21.8C270.18 21.8 274.03 17.75 274.03 11.02C274.03 4.34 270.18 0.3 263.77 0.3H256.35V21.8ZM260.21 18.47V3.63H263.54C267.94 3.63 270.23 6.1 270.23 11.02C270.23 15.98 267.94 18.47 263.44 18.47ZM279.15 21.8H293.17V18.55H283V12.55H292.37V9.35H283V3.55H293.12V0.3H279.15ZM298.5 21.8H302.42V11.12C302.42 9.92 302.29 7.66 302.15 5C303.59 7.8 304.4 9.33 305.52 11.14L312.23 21.8H316.61V0.3H312.7V11.58C312.7 12.9 312.78 15.08 312.93 17.15C311.99 15 311.05 13.37 310.29 12.15L302.85 0.3H298.5ZM321.42 3.55H328.06V21.8H331.91V3.55H338.54V0.3H321.42ZM341.91 21.8H346.12L347.89 16.48H355.92L357.76 21.8H361.98L354.31 0.3H349.41ZM348.91 13.37 349.82 10.63C350.41 8.71 351.06 6.3 351.82 3.3C352.62 6.27 353.3 8.65 353.93 10.63L354.87 13.37ZM366.31 21.8H379.66V18.55H370.16V0.3H366.31ZM384.47 21.8H398.5V18.55H388.33V12.55H397.69V9.35H388.33V3.55H398.44V0.3H384.47Z"/><path fill="#5890b0" d="M79.91 51.7H83.07L90.89 30.2H87.97L83.54 42.96C83.08 44.28 82.4 46.33 81.49 49.48C80.6 46.4 79.91 44.28 79.43 42.96L74.89 30.2H72ZM135.52 51.99C141.03 51.99 145.05 47.78 145.05 40.96C145.05 34.14 141.03 29.91 135.52 29.91C130.01 29.91 125.97 34.14 125.97 40.96C125.97 47.78 130.01 51.99 135.52 51.99ZM135.52 49.45C131.66 49.45 128.64 46.45 128.64 40.96C128.64 35.45 131.66 32.45 135.52 32.45C139.36 32.45 142.38 35.44 142.38 40.96C142.38 46.46 139.36 49.45 135.52 49.45ZM181.97 51.7H194.67V49.28H184.72V30.2H181.97ZM230.07 32.62H236.84V51.7H239.58V32.62H246.32V30.2H230.07ZM282.9 51.7H296.13V49.28H285.64V42.06H295.3V39.64H285.64V32.62H296V30.2H282.9ZM340.12 52.08C345.08 52.08 347.93 49.36 347.93 45.84C347.93 41.83 344.15 40.53 341.84 39.9L339.69 39.31C338.11 38.87 335.59 38.08 335.59 35.83C335.59 33.81 337.44 32.34 340.22 32.34C342.77 32.34 344.71 33.53 344.95 35.63H347.64C347.51 32.38 344.55 29.91 340.31 29.91C336.15 29.91 332.92 32.32 332.92 35.96C332.92 38.81 334.94 40.59 338.4 41.57L341 42.31C343.29 42.96 345.26 43.72 345.26 45.8C345.26 48.09 343.03 49.62 340.12 49.62C337.59 49.62 335.34 48.51 335.13 46.07H332.31C332.56 49.68 335.46 52.08 340.12 52.08ZM384.77 51.7H398V49.28H387.51V42.06H397.16V39.64H387.51V32.62H397.87V30.2H384.77Z"/></svg>
+      </div>
+    </div>
+    <div class="home-preloader-bar"><span></span></div>
+  </div>
+</div>
+
+<style>
+  .home-preloader {
+    --home-preloader-load: 1.7s;
+    --home-preloader-ease: cubic-bezier(0.45, 0, 0.25, 1);
+    position: fixed;
+    inset: 0;
+    z-index: 2147483646;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #fff;
+    animation: home-preloader-out 0.3s ease var(--home-preloader-load) forwards;
+  }
+
+  .home-preloader-inner {
+    width: min(68vw, 320px);
+    display: grid;
+    gap: 22px;
+  }
+
+  /* Il contenitore scorre da sinistra mentre il logo scorre in senso opposto: il logo resta fermo e si scopre da sinistra a destra. */
+  .home-preloader-reveal {
+    overflow: hidden;
+    transform: translateX(-100%);
+    animation: home-preloader-slide var(--home-preloader-load) var(--home-preloader-ease) forwards;
+  }
+
+  .home-preloader-reveal-inner {
+    transform: translateX(100%);
+    animation: home-preloader-slide var(--home-preloader-load) var(--home-preloader-ease) forwards;
+  }
+
+  .home-preloader-logo {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .home-preloader-bar {
+    height: 3px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--border);
+  }
+
+  .home-preloader-bar span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--brand-blue);
+    transform: scaleX(0);
+    transform-origin: left center;
+    animation: home-preloader-fill var(--home-preloader-load) var(--home-preloader-ease) forwards;
+  }
+
+  @keyframes home-preloader-slide {
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes home-preloader-fill {
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes home-preloader-out {
+    to {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-preloader {
+      display: none;
+    }
+  }
+
+  @media print {
+    .home-preloader {
+      display: none;
+    }
+  }
+</style>

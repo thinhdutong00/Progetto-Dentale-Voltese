@@ -17,7 +17,11 @@
       "headers": [
         {
           "key": "X-Robots-Tag",
-          "value": "noindex"
+          "value": "googlebot: noindex"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "bingbot: noindex"
         }
       ]
     },

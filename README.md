@@ -33,6 +33,18 @@ La direttiva è rivolta ai singoli bot (e non generica) perché Lighthouse/PageS
 con un `noindex` generico: in questo modo il punteggio SEO misurato sul dominio provvisorio corrisponde a quello del
 dominio definitivo, dove l'header non viene inviato affatto.
 
+## Modalità "Torniamo presto"
+
+Con la variabile d'ambiente `MAINTENANCE_MODE=1` presente al momento della build, `src/middleware.ts` sostituisce
+ogni pagina HTML (404 compresa) con la pagina di cortesia di `src/data/maintenancePage.ts`.
+
+- Su Vercel la variabile è impostata solo per **Production**: il sito pubblico mostra "Torniamo presto" anche se si
+  fanno altri push su `main`.
+- In locale (`npm run dev`, `npm run build`) la variabile non c'è e si vede il sito completo. Per vedere la pagina di
+  cortesia in locale: `MAINTENANCE_MODE=1 npm run build && npm run preview`.
+- Per rimettere online il sito: cancellare `MAINTENANCE_MODE` da Vercel (Settings → Environment Variables) e fare
+  un nuovo deploy di produzione (Redeploy dell'ultimo deploy, o un nuovo push su `main`).
+
 ## Dove si modificano i contenuti
 
 | Cosa | File |
